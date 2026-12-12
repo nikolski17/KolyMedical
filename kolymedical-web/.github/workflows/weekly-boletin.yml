@@ -1,0 +1,32 @@
+name: Weekly KolyMedical Boletin Bot
+
+on:
+  schedule:
+    - cron: '0 8 * * 1' # Todos los lunes a las 08:00 UTC (03:00 Lima)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-boletin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run weekly scientific article bot
+        run: node kolymedical-web/scripts/weekly_boletin_bot.mjs
+
+      - name: Commit updated boletin-weekly.json
+        run: |
+          git config user.name "KolyMedical Bot"
+          git config user.email "kolymedical26@gmail.com"
+          git add kolymedical-web/data/boletin-weekly.json
+          git diff --cached --quiet || git commit -m "chore(boletin): update weekly regenerative medicine paper"
+          git push

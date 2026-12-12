@@ -299,6 +299,15 @@
       }
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dna-redesign.css?v=20261212a">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-intro');
+    }
+  </script>
 </head>
 
 <body id="public-web">
@@ -325,43 +334,77 @@
     </div>
   </header>
 
-  <!-- 2. HERO SECTION -->
-  <section class="hero" id="inicio">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <h1 class="animate-fade">Medicina Regenerativa y <span>Células Madre</span> en Lima</h1>
-        <p>En KolyMedical brindamos soluciones médicas integrales y de vanguardia. Especialistas en medicina
-          regenerativa con células madre y diagnóstico avanzado no invasivo para restaurar tu salud y mejorar tu calidad
-          de vida.</p>
-        <div class="hero-buttons">
-          <button class="btn btn-primary open-booking-modal">Reservar Cita Online</button>
-          <a href="#servicios" class="btn btn-secondary"
-            style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Ver
-            Servicios y Tratamientos</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-card">
-          <div class="hero-card-header">
-            <div class="pulse-badge">
-              <span class="pulse-dot"></span>
-              KolyMedical
-            </div>
-            <span style="font-size: 0.85rem; color: var(--color-text-muted);">Sede Operativa</span>
-          </div>
-          <p style="font-size: 0.9rem; font-weight: 500; color: var(--color-primary-dark); margin-bottom: 0.5rem;">Sede
-            Principal en Perú</p>
-          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">Av. Óscar R. Benavides 2521,
-            Lima, Perú</p>
-          <div style="border-top: 1px solid var(--color-border); padding-top: 1rem;">
-            <p style="font-size: 0.8rem; color: var(--color-text-muted);"><strong>Modalidad de Atención:</strong></p>
-            <p style="font-size: 0.85rem; color: var(--color-primary-dark);">Presencial en sede & consultas virtuales en
-              todo el Perú.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- LOADER INICIAL KOLYMEDICAL -->
+<div class="loader" aria-hidden="true">
+  <img src="Logosinfondo.png" alt="KolyMedical" class="mark-wolf">
+  <span>KolyMedical</span>
+</div>
+
+<!-- HERO PRINCIPAL ADN (Limpio: Titular nítido + Agendar Cita en esquina inferior derecha) -->
+<section class="dna-hero" id="inicio">
+  <div class="bg" aria-hidden="true">
+    <video
+      id="vid"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_153246_e82ad014-d624-4cfb-8c32-fa968f07f47f.mp4"
+      crossorigin="anonymous"
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+    <video
+      id="vid2"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_153246_e82ad014-d624-4cfb-8c32-fa968f07f47f.mp4"
+      crossorigin="anonymous"
+      muted
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <a class="logo fade" href="#inicio" aria-label="KolyMedical inicio">
+    <img src="Logosinfondo.png" alt="KolyMedical" class="mark-wolf">
+    <span class="logo-text">
+      <span class="logo-name"><strong>Koly</strong>Medical</span>
+      <span class="logo-sub">INNOVATION · PRECISION · CARE</span>
+    </span>
+  </a>
+
+  <nav class="nav fade" aria-label="Navegación principal">
+    <a href="#servicios">Protocolos</a>
+    <a href="#staff">Staff Médico</a>
+    <a href="#tarifario">Tarifario</a>
+    <a href="#contacto">Contacto</a>
+    <button class="burger" id="hero-burger" type="button" aria-label="Explorar secciones">
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="hero-copy-block">
+    <span class="hero-kicker fade">Medicina Regenerativa · Lima, Perú</span>
+    <h1 class="head" aria-label="Medicina Regenerativa Que Renueva Tu Salud.">
+      <span class="ln ln-accent"><span class="w"><span>Medicina</span></span><span class="sp"></span><wbr><span class="w"><span>Regenerativa</span></span></span>
+      <span class="ln"><span class="w"><span>Que</span></span><span class="sp"></span><wbr><span class="w"><span>Renueva</span></span><span class="sp"></span><wbr><span class="w"><span>Tu</span></span><span class="sp"></span><wbr><span class="w"><span>Salud.</span></span></span>
+    </h1>
+    <p class="hero-sub fade">Terapia celular con células madre y diagnóstico no invasivo FibroScan con especialistas en Lima y consultas virtuales en todo el Perú.</p>
+  </div>
+
+  <a href="#metodo" class="hero-scroll-cue fade" aria-label="Deslizar hacia abajo">
+    <span class="cue-line" aria-hidden="true"></span>
+    <span>Explorar</span>
+  </a>
+
+  <button type="button" class="cta fade open-booking-modal">
+    <span>Agendar Cita</span>
+    <span class="sq" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M6 14 14 6M7 6h7v7" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </span>
+  </button>
+</section>
 
   <!-- INFINITE SCROLLING MARQUEE -->
   <div class="marquee-container">
@@ -519,79 +562,50 @@
         </p>
       </div>
 
-      <!-- Sistema de Pestañas (Tabs) Horizontales con Scroll en Móvil -->
+      <!-- Sistema de Pestañas (Tabs) Horizontales con Iconos Clínicos -->
       <div class="protocol-tabs">
         <button class="protocol-tab active" data-tab="general">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M4.5 10.5C4.5 7.46243 6.96243 5 10 5C13.0376 5 15.5 7.46243 15.5 10.5M10 5V19M4.5 10.5C4.5 13.5376 6.96243 16 10 16C13.0376 16 15.5 13.5376 15.5 10.5M10 16V19M10 19H14M10 5H6" />
-          </svg>
+          <i data-lucide="dna" class="tab-icon"></i>
           Medicina Regenerativa
         </button>
         <button class="protocol-tab" data-tab="rodilla">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M12 2v20M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5M5 5c0 1.66 3.13 3 7 3s7-1.34 7-3M5 5c0-1.66 3.13-3 7-3s7 1.34 7 3" />
-          </svg>
+          <i data-lucide="activity" class="tab-icon"></i>
           Dolor de Rodilla
         </button>
         <button class="protocol-tab" data-tab="columna">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v18M8 6h8M8 10h8M8 14h8M8 18h8" />
-          </svg>
+          <i data-lucide="layers" class="tab-icon"></i>
           Dolor de Columna
         </button>
         <button class="protocol-tab" data-tab="hepaticas">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 4c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8zm-3 8h6M12 9v6" />
-          </svg>
+          <i data-lucide="heart-pulse" class="tab-icon"></i>
           Enfermedades Hepáticas
         </button>
         <button class="protocol-tab" data-tab="pulmonares">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm6 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-6 2c-3 0-5 2-5 5v1h10v-1c0-3-2-5-5-5zm6 0c-3 0-5 2-5 5v1h10v-1c0-3-2-5-5-5z" />
-          </svg>
+          <i data-lucide="wind" class="tab-icon"></i>
           Enfermedades Pulmonares
         </button>
         <button class="protocol-tab" data-tab="oncologicas">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M12 2c-2.76 0-5 2.24-5 5 0 3.18 3.2 6.64 4.54 8.04.26.27.66.27.92 0C13.8 13.64 17 10.18 17 7c0-2.76-2.24-5-5-5zm0 6.75a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5z" />
-          </svg>
+          <i data-lucide="microscope" class="tab-icon"></i>
           Oncológicas
         </button>
         <button class="protocol-tab" data-tab="neurologicas">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.9 1M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.9 1M12 4.5c0 3 4 3 4 6s-4 3-4 6" />
-          </svg>
+          <i data-lucide="brain" class="tab-icon"></i>
           Neurológicas
         </button>
         <button class="protocol-tab" data-tab="diabetes">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-          </svg>
+          <i data-lucide="droplet" class="tab-icon"></i>
           Diabetes
         </button>
         <button class="protocol-tab" data-tab="renal">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
+          <i data-lucide="droplets" class="tab-icon"></i>
           Insuficiencia Renal
         </button>
         <button class="protocol-tab" data-tab="fibroscan">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
+          <i data-lucide="scan-line" class="tab-icon"></i>
           Estudio FibroScan
         </button>
         <button class="protocol-tab" data-tab="soporte">
-          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="4" width="18" height="12" rx="2" />
-            <path d="M12 18v3M10 21h4" />
-          </svg>
+          <i data-lucide="stethoscope" class="tab-icon"></i>
           Consultas de Soporte
         </button>
       </div>
@@ -909,7 +923,7 @@
             <h3 style="font-size: 1.6rem; color: #fff; margin-bottom: 1.25rem; font-weight: 700;">Estudio Diagnóstico
               Auxiliar FibroScan</h3>
             <p style="color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 1.25rem;">
-              El **FibroScan** (elastografía hepática) representa un examen auxiliar diagnóstico crucial y no invasivo.
+              El <strong>FibroScan</strong> (elastografía hepática) representa un examen auxiliar diagnóstico crucial y no invasivo.
               Permite medir y estadificar de forma inmediata la rigidez del hígado, hígado graso (esteatosis) y cirrosis
               hepática sin necesidad de biopsias dolorosas ni agujas.
             </p>
@@ -994,79 +1008,29 @@
     </div>
   </section>
 
-  <!-- 4.5 GALERÍA DE PROCEDIMIENTOS (CARRUSEL) -->
+  <!-- 4.5 GALERÍA DE PROCEDIMIENTOS (3D CIRCULAR GALLERY + FONDO ADN DIFUMINADO) -->
   <section class="gallery-carousel-section" id="galeria">
+    <div class="gallery-dna-bg" aria-hidden="true">
+      <video
+        id="gallery-vid"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_153246_e82ad014-d624-4cfb-8c32-fa968f07f47f.mp4"
+        crossorigin="anonymous"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
+    <div class="gallery-dna-veil" aria-hidden="true"></div>
+
     <div class="container">
       <div class="text-center">
         <h2 class="section-title">Galería de Procedimientos</h2>
-        <p class="section-subtitle">Imágenes reales de nuestros procedimientos clínicos y tratamientos aplicados.</p>
+        <p class="section-subtitle">Imágenes reales de nuestros procedimientos clínicos y tratamientos aplicados — desliza o gira la galería 3D.</p>
       </div>
 
-      <div class="carousel-wrapper">
-        <div class="carousel-track" id="gallery-carousel-track">
-          <div class="carousel-slide">
-            <img src="img/img1.jpg" alt="Infiltración ecoguiada articular">
-            <div class="carousel-caption">
-              <h4>Infiltración Ecoguiada</h4>
-              <p>Infiltración articular precisa en hombro y cuello con apoyo ecográfico en tiempo real.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img src="img/img2.jpg" alt="Células madre de médula ósea">
-            <div class="carousel-caption">
-              <h4>Células Madre de Médula Ósea</h4>
-              <p>Procedimiento especializado para la obtención y aplicación de inductores celulares.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img src="img/img3.jpg" alt="Células madre en viales">
-            <div class="carousel-caption">
-              <h4>Células Madre en Viales (Trustem)</h4>
-              <p>Productos de alta pureza e innovación para el restablecimiento de tejidos dañados.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img src="img/img4.jpg" alt="Infiltración directa de rodilla">
-            <div class="carousel-caption">
-              <h4>Terapia Intraarticular</h4>
-              <p>Tratamiento regenerativo directo para la artrosis de rodilla y desgaste de cartílago.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img src="img/img5.jpg" alt="Extracción y preparación de plasma">
-            <div class="carousel-caption">
-              <h4>Obtención de Factores de Crecimiento</h4>
-              <p>Procedimiento de extracción sanguínea inicial para el procesamiento de plasma rico en plaquetas.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img src="img/img6.jpg" alt="Procesamiento en cabina biológica">
-            <div class="carousel-caption">
-              <h4>Laboratorio Especializado</h4>
-              <p>Preparación hermética y estéril de fórmulas terapéuticas biológicas.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img src="img/img7.jpg" alt="Células madre con solución de trazabilidad de fluorescencia">
-            <div class="carousel-caption">
-              <h4>Solución de Trazabilidad</h4>
-              <p>Células madre con una solución de trazabilidad de fluorescencia para precisión clínica.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img src="img/img8.jpg" alt="Células madre de cordón umbilical">
-            <div class="carousel-caption">
-              <h4>Gelatina de Wharton</h4>
-              <p>Células madre de cordón umbilical obtenidas de Gelatina de Wharton.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="carousel-nav">
-        <button class="carousel-btn" id="carousel-prev">◀</button>
-        <div class="carousel-dots" id="carousel-dots"></div>
-        <button class="carousel-btn" id="carousel-next">▶</button>
+      <div class="cg-stage" id="circular-gallery-stage" role="region" aria-label="Galería 3D de Procedimientos">
+        <div class="cg-ring" id="circular-gallery-ring"></div>
       </div>
     </div>
   </section>
@@ -1222,23 +1186,65 @@
     </div>
   </section>
 
-  <!-- 6. CONTACTO -->
-  <section class="section" id="contacto">
-    <div class="container" style="max-width: 800px;">
-      <div class="text-center">
-        <h2 class="section-title">Contáctanos</h2>
-        <p class="section-subtitle">¿Tienes consultas o deseas una pre-evaluación rápida? Escríbenos directamente a
-          WhatsApp y un asesor comercial te guiará.</p>
-        <a href="https://wa.me/51987346934?text=Hola%20KolyMedical,%20deseo%20informaci%C3%B3n%20sobre%20los%20tratamientos."
-          target="_blank" class="btn btn-accent btn-lg" style="padding: 1.2rem 2.5rem; font-size: 1.1rem;">
-          <i data-lucide="message-circle" class="icon-inline mr-2"></i>Enviar Mensaje a WhatsApp
-        </a>
-        <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-muted);">
-          Horario de Atención: Lunes a Viernes 9:00 am - 6:00 pm | Sábados 9:00 am - 2:00 pm
-        </p>
+  <!-- CONTACTO CON VIDEO ADN + PANEL PROFESIONAL DE 2 COLUMNAS -->
+<section class="section contact-dna-section" id="contacto">
+  <div class="contact-dna-bg" aria-hidden="true">
+    <video
+      id="contact-vid"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_153246_e82ad014-d624-4cfb-8c32-fa968f07f47f.mp4"
+      crossorigin="anonymous"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    ></video>
+  </div>
+  <div class="contact-dna-veil" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="contact-panel">
+      <div class="contact-lead">
+        <span class="contact-kicker">Atención Presencial y Virtual</span>
+        <h2>Inicia tu evaluación en KolyMedical</h2>
+        <p>¿Tienes consultas sobre nuestros protocolos con células madre, FibroScan o especialidades? Escríbenos directamente o agenda tu cita online con nuestro equipo clínico.</p>
+        <div class="contact-actions">
+          <a href="https://wa.me/51987346934?text=Hola%20KolyMedical,%20deseo%20informaci%C3%B3n%20sobre%20los%20tratamientos."
+            target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            <i data-lucide="message-circle" style="width: 19px; height: 19px;"></i>
+            Escribir por WhatsApp
+          </a>
+          <button type="button" class="btn btn-white open-booking-modal">
+            <i data-lucide="calendar-check" style="width: 19px; height: 19px;"></i>
+            Agendar Cita Online
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-info-grid">
+        <div class="contact-info-tile">
+          <div class="tile-icon"><i data-lucide="map-pin" style="width: 18px; height: 18px;"></i></div>
+          <h4>Sede Principal</h4>
+          <p>Av. Óscar R. Benavides 2521, Lima, Perú</p>
+        </div>
+        <div class="contact-info-tile">
+          <div class="tile-icon"><i data-lucide="clock" style="width: 18px; height: 18px;"></i></div>
+          <h4>Horario</h4>
+          <p>Lun – Vie: 9:00 am – 6:00 pm<br>Sáb: 9:00 am – 2:00 pm</p>
+        </div>
+        <div class="contact-info-tile">
+          <div class="tile-icon"><i data-lucide="phone" style="width: 18px; height: 18px;"></i></div>
+          <h4>WhatsApp Directo</h4>
+          <p>+51 987 346 934</p>
+        </div>
+        <div class="contact-info-tile">
+          <div class="tile-icon"><i data-lucide="mail" style="width: 18px; height: 18px;"></i></div>
+          <h4>Correo Clínico</h4>
+          <p>kolymedical26@gmail.com</p>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- 7. MODAL DE AGENDAMIENTO PASO A PASO (PACIENTES) -->
   <div class="modal" id="booking-modal">
@@ -1349,47 +1355,57 @@
     </div>
   </div>
 
-  <!-- 8. FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-logo">
-            <img src="Logosinfondo.png" alt="KolyMedical Logo" class="logo-icon"
-              style="width: 35px; height: 35px; object-fit: contain;">
-            KolyMedical
-          </div>
-          <p class="footer-desc">Centro médico organizador de tu evolución de salud. Desde la primera consulta hasta el
-            tratamiento definitivo.</p>
+  <!-- FOOTER EJECUTIVO DE 4 COLUMNAS -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="Logosinfondo.png" alt="KolyMedical Logo" class="logo-icon" style="width: 35px; height: 35px; object-fit: contain;">
+          KolyMedical
         </div>
-
-        <div class="footer-links">
-          <h4>Navegación</h4>
-          <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#staff">Staff Médico</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#galeria">Galería</a></li>
-            <li><a href="#tarifario">Tarifario</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-contact">
-          <h4>Contacto</h4>
-          <ul>
-            <li class="align-icon-text" style="align-items: flex-start;"><i data-lucide="map-pin" class="icon-inline" style="flex-shrink: 0; margin-top: 2px;"></i> Av. Óscar R. Benavides 2521, Lima, Perú</li>
-            <li class="align-icon-text"><i data-lucide="phone" class="icon-inline"></i> WhatsApp: +51 987 346 934</li>
-            <li class="align-icon-text"><i data-lucide="mail" class="icon-inline"></i> Correo: kolymedical26@gmail.com</li>
-            <li class="align-icon-text"><i data-lucide="clock" class="icon-inline"></i> Lun-Vie: 9am - 6pm | Sáb: 9am - 2pm</li>
-          </ul>
-        </div>
+        <p class="footer-desc">Centro médico organizador de tu evolución de salud. Desde la primera consulta hasta el tratamiento regenerativo definitivo.</p>
       </div>
 
-      <div class="footer-bottom">
-        <p>&copy; 2026 KolyMedical. Todos los derechos reservados. | "Ciencia, investigación y bienestar"</p>
+      <div class="footer-links">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#metodo">El Método KOLY</a></li>
+          <li><a href="#staff">Staff Médico</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#tarifario">Tarifario</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Medicina Regenerativa</a></li>
+          <li><a href="#servicios">Estudio FibroScan</a></li>
+          <li><a href="#tarifario">Imágenes y Laboratorio</a></li>
+          <li><a href="boletin.html">Boletín Médico</a></li>
+          <li><a href="admin.html">Panel Médico</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <ul>
+          <li class="align-icon-text" style="align-items: flex-start;"><i data-lucide="map-pin" class="icon-inline" style="flex-shrink: 0; margin-top: 2px;"></i> Av. Óscar R. Benavides 2521, Lima</li>
+          <li class="align-icon-text"><i data-lucide="phone" class="icon-inline"></i> +51 987 346 934</li>
+          <li class="align-icon-text"><i data-lucide="mail" class="icon-inline"></i> kolymedical26@gmail.com</li>
+          <li class="align-icon-text"><i data-lucide="clock" class="icon-inline"></i> Lun-Vie 9am–6pm | Sáb 9am–2pm</li>
+        </ul>
       </div>
     </div>
-  </footer>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 KolyMedical. Todos los derechos reservados.</p>
+      <p>"Ciencia, investigación y bienestar"</p>
+    </div>
+  </div>
+</footer>
 
   <!-- El Cajón de Tratamientos ha sido unificado dentro de la sección principal de Servicios y Tratamientos -->
 
@@ -1616,6 +1632,8 @@
       initParticles('.gallery-carousel-section');
     })();
   </script>
+  <script src="dna-redesign.js?v=20261212a"></script>
+  <script src="circular-gallery.js?v=20261212a"></script>
 </body>
 
 </html>

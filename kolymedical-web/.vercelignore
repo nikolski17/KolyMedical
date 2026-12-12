@@ -7,6 +7,11 @@
 !boletines/**
 !app.js
 !styles.css
+!dna-redesign.css
+!dna-redesign.js
+!circular-gallery.js
+!data/
+!data/boletin-weekly.json
 !bulletin.js
 !bulletin-leads.mjs
 !meta-pixel.js
@@ -42,6 +47,11 @@
 !/kolymedical-web/boletines/**
 !/kolymedical-web/app.js
 !/kolymedical-web/styles.css
+!/kolymedical-web/dna-redesign.css
+!/kolymedical-web/dna-redesign.js
+!/kolymedical-web/circular-gallery.js
+!/kolymedical-web/data/
+!/kolymedical-web/data/boletin-weekly.json
 !/kolymedical-web/bulletin.js
 !/kolymedical-web/bulletin-leads.mjs
 !/kolymedical-web/meta-pixel.js

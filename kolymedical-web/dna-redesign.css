@@ -1,0 +1,982 @@
+/* ==========================================================================
+   KOLYMEDICAL — REDISEÑO HÍBRIDO BIOMÉDICO (DNA HERO + BLANCOS CLÍNICOS)
+   Paquete de integración para kolymedical.lat
+   - Video ADN (colores KolyMedical) SOLO en Hero (#inicio) y Contacto (#contacto)
+   - Ritmo editorial limpio:
+       Hero (ADN oscuro) -> Método KOLY & Staff (Blanco clínico) ->
+       Protocolos & Galería (Navy profundo) -> Tarifario (Blanco clínico) ->
+       Contacto (ADN oscuro) -> Footer (#071019)
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial KolyMedical.lat */
+  --km-primary: #3D5A73;
+  --km-primary-light: #5B84B1;
+  --km-primary-dark: #273A4C;
+  --km-accent: #00A896;
+  --km-accent-light: #02C39A;
+  --km-stage: #070c12;
+  --km-navy: #0b1520;
+  --km-navy-alt: #102030;
+  --km-white: #FFFFFF;
+  --km-pearl: #F4F7F6;
+  --km-ink-dark: #1E2E3D;
+  --km-ink-muted: #5A6B7C;
+  --km-ink-light: #F4F7F6;
+  --km-border-light: #E0E8EC;
+  --km-border-dark: rgba(91, 132, 177, 0.26);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* Scroll vertical 100% garantizado */
+html {
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: clip !important;
+  scroll-behavior: smooth;
+}
+
+body#public-web {
+  height: auto !important;
+  min-height: 100vh;
+  overflow-y: visible !important;
+  overflow-x: clip !important;
+  background: var(--km-pearl);
+  color: var(--km-ink-dark);
+  font-family: "Inter", "Montserrat", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Estados iniciales de la intro */
+.js-intro .w > span { transform: translateY(112%); }
+.js-intro .fade { opacity: 0; transform: translateY(14px); }
+
+/* ==========================================================================
+   1. LOADER INICIAL
+   ========================================================================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #060a0f;
+  clip-path: inset(0 0 0 0);
+  display: grid;
+  place-items: center;
+}
+
+.loader .mark {
+  width: 34px;
+  height: 34px;
+  display: block;
+  animation: kmSpin 1.2s linear infinite;
+}
+
+.loader .mark-wolf {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  animation: kmPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes kmPulse {
+  0%, 100% { opacity: 0.82; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.dna-hero .logo .mark-wolf {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(2, 195, 154, 0.3));
+  flex-shrink: 0;
+}
+
+.dna-hero .logo .logo-name {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.dna-hero .logo .logo-sub {
+  color: rgba(244, 247, 246, 0.72) !important;
+}
+
+.loader span {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 13px/1 "Inter Tight", sans-serif;
+  letter-spacing: .06em;
+  color: var(--km-ink-light);
+}
+
+@keyframes kmSpin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   2. HEADER STICKY (Blanco translúcido limpio al bajar del Hero)
+   ========================================================================== */
+.header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000 !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(16px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+  border-bottom: 1px solid rgba(61, 90, 115, 0.12) !important;
+  box-shadow: 0 8px 28px rgba(15, 28, 42, 0.08) !important;
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .45s var(--ease), opacity .35s ease !important;
+}
+
+body.scrolled .header {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.header .nav-links { gap: 0.95rem !important; flex-wrap: nowrap; }
+.header .nav-link { font-size: 0.88rem !important; white-space: nowrap !important; flex-shrink: 0; }
+.header .btn { padding: 0.52rem 1rem !important; font-size: 0.85rem !important; white-space: nowrap !important; flex-shrink: 0; }
+
+/* ==========================================================================
+   3. HERO PRINCIPAL CON VIDEO ADN (#inicio)
+   - Tipografía editorial nítida (sin mix-blend-mode sucio)
+   - Botón "Agendar Cita" en la esquina inferior derecha
+   ========================================================================== */
+.dna-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--km-stage);
+  color: var(--km-ink-light);
+}
+
+.dna-hero a { color: inherit; text-decoration: none; }
+
+/* Video ADN teñido exactamente al espectro KolyMedical (#3D5A73 / #00A896) */
+.dna-hero .bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--km-stage) center/cover no-repeat;
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd2ol7oe51mr4n9.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fadf7bc8c-e291-4faa-93f6-582944da24ee.png&w=1920&q=85");
+  filter: hue-rotate(155deg) saturate(1.12) contrast(1.05) brightness(.94);
+}
+
+.dna-hero .bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .25s linear;
+}
+
+.dna-hero .bg video.on { opacity: 1; }
+#vid2 { transition: none; }
+
+/* Velo cinematográfico lateral para garantizar legibilidad perfecta del título */
+.dna-hero .shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(6, 13, 21, .78) 0%, rgba(6, 13, 21, .42) 48%, rgba(6, 13, 21, .14) 100%),
+    radial-gradient(55% 50% at 85% 75%, rgba(0, 168, 150, .16) 0%, rgba(6, 13, 21, 0) 70%),
+    linear-gradient(180deg, rgba(6, 13, 21, .35) 0%, rgba(6, 13, 21, 0) 30%, rgba(6, 13, 21, .65) 100%);
+}
+
+/* Marca superior izquierda */
+.dna-hero .logo {
+  position: absolute;
+  left: clamp(20px, 3.6vw, 56px);
+  top: clamp(18px, 2.6vh, 30px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #FFFFFF;
+}
+
+.dna-hero .logo .mark { width: 34px; height: 34px; display: block; flex-shrink: 0; }
+.dna-hero .logo-text { display: flex; flex-direction: column; gap: 3px; }
+.dna-hero .logo-name { font: 300 22px/1 "Inter Tight", sans-serif; letter-spacing: -.015em; }
+.dna-hero .logo-name strong { font-weight: 700; }
+.dna-hero .logo-sub { font: 500 7.5px/1 "Inter", sans-serif; letter-spacing: .24em; opacity: .76; }
+
+/* Píldora de navegación superior derecha */
+.dna-hero .nav {
+  position: absolute;
+  right: clamp(20px, 3.2vw, 48px);
+  top: clamp(16px, 2.4vh, 28px);
+  height: 46px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(8, 17, 26, .52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dna-hero .nav a { opacity: .9; transition: opacity .25s ease, color .25s ease; }
+.dna-hero .nav a:hover { opacity: 1; color: var(--km-accent-light); }
+
+.dna-hero .burger {
+  width: 24px;
+  margin-left: -2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dna-hero .burger span { display: block; width: 100%; height: 1.5px; background: #FFFFFF; }
+
+/* Bloque editorial del Titular (limpio, nítido y bien proporcionado) */
+.dna-hero .hero-copy-block {
+  position: absolute;
+  left: clamp(20px, 4.2vw, 64px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  max-width: min(820px, calc(100vw - 48px));
+}
+
+.dna-hero .hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 168, 150, 0.16);
+  border: 1px solid rgba(2, 195, 154, 0.36);
+  color: #7DF2DA;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  backdrop-filter: blur(8px);
+}
+
+.dna-hero .hero-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--km-accent-light);
+  box-shadow: 0 0 10px var(--km-accent-light);
+}
+
+.dna-hero .head {
+  font-family: "Inter Tight", "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: clamp(42px, 6.2vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  text-shadow: 0 10px 36px rgba(4, 11, 18, 0.58);
+  margin: 0;
+}
+
+.dna-hero .ln { display: block; }
+
+.dna-hero .ln-accent {
+  background: linear-gradient(95deg, #02C39A 0%, #6EE7D2 65%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.dna-hero .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+
+.dna-hero .w > span { display: inline-block; }
+.dna-hero .sp { display: inline-block; width: .24em; }
+
+.dna-hero .hero-sub {
+  margin-top: 22px;
+  max-width: 52ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.6;
+  color: rgba(244, 247, 246, 0.84);
+  font-weight: 400;
+}
+
+/* Botón "Agendar Cita" en la esquina inferior derecha */
+.dna-hero .cta {
+  position: absolute;
+  right: clamp(20px, 3vw, 44px);
+  bottom: clamp(22px, 3.4vh, 40px);
+  height: 58px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 6px 0 26px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #152233;
+  font: 600 15.5px/1 "Inter", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+
+.dna-hero .cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 50px rgba(0, 168, 150, 0.38);
+}
+
+.dna-hero .cta .sq {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--km-accent);
+  color: #FFFFFF;
+  transition: background .3s ease;
+}
+
+.dna-hero .cta .sq svg { width: 44%; height: 44%; display: block; }
+.dna-hero .cta:hover .sq { background: var(--km-accent-light); }
+
+/* Indicador sutil de scroll en la esquina inferior izquierda */
+.hero-scroll-cue {
+  position: absolute;
+  left: clamp(20px, 4.2vw, 64px);
+  bottom: clamp(32px, 4vh, 48px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(244, 247, 246, .72);
+  transition: color .25s ease;
+}
+
+.hero-scroll-cue:hover { color: var(--km-accent-light); }
+.hero-scroll-cue .cue-line { width: 32px; height: 1px; background: linear-gradient(90deg, var(--km-accent-light), rgba(255, 255, 255, .2)); }
+
+/* ==========================================================================
+   4. RITMO EDITORIAL: BLANCOS CLÍNICOS ORDENADOS + SECCIONES OSCURAS
+   ========================================================================== */
+.marquee-container {
+  background: #152233 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.marquee-content span {
+  color: rgba(244, 247, 246, 0.90) !important;
+}
+
+/* Secciones en BLANCO CLÍNICO para máxima claridad y confianza médica */
+.koly-method {
+  background: #FFFFFF !important;
+  color: var(--km-ink-dark) !important;
+}
+
+.staff-section {
+  background: #F4F7F6 !important;
+  color: var(--km-ink-dark) !important;
+}
+
+.pricing-section {
+  background: #F4F7F6 !important;
+  color: var(--km-ink-dark) !important;
+}
+
+.koly-method .method-card,
+.staff-section .staff-card,
+.pricing-section .price-card,
+.pricing-section .support-service-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--km-border-light) !important;
+  box-shadow: 0 12px 32px rgba(39, 58, 76, 0.07) !important;
+  transition: transform .32s var(--ease), box-shadow .32s ease, border-color .32s ease !important;
+}
+
+.koly-method .method-card:hover,
+.staff-section .staff-card:hover,
+.pricing-section .price-card:hover,
+.pricing-section .support-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 168, 150, 0.45) !important;
+  box-shadow: 0 18px 40px rgba(0, 168, 150, 0.12) !important;
+}
+
+.koly-method .method-step {
+  color: var(--km-accent) !important;
+  opacity: 1 !important;
+}
+
+/* Secciones en NAVY PROFUNDO para Protocolos (11 tabs) y Galería */
+.protocols-section {
+  background: var(--km-navy) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+
+.gallery-carousel-section {
+  background: var(--km-navy-alt) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+
+.protocols-section::before,
+.gallery-carousel-section::before { display: none !important; }
+
+/* ==========================================================================
+   5. CONTÁCTANOS (#contacto) — VIDEO ADN + PANEL PROFESIONAL DE 2 COLUMNAS
+   ========================================================================== */
+.contact-dna-section {
+  position: relative;
+  overflow: hidden;
+  padding: 6.5rem 0 !important;
+  background: var(--km-stage) !important;
+}
+
+.contact-dna-bg {
+  position: absolute;
+  inset: -12px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--km-stage) center/cover no-repeat;
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd2ol7oe51mr4n9.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fadf7bc8c-e291-4faa-93f6-582944da24ee.png&w=1920&q=85");
+  filter: hue-rotate(155deg) saturate(1.12) contrast(1.05) brightness(.88) blur(3px);
+}
+
+.contact-dna-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .85;
+}
+
+.contact-dna-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 60% at 80% 50%, rgba(0, 168, 150, .18) 0%, rgba(7, 12, 18, 0) 70%),
+    linear-gradient(180deg, rgba(7, 12, 18, .76) 0%, rgba(7, 12, 18, .58) 50%, rgba(5, 10, 16, .92) 100%);
+}
+
+.contact-dna-section .container { position: relative; z-index: 2; }
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: rgba(9, 18, 28, 0.62);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  padding: 3.2rem;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.50);
+}
+
+.contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #7DF2DA;
+  background: rgba(0, 168, 150, 0.16);
+  border: 1px solid rgba(2, 195, 154, 0.36);
+  margin-bottom: 1.2rem;
+}
+
+.contact-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--km-accent-light);
+}
+
+.contact-lead h2 {
+  font-family: "Inter Tight", "Montserrat", sans-serif;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.contact-lead p {
+  color: rgba(244, 247, 246, 0.80);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  max-width: 48ch;
+}
+
+.contact-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.contact-actions .btn { display: inline-flex; align-items: center; gap: 10px; padding: 0.95rem 1.6rem; border-radius: 12px; font-weight: 600; font-size: 0.95rem; }
+
+.contact-actions .btn-white {
+  background: #FFFFFF;
+  color: #152233;
+  border: 1px solid #FFFFFF;
+}
+
+.contact-actions .btn-white:hover {
+  background: #F4F7F6;
+  transform: translateY(-2px);
+}
+
+.contact-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.contact-info-tile {
+  background: rgba(7, 15, 24, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.contact-info-tile .tile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 168, 150, 0.16);
+  color: var(--km-accent-light);
+  margin-bottom: 0.85rem;
+}
+
+.contact-info-tile h4 {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: rgba(244, 247, 246, 0.58);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.contact-info-tile p { font-size: 0.9rem; line-height: 1.45; color: #FFFFFF; margin: 0; }
+
+/* ==========================================================================
+   6. FOOTER EJECUTIVO DE 4 COLUMNAS
+   ========================================================================== */
+.footer {
+  background: #071019 !important;
+  border-top: 1px solid rgba(91, 132, 177, 0.22) !important;
+  color: rgba(244, 247, 246, 0.78) !important;
+  padding: 4rem 0 2rem !important;
+}
+
+.footer-grid {
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr !important;
+  gap: 2.5rem !important;
+  align-items: start;
+}
+
+.footer h4 {
+  color: #FFFFFF !important;
+  font-size: 0.82rem !important;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 1.1rem !important;
+}
+
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { margin-bottom: 0.65rem; font-size: 0.9rem; }
+.footer a { color: rgba(244, 247, 246, 0.74) !important; transition: color .25s ease; }
+.footer a:hover { color: var(--km-accent-light) !important; }
+
+.footer-bottom {
+  margin-top: 3rem !important;
+  padding-top: 1.5rem !important;
+  border-top: 1px solid rgba(91, 132, 177, 0.18) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: rgba(244, 247, 246, 0.56);
+}
+
+/* Botón flotante de sugerencias: oculto en el Hero para no chocar con Agendar Cita */
+.suggestion-fab {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity .35s ease, transform .35s var(--ease) !important;
+}
+
+body.scrolled .suggestion-fab {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 960px) {
+  .contact-panel { grid-template-columns: 1fr; padding: 2.2rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 3/4) {
+  .dna-hero .bg { background-position: 88% center; }
+  .dna-hero .bg video { object-position: 88% center; }
+  .dna-hero .nav a { display: none; }
+  .dna-hero .nav { gap: 0; padding: 0 14px; height: 42px; }
+  .dna-hero .hero-copy-block { top: 44%; }
+  .dna-hero .head { font-size: clamp(36px, 10.5vw, 56px); }
+  .dna-hero .hero-sub { font-size: 14.5px; }
+  .dna-hero .cta { right: 20px; bottom: 24px; height: 52px; font-size: 14.5px; gap: 16px; padding-left: 20px; }
+  .dna-hero .cta .sq { width: 42px; height: 40px; }
+  .hero-scroll-cue { display: none; }
+}
+
+@media (max-width: 600px) {
+  .contact-info-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr !important; }
+  .contact-panel { padding: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+  .loader .mark { animation: none; }
+}
+
+/* ==========================================================================
+   8. GALERÍA 3D CIRCULAR + FONDO ADN DIFUMINADO (#galeria)
+   ========================================================================== */
+#galeria.gallery-carousel-section {
+  position: relative;
+  overflow: hidden !important;
+  background: #070d15 !important;
+  padding: 5.5rem 0 4.5rem !important;
+}
+
+.gallery-dna-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gallery-dna-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: hue-rotate(155deg) saturate(1.12) contrast(1.06) brightness(0.75) blur(6px);
+  transform: scale(1.08);
+  opacity: 0.52;
+}
+
+.gallery-dna-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 45%, rgba(7, 13, 21, 0.35) 0%, rgba(7, 13, 21, 0.86) 85%);
+  pointer-events: none;
+}
+
+#galeria .container {
+  position: relative;
+  z-index: 2;
+}
+
+.cg-stage {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  perspective: 2000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.cg-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cg-card {
+  position: absolute;
+  width: 290px;
+  height: 385px;
+  left: 50%;
+  top: 50%;
+  margin-left: -145px;
+  margin-top: -192.5px;
+  transition: opacity 0.25s linear;
+  cursor: pointer;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cg-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(91, 132, 177, 0.35);
+  background: rgba(11, 21, 32, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(2, 195, 154, 0.08);
+}
+
+.cg-card-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease);
+}
+
+.cg-card:hover .cg-card-inner img {
+  transform: scale(1.05);
+}
+
+.cg-card-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.2rem 1.25rem 1.2rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 12, 20, 0.84) 48%, rgba(6, 12, 20, 0.96) 100%);
+  color: #ffffff;
+}
+
+.cg-card-sub {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #02C39A;
+  margin-bottom: 0.35rem;
+}
+
+.cg-card-title {
+  margin: 0 0 0.35rem;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff !important;
+}
+
+.cg-card-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(244, 247, 246, 0.8) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .cg-stage {
+    height: 390px;
+  }
+  .cg-card {
+    width: 230px;
+    height: 315px;
+    margin-left: -115px;
+    margin-top: -157.5px;
+  }
+}
+
+/* ==========================================================================
+   9. 21ST.DEV SPOTLIGHT PROTOCOL SHOWCASE (#servicios)
+   ========================================================================== */
+#servicios .protocol-tabs {
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+}
+
+#servicios .protocol-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(16, 32, 48, 0.72) !important;
+  border: 1px solid rgba(91, 132, 177, 0.25) !important;
+  color: rgba(244, 247, 246, 0.85) !important;
+  padding: 0.65rem 1.15rem !important;
+  border-radius: 999px !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  transition: transform 0.22s var(--ease), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+#servicios .protocol-tab .tab-icon {
+  width: 16px;
+  height: 16px;
+  color: #02C39A;
+  flex-shrink: 0;
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+#servicios .protocol-tab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(2, 195, 154, 0.55) !important;
+  background: rgba(2, 195, 154, 0.1) !important;
+}
+
+#servicios .protocol-tab.active {
+  background: linear-gradient(135deg, #00A896 0%, #02C39A 100%) !important;
+  border-color: #02C39A !important;
+  color: #04131c !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 26px rgba(2, 195, 154, 0.32) !important;
+}
+
+#servicios .protocol-tab.active .tab-icon {
+  color: #04131c !important;
+  transform: scale(1.08);
+}
+
+#servicios .protocol-content.active {
+  position: relative;
+  background: linear-gradient(155deg, rgba(16, 32, 48, 0.78) 0%, rgba(7, 13, 21, 0.92) 100%);
+  border: 1px solid rgba(91, 132, 177, 0.28);
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  animation: kmProtocolIn 0.45s var(--ease) both;
+}
+
+#servicios .protocol-content.active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at var(--mx, 75%) var(--my, 35%), rgba(2, 195, 154, 0.14), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#servicios .protocol-content.active > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes kmProtocolIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#servicios .protocol-image-card {
+  position: relative;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(2, 195, 154, 0.28) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(2, 195, 154, 0.08) !important;
+}
+
+#servicios .protocol-image-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 13, 21, 0.65) 100%);
+  pointer-events: none;
+}
+
+#servicios .protocol-image-card img {
+  transition: transform 0.6s var(--ease) !important;
+}
+
+#servicios .protocol-content.active:hover .protocol-image-card img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   10. FOOTER EJECUTIVO REFINADO
+   ========================================================================== */
+.footer {
+  position: relative;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(2, 195, 154, 0.07), transparent 65%), #060d15 !important;
+  border-top: 1px solid rgba(91, 132, 177, 0.22) !important;
+  padding-top: 4.5rem !important;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(2, 195, 154, 0.65), rgba(91, 132, 177, 0.55), transparent);
+}
+
+.footer-links a,
+.footer-contact li {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #02C39A !important;
+  transform: translateX(3px);
+}
