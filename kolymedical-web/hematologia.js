@@ -102,15 +102,28 @@
         float halo = exp(-length(uv - vec2(0.42, -0.02)) * 2.1);
         bg += vec3(0.32, 0.03, 0.07) * halo * 0.75;
 
-        // Micro-partículas celulares luminosas en el plasma
-        for (int i = 0; i < 14; i++) {
+        // Torrente sanguíneo con filamentos helicoidales bio-regenerativos (esencia ADN en el plasma)
+        float streamX = uv.x * 2.2 - uTime * 0.45;
+        float helixA = 0.22 * sin(streamX * 1.85 + 0.4) - 0.08 * uv.x;
+        float helixB = -0.22 * sin(streamX * 1.85 + 0.4) - 0.08 * uv.x;
+        float dStreamA = abs(uv.y - helixA);
+        float dStreamB = abs(uv.y - helixB);
+        float strandGlowA = exp(-dStreamA * 22.0) * (0.45 + 0.55 * sin(streamX * 3.5 - uTime * 1.2));
+        float strandGlowB = exp(-dStreamB * 22.0) * (0.45 + 0.55 * cos(streamX * 3.5 - uTime * 1.2));
+        // Puentes luminosos sutiles entre filamentos (efecto reconstrucción celular)
+        float bridgeMask = smoothstep(0.92, 0.99, cos(streamX * 7.4)) * smoothstep(0.26, 0.02, abs(uv.y + 0.08 * uv.x));
+        bg += vec3(0.88, 0.16, 0.30) * max(strandGlowA, 0.0) * 0.24;
+        bg += vec3(1.00, 0.45, 0.42) * max(strandGlowB, 0.0) * 0.18;
+        bg += vec3(1.00, 0.70, 0.60) * bridgeMask * 0.14;
+
+        // Micro-partículas celulares luminosas fluyendo en el torrente sanguíneo
+        for (int i = 0; i < 18; i++) {
           float fi = float(i);
-          vec2 pPos = vec2(
-            fract(sin(fi * 12.9898) * 43758.5453 + uTime * (0.018 + fi * 0.002)) * 2.4 - 1.2,
-            fract(cos(fi * 78.233) * 19341.123 + sin(uTime * 0.3 + fi) * 0.04) * 1.4 - 0.7
-          );
-          float dP = length(uv - pPos);
-          bg += vec3(0.95, 0.28, 0.38) * smoothstep(0.022, 0.0, dP) * 0.35;
+          float px = fract(sin(fi * 12.9898) * 43758.5453 + uTime * (0.032 + fi * 0.0025)) * 2.6 - 1.3;
+          float py = 0.24 * sin(px * 3.2 - uTime * 0.65 + fi) + (fract(cos(fi * 78.233) * 19341.123) - 0.5) * 0.55;
+          float dP = length(uv - vec2(px, py));
+          float pulseP = 0.6 + 0.4 * sin(uTime * 2.5 + fi);
+          bg += vec3(1.0, 0.38, 0.46) * smoothstep(0.024, 0.0, dP) * 0.42 * pulseP;
         }
 
         float t = 0.0;
@@ -146,9 +159,10 @@
           float thicknessCue = clamp(mapScene(p - n * 0.14).x * 6.0, 0.20, 1.0);
           float centerGlow = exp(-dot(p.xy - vec2(1.02, 0.04), p.xy - vec2(1.02, 0.04)) * 2.2);
 
-          // Efecto de "Glóbulo Rojo Renovándose": onda bio-regenerativa luminosa y halo celular
-          float wavePos = sin(p.x * 3.2 - uTime * 1.65 + p.y * 2.1);
-          float renewalBand = smoothstep(0.45, 0.95, wavePos);
+          // Efecto de "Glóbulo Rojo Renovándose": onda bio-regenerativa luminosa + filamento de reconstrucción
+          float wavePos = sin(p.x * 3.4 - uTime * 1.75 + p.y * 2.2);
+          float renewalBand = smoothstep(0.48, 0.96, wavePos);
+          float microFilament = smoothstep(0.86, 0.99, sin(p.x * 16.0 + p.y * 14.0 - uTime * 2.4)) * renewalBand;
           float membranePulse = 0.5 + 0.5 * sin(uTime * 2.2 + length(p) * 3.6);
 
           vec3 baseBlood = mix(vec3(0.22, 0.012, 0.038), vec3(0.78, 0.068, 0.155), diff);
@@ -156,9 +170,10 @@
           vec3 coreCol = vec3(1.0, 0.42, 0.48) * centerGlow * 0.36 * (0.82 + 0.18 * membranePulse);
           vec3 rimCol = vec3(1.0, 0.48, 0.58) * rim * 1.15;
           vec3 renewCol = vec3(1.0, 0.72, 0.52) * renewalBand * (0.35 + 0.55 * rim) * (0.8 + 0.2 * membranePulse);
+          vec3 filamentCol = vec3(1.0, 0.86, 0.74) * microFilament * 0.42;
           vec3 specCol = vec3(1.0, 0.90, 0.92) * spec * 0.52;
 
-          col = baseBlood + sssCol + coreCol + rimCol + renewCol + specCol;
+          col = baseBlood + sssCol + coreCol + rimCol + renewCol + filamentCol + specCol;
 
           // Niebla atmosférica por profundidad (eritrocitos lejanos se funden con el plasma)
           float fog = smoothstep(3.0, 8.8, t);

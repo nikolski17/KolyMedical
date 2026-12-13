@@ -5,20 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Centro Hematológico del Perú | KolyMedical — Hematólogo en Lima, Anemias y Leucemias</title>
   <meta name="description" content="Centro Hematológico del Perú (KolyMedical). Atención especializada en Hematología Clínica en Lima: anemias, leucemias, linfomas, plaquetas, coagulación y médula ósea con la Dra. María Fernanda Cueva Urbina.">
-  <meta name="keywords" content="centro hematologico del peru, hematologia en lima, hematologo en lima, tratamiento anemia lima, leucemia hematologo peru, aspirado medula osea lima, trombocitopenia lima, dra maria fernanda cueva urbina, kolymedical hematologia">
-  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="centro hematologico del peru, hematologia en lima, hematologo en lima, clinica hematologica peru, tratamiento anemia lima, leucemia hematologo peru, linfoma mieloma lima, aspirado biopsia medula osea lima, frotis periferico lima, trombocitopenia plaquetas bajas lima, trombofilia anticoagulacion lima, telemedicina hematologia peru, dra maria fernanda cueva urbina, kolymedical hematologia">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="geo.region" content="PE-LIM">
   <meta name="geo.placename" content="Lima">
   <link rel="canonical" href="https://kolymedical.lat/hematologia">
   <link rel="icon" type="image/png" href="Logosinfondo.png">
 
-  <!-- OpenGraph -->
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:site_name" content="Centro Hematológico del Perú — KolyMedical">
   <meta property="og:title" content="Centro Hematológico del Perú | KolyMedical — Hematología Clínica en Lima">
   <meta property="og:description" content="Diagnóstico y tratamiento especializado de anemias, leucemias, linfomas, plaquetas y trastornos de coagulación en Lima y consultas virtuales en todo el Perú.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kolymedical.lat/hematologia">
   <meta property="og:image" content="https://kolymedical.lat/img/staff_cueva.jpg">
   <meta property="og:locale" content="es_PE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Centro Hematológico del Perú | KolyMedical — Hematología en Lima">
+  <meta name="twitter:description" content="Especialistas en anemias, leucemias, linfomas, plaquetas, coagulación y médula ósea en Lima y telemedicina nacional.">
+  <meta name="twitter:image" content="https://kolymedical.lat/img/staff_cueva.jpg">
 
   <!-- Google Analytics & Meta Pixel -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYKLQW97R1"></script>
@@ -39,17 +44,22 @@
   <script src="https://unpkg.com/lucide@1.34.0/dist/umd/lucide.js"
     integrity="sha384-frWQkjuw7X/yo4G2C2YnAAbkHHi7uBnMwf577mOjXDG0me9gl8Yrdyu1BhvS7WX5" crossorigin="anonymous"></script>
 
-  <!-- JSON-LD SEO: MedicalClinic + Physician -->
+  <!-- JSON-LD SEO: MedicalClinic + Physician + AvailableServices -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "name": "Centro Hematológico del Perú — KolyMedical",
     "alternateName": ["Centro Hematológico del Perú", "KolyMedical Hematología"],
+    "description": "División especializada en Hematología Clínica y Oncohematología en Lima, Perú. Diagnóstico y tratamiento de anemias, leucemias, linfomas, mieloma múltiple, trombocitopenia, neutropenia, trombofilia, anticoagulación y procedimientos de médula ósea.",
     "url": "https://kolymedical.lat/hematologia",
     "telephone": "+51987346934",
     "email": "kolymedical26@gmail.com",
     "medicalSpecialty": "Hematology",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Perú"
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Av. Óscar R. Benavides 2521",
@@ -58,12 +68,57 @@
       "postalCode": "15082",
       "addressCountry": "PE"
     },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "19:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "13:00"
+      }
+    ],
+    "availableService": [
+      { "@type": "MedicalProcedure", "name": "Consulta Hematológica Especializada Presencial y Telemedicina" },
+      { "@type": "MedicalTherapy", "name": "Diagnóstico y Tratamiento de Anemias (Ferropénica, Megaloblástica, Hemolítica, Aplásica)" },
+      { "@type": "MedicalTherapy", "name": "Manejo Especializado de Leucemias, Linfomas y Mieloma Múltiple" },
+      { "@type": "MedicalProcedure", "name": "Aspirado de Médula Ósea (Mielograma) y Biopsia de Médula Ósea" },
+      { "@type": "MedicalProcedure", "name": "Lectura de Frotis de Sangre Periférica y Citometría de Flujo" },
+      { "@type": "MedicalTherapy", "name": "Control de Anticoagulación, Trombosis, Trombofilia y Plaquetas (PTI)" }
+    ],
     "physician": {
       "@type": "Physician",
       "name": "Dra. María Fernanda Cueva Urbina",
+      "jobTitle": "Médico Especialista en Hematología Clínica",
       "medicalSpecialty": "Hematology",
       "image": "https://kolymedical.lat/img/staff_cueva.jpg"
     }
+  }
+  </script>
+
+  <!-- JSON-LD SEO: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "KolyMedical",
+        "item": "https://kolymedical.lat/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Centro Hematológico del Perú",
+        "item": "https://kolymedical.lat/hematologia"
+      }
+    ]
   }
   </script>
 
@@ -103,6 +158,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Sí, coordinamos y realizamos estudios de médula ósea (mielograma y biopsia de hueso) con protocolos estériles, anestesia local y análisis hematopatológico especializado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Atienden casos de neutropenia, trombofilia y control de anticoagulación?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Realizamos estudio de neutropenia, leucopenia, trombofilias hereditarias o adquiridas (incluyendo trombosis y gestación) y seguimiento especializado de pacientes anticoagulados."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo agendar consulta hematológica presencial en Lima o por telemedicina?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Contamos con atención presencial en Lima (Av. Óscar R. Benavides 2521) y teleconsulta hematológica directa para pacientes de todo el Perú con reserva inmediata en línea."
         }
       }
     ]
@@ -534,6 +605,6 @@
     integrity="sha384-ysv13JVP3fufiEXfjML9OdCa/rRbMJvUBOWyor82wfuK8INNZAvmbxHgKIHi+oqz" crossorigin="anonymous"></script>
   <script type="module" src="security-utils.mjs?v=20260924b1"></script>
   <script src="app.js?v=20260924b1"></script>
-  <script src="hematologia.js?v=20261213a"></script>
+  <script src="hematologia.js?v=20261213b"></script>
 </body>
 </html>
