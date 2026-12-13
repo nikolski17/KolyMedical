@@ -3,27 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boletín Médico KolyMedical — Formación y avances en medicina</title>
-  <meta name="description" content="Boletín informativo de KolyMedical para profesionales y pacientes: formación médica, medicina regenerativa y novedades de salud.">
+  <title>Editorial Científica KolyMedical — Artículos de Medicina Regenerativa y Hematología</title>
+  <meta name="description" content="Editorial médica de KolyMedical: artículos científicos semanales adaptados en medicina regenerativa, células madre y hematología clínica para médicos.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kolymedical.lat/boletin.html">
   <link rel="icon" type="image/png" href="Logosinfondo.png">
-  <link rel="stylesheet" href="styles.css?v=20260924b1">
+  <link rel="stylesheet" href="styles.css?v=20261213c">
   <!-- Meta Pixel: KOLY BOLETÍN WEB (1079137687941980) -->
   <script src="meta-pixel.js?v=20260830b2"></script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1079137687941980&ev=PageView&noscript=1" alt="" /></noscript>
+  <style>
+    .ed-filter-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+    .ed-filter-pills { display:flex; flex-wrap:wrap; gap:0.55rem; }
+    .ed-filter-pill { padding:0.52rem 1rem; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#273A4C; font-size:0.86rem; font-weight:600; cursor:pointer; transition:all .2s ease; }
+    .ed-filter-pill.active, .ed-filter-pill:hover { background:#00a896; color:#ffffff; border-color:#00a896; }
+    .ed-modal-backdrop { position:fixed; inset:0; z-index:2000; background:rgba(10,20,32,0.72); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:1rem; }
+    .ed-modal-backdrop[hidden] { display:none !important; }
+    .ed-modal-card { width:min(840px, 100%); max-height:90vh; overflow-y:auto; background:#ffffff; color:#1e293b; border-radius:20px; padding:2rem; box-shadow:0 24px 70px rgba(0,0,0,0.35); position:relative; }
+    .ed-modal-close { position:sticky; top:0; float:right; width:36px; height:36px; border-radius:50%; border:1px solid #e2e8f0; background:#f8fafc; color:#0f172a; font-size:1.25rem; cursor:pointer; }
+    .ed-hero-badge { display:inline-flex; align-items:center; gap:8px; padding:0.38rem 0.85rem; border-radius:999px; background:rgba(0,168,150,0.18); border:1px solid rgba(0,168,150,0.4); color:#5eead4; font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.85rem; }
+    @media print {
+      .bulletin-header, .bulletin-hero, #registro-medicos, .bulletin-footer, .ed-modal-close, .ed-no-print { display:none !important; }
+    }
+  </style>
 </head>
 <body class="bulletin-page">
   <header class="bulletin-header">
     <div class="container bulletin-nav">
       <a class="bulletin-brand" href="index.html" aria-label="Ir al inicio de KolyMedical">
         <img src="Logosinfondo.png" width="48" height="48" alt="Logotipo de KolyMedical">
-        <span>KolyMedical<small>Boletín médico</small></span>
+        <span>KolyMedical<small>Editorial Científica</small></span>
       </a>
-      <nav aria-label="Navegación del boletín">
+      <nav aria-label="Navegación de la editorial">
         <a href="index.html">Inicio</a>
-        <a href="#weekly-science-card">Estudios Semanales</a>
-        <a href="#publicacion">Workshop</a>
+        <a href="#catalogo-editorial">Artículos</a>
+        <a href="#sistemas-medicos">Sistemas KolyMedical</a>
         <a class="btn btn-accent" href="#registro-medicos">Suscribirse al Boletín</a>
       </nav>
     </div>
@@ -33,113 +47,74 @@
     <section class="bulletin-hero">
       <div class="container bulletin-hero-grid">
         <div>
-          <span class="bulletin-kicker">Formación médica · Edición 01</span>
-          <h1>Conocimiento médico que avanza con responsabilidad</h1>
-          <p>Un espacio de KolyMedical para compartir formación, novedades y contenidos de medicina regenerativa con información clara y responsable.</p>
+          <span class="ed-hero-badge">Editorial Científica KolyMedical · 2 Estudios Semanales</span>
+          <h1>Artículos clínicos en medicina regenerativa y hematología</h1>
+          <p>Publicación semanal de evidencia científica revisada, adaptada al español clínico para que los médicos puedan consultarla, aplicarla y descargar fichas dentro de nuestra plataforma.</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <a class="btn btn-primary" href="#weekly-science-card">Ver estudios de esta semana</a>
+            <a class="btn btn-primary" href="#catalogo-editorial">Explorar Artículos</a>
             <a class="btn btn-accent" href="#registro-medicos">Suscribirse al Boletín</a>
           </div>
         </div>
-        <img src="boletines/workshop-terapia-celular-2026/flyer-workshop-terapia-celular.webp" width="620" height="620" fetchpriority="high" alt="Workshop Médico Práctico de Terapia Celular en Autismo y Parálisis Cerebral Infantil">
+        <img src="img/tratamiento_celulas_madre.jpg" width="620" height="420" style="border-radius:18px; object-fit:cover; width:100%; height:340px;" fetchpriority="high" alt="Editorial Científica KolyMedical — Medicina Regenerativa y Hematología">
+      </div>
+    </section>
+
+    <section id="catalogo-editorial" class="container" style="margin: 3rem auto;" aria-live="polite">
+      <div class="ed-filter-bar">
+        <div>
+          <span class="bulletin-kicker">Biblioteca Editorial KolyMedical</span>
+          <h2 style="margin:0.3rem 0 0; font-size:1.75rem; color:#273A4C;">Publicaciones Recientes para Médicos</h2>
+        </div>
+        <div class="ed-filter-pills" role="tablist" aria-label="Filtrar artículos por especialidad">
+          <button type="button" class="ed-filter-pill active" data-ed-filter="ALL">Todos</button>
+          <button type="button" class="ed-filter-pill" data-ed-filter="Medicina Regenerativa">Medicina Regenerativa</button>
+          <button type="button" class="ed-filter-pill" data-ed-filter="Hematología Clínica">Hematología Clínica</button>
+        </div>
+      </div>
+      <div id="weekly-science-card"></div>
+    </section>
+
+    <section id="sistemas-medicos" class="container" style="margin: 2.5rem auto;">
+      <div class="bulletin-cta">
+        <div>
+          <span class="bulletin-kicker">Tecnología Clínica para Colegas</span>
+          <h3>¿Deseas implementar los sistemas digitales KolyMedical en tu consultorio o clínica?</h3>
+          <p>Digitaliza historias clínicas, agenda inteligente, órdenes médicas, cotizaciones y facturación electrónica SUNAT en una sola plataforma médica.</p>
+        </div>
+        <a class="btn btn-accent" href="https://wa.me/51987346934?text=Hola%20KolyMedical,%20soy%20m%C3%A9dico%20y%20deseo%20informaci%C3%B3n%20comercial%20sobre%20los%20sistemas%20m%C3%A9dicos%20KolyMedical." target="_blank" rel="noopener noreferrer">Solicitar Demo Comercial</a>
       </div>
     </section>
 
     <section class="bulletin-interest-shell container" id="registro-medicos" aria-labelledby="interest-top-title">
-      <div class="bulletin-interest-intro"><span class="bulletin-kicker">Suscripción médica semanal · Estudios &amp; Sistemas</span><h2 id="interest-top-title">Suscribirse al Boletín Científico KolyMedical</h2><p>Recibe cada semana 2 estudios científicos adaptados (Células Madre / Medicina Regenerativa y Hematología) y conoce nuestros sistemas médicos digitales para tu clínica o consultorio.</p></div>
+      <div class="bulletin-interest-intro">
+        <span class="bulletin-kicker">Suscripción gratuita para médicos · Envío semanal</span>
+        <h2 id="interest-top-title">Suscribirse al Boletín Científico KolyMedical</h2>
+        <p>Recibe cada semana nuestros 2 nuevos estudios adaptados (Medicina Regenerativa y Hematología) y entérate de nuestras soluciones tecnológicas y sistemas clínicos para médicos.</p>
+      </div>
       <form class="bulletin-interest-form" novalidate>
         <fieldset><legend>Datos del profesional</legend><div class="bulletin-form-grid">
           <label>Nombres<input class="form-control" data-field="first-names" autocomplete="given-name" maxlength="80" required></label><label>Apellidos<input class="form-control" data-field="last-names" autocomplete="family-name" maxlength="100" required></label>
           <label>Número de colegiatura<input class="form-control" data-field="medical-license" placeholder="Ej. CMP 12345" maxlength="30" required></label><label>Especialidad <span>(opcional)</span><input class="form-control" data-field="specialty" maxlength="100"></label>
-          <label>Celular<input class="form-control" data-field="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="987 654 321" maxlength="16" required></label><label>Correo profesional<input class="form-control" data-field="email" type="email" autocomplete="email" maxlength="160" required></label>
+          <label>Celular / WhatsApp<input class="form-control" data-field="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="987 654 321" maxlength="16" required></label><label>Correo profesional<input class="form-control" data-field="email" type="email" autocomplete="email" maxlength="160" required></label>
           <label class="bulletin-honeypot" aria-hidden="true">Sitio web<input data-field="website" tabindex="-1" autocomplete="off"></label>
-        </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a enviarme los estudios científicos semanales y contactarme comercialmente sobre los sistemas médicos y capacitaciones KolyMedical.</label><button class="btn btn-accent" type="submit">Suscribirme y recibir estudios</button></fieldset>
-        <p class="bulletin-form-status" data-form-status aria-live="polite"></p><div class="bulletin-form-success" data-form-success hidden><a class="btn btn-primary" data-live-advisor target="_blank" rel="noopener noreferrer">Escribir a un asesor en vivo</a><button class="btn btn-secondary" data-close-form type="button">Cerrar</button></div>
+        </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a enviarme los estudios científicos semanales y contactarme comercialmente sobre los sistemas médicos KolyMedical.</label><button class="btn btn-accent" type="submit">Suscribirme y recibir estudios</button></fieldset>
+        <p class="bulletin-form-status" data-form-status aria-live="polite"></p><div class="bulletin-form-success" data-form-success hidden><a class="btn btn-primary" data-live-advisor target="_blank" rel="noopener noreferrer">Hablar con asesor comercial KolyMedical</a><button class="btn btn-secondary" data-close-form type="button">Cerrar</button></div>
       </form>
     </section>
 
-    <section id="weekly-science-card" class="container" style="margin: 2.5rem auto;" aria-live="polite"></section>
-
-    <article class="bulletin-article container" id="publicacion">
-      <header class="bulletin-article-header">
-        <div class="bulletin-meta"><span>29 de agosto de 2026</span><span>Formación médica</span><span>Lectura: 5 min</span></div>
-        <h2>Workshop Médico Práctico de Terapia Celular</h2>
-        <p class="bulletin-lead">Autismo y parálisis cerebral infantil: vía intratecal y sistémica.</p>
-        <p>Los días viernes 18 y sábado 19 de septiembre de 2026, NOVA STEM LABS y KolyMedical reunirán a médicos interesados en medicina regenerativa para una experiencia intensiva que combina fundamentos académicos, revisión clínica y práctica aplicada.</p>
-        <div class="bulletin-callout"><strong>Workshop VIP:</strong> cupos limitados para 10 médicos nacionales o internacionales.</div>
-      </header>
-
-      <section class="bulletin-facts" aria-label="Información principal">
-        <div><strong>Fechas</strong><span>18 y 19 de septiembre de 2026</span></div>
-        <div><strong>Lugar</strong><span>NOVA STEM LABS, San Miguel, Lima</span></div>
-        <div><strong>Modalidad</strong><span>Académica y práctica presencial</span></div>
-        <div><strong>Dirigido a</strong><span>Profesionales médicos</span></div>
-      </section>
-
-      <section class="bulletin-copy">
-        <h3>¿Qué encontrarás en este workshop?</h3>
-        <ul>
-          <li>Actualización en medicina regenerativa y abordaje clínico de autismo y parálisis cerebral infantil.</li>
-          <li>Terapia celular por vía intratecal y sistémica.</li>
-          <li>Trabajo práctico con médula ósea, BMAC y células mesenquimales de cordón umbilical.</li>
-          <li>Revisión de células madre MUSE y exosomas por vía intranasal.</li>
-          <li>Consideraciones anestésicas, seguridad, preparación, extracción, procesamiento y aplicación.</li>
-          <li>Intercambio profesional y entrega de certificados.</li>
-        </ul>
-      </section>
-
-      <section class="bulletin-investment" aria-labelledby="investment-title">
-        <div><span class="bulletin-kicker">Formato VIP · 10 médicos</span><h3 id="investment-title">Inversión y experiencia incluida</h3><p class="bulletin-price">USD 2,000</p><p>Inversión total del curso. Las condiciones de inscripción se coordinan directamente con el asesor de KolyMedical.</p></div>
-        <div class="bulletin-includes"><h4>Incluye</h4><ul><li>Dos días de formación académica y práctica intensiva.</li><li>Prácticas de preparación, extracción, procesamiento y aplicación.</li><li>Interacción directa con los ponentes y cupo VIP.</li><li>Almuerzos de confraternidad y entrega de certificado.</li><li><strong>Kit del participante:</strong> scrub, mochila, cuaderno, lapicero y credenciales.</li></ul></div>
-      </section>
-
-      <figure class="bulletin-feature-image">
-        <img src="boletines/workshop-terapia-celular-2026/afiche-workshop-terapia-celular.webp" width="1256" height="1256" decoding="async" alt="Afiche del workshop con los doctores Mario Pereyra, Joan Pedraza y Kevin Araujo">
-        <figcaption>Dos días de formación médica intensiva con tres ponentes y práctica aplicada.</figcaption>
-      </figure>
-
-      <section class="bulletin-copy">
-        <h3>Ponentes</h3>
-        <div class="bulletin-speakers">
-          <div><strong>Dr. Joan Pedraza</strong><span>Médico patólogo · CMP 68268 · RNE 42863</span></div>
-          <div><strong>Dr. Mario Pereyra Rimachi</strong><span>Médico pediatra · CMP 59604 · RNE 44390</span></div>
-          <div><strong>Dr. Kevin Elias Araujo Diaz</strong><span>Médico anestesiólogo · CMP 104456 · RNE 47733</span></div>
-        </div>
-      </section>
-
-      <section class="bulletin-gallery" aria-labelledby="cronograma-title">
-        <h3 id="cronograma-title">Cronograma académico</h3>
-        <img src="boletines/workshop-terapia-celular-2026/portada-cronograma.webp" width="1256" height="1256" loading="lazy" decoding="async" alt="Portada del cronograma académico del workshop">
-        <div class="bulletin-schedule-grid">
-          <img src="boletines/workshop-terapia-celular-2026/cronograma-dia-1.webp" width="1256" height="1256" loading="lazy" decoding="async" alt="Cronograma del día 1, viernes 18 de septiembre de 2026">
-          <img src="boletines/workshop-terapia-celular-2026/cronograma-dia-2.webp" width="1256" height="1256" loading="lazy" decoding="async" alt="Cronograma del día 2, sábado 19 de septiembre de 2026">
-        </div>
-      </section>
-
-      <section class="bulletin-cta">
-        <div><span class="bulletin-kicker">Cupos limitados</span><h3>Reserva tu participación</h3><p>Solicita información sobre inscripción, disponibilidad y condiciones del workshop.</p></div>
-        <a class="btn btn-accent" href="https://wa.me/51987346934?text=Hola%20KolyMedical,%20deseo%20reservar%20mi%20participación%20en%20el%20Workshop%20Médico" target="_blank" rel="noopener noreferrer">WhatsApp 987 346 934</a>
-      </section>
-
-      <section class="bulletin-interest-shell bulletin-interest-final" aria-labelledby="interest-bottom-title">
-        <div class="bulletin-interest-intro"><span class="bulletin-kicker">¿Deseas participar?</span><h3 id="interest-bottom-title">Conversemos directamente contigo</h3><p>Completa tus datos profesionales y nuestro equipo comercial podrá brindarte disponibilidad, inversión vigente y condiciones de inscripción.</p></div>
-        <form class="bulletin-interest-form" novalidate>
-          <fieldset><legend>Datos del profesional</legend><div class="bulletin-form-grid">
-            <label>Nombres<input class="form-control" data-field="first-names" autocomplete="given-name" maxlength="80" required></label><label>Apellidos<input class="form-control" data-field="last-names" autocomplete="family-name" maxlength="100" required></label>
-            <label>Número de colegiatura<input class="form-control" data-field="medical-license" placeholder="Ej. CMP 12345" maxlength="30" required></label><label>Especialidad <span>(opcional)</span><input class="form-control" data-field="specialty" maxlength="100"></label>
-            <label>Celular<input class="form-control" data-field="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="987 654 321" maxlength="16" required></label><label>Correo profesional<input class="form-control" data-field="email" type="email" autocomplete="email" maxlength="160" required></label>
-            <label class="bulletin-honeypot" aria-hidden="true">Sitio web<input data-field="website" tabindex="-1" autocomplete="off"></label>
-          </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a enviarme los estudios científicos semanales y contactarme comercialmente sobre los sistemas médicos y capacitaciones KolyMedical.</label><button class="btn btn-accent" type="submit">Suscribirme y recibir estudios</button></fieldset>
-          <p class="bulletin-form-status" data-form-status aria-live="polite"></p><div class="bulletin-form-success" data-form-success hidden><a class="btn btn-primary" data-live-advisor target="_blank" rel="noopener noreferrer">Escribir a un asesor en vivo</a><button class="btn btn-secondary" data-close-form type="button">Cerrar</button></div>
-        </form>
-      </section>
-
-      <aside class="bulletin-disclaimer"><strong>Nota informativa.</strong> Este contenido está dirigido a profesionales médicos y tiene fines de formación y actualización. La indicación de procedimientos y terapias debe realizarse mediante evaluación clínica individual, consentimiento informado y cumplimiento de la normativa sanitaria aplicable.</aside>
-    </article>
+    <aside class="bulletin-disclaimer container"><strong>Nota editorial.</strong> Los artículos publicados en la Editorial Científica KolyMedical están dirigidos a profesionales de la salud con fines de actualización académica y clínica. Toda decisión terapéutica debe individualizarse según evaluación médica.</aside>
   </main>
 
-  <footer class="bulletin-footer"><div class="container"><span>KolyMedical · Innovation · Precision · Care</span><a href="index.html">Volver al sitio principal</a></div></footer>
+  <!-- Modal Lector Interno de Artículos (100% dentro de KolyMedical, sin salida a terceros) -->
+  <div id="editorial-reader-modal" class="ed-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ed-modal-title">
+    <article class="ed-modal-card">
+      <button type="button" class="ed-modal-close" id="ed-modal-close" aria-label="Cerrar artículo">&times;</button>
+      <div id="ed-modal-body"></div>
+    </article>
+  </div>
+
+  <footer class="bulletin-footer"><div class="container"><span>Editorial Científica KolyMedical · Innovation · Precision · Care</span><a href="index.html">Volver al sitio principal</a></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4/dist/umd/supabase.js" integrity="sha384-ysv13JVP3fufiEXfjML9OdCa/rRbMJvUBOWyor82wfuK8INNZAvmbxHgKIHi+oqz" crossorigin="anonymous"></script>
-  <script type="module" src="bulletin.js?v=20260830b3"></script>
+  <script type="module" src="bulletin.js?v=20261213c"></script>
 </body>
 </html>

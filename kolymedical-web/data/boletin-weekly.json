@@ -1,43 +1,51 @@
 {
-  "updated_at": "2026-12-13T19:34:24.705Z",
+  "updated_at": "2026-12-13T20:27:14.633Z",
   "week": 50,
-  "topic": "Exosomas y Regeneración Tisular",
-  "image": "img/tratamiento_celulas_madre.jpg",
-  "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
-  "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa",
-  "journal": "Journal of Extracellular Vesicles",
-  "year": 2018,
-  "cited_by_count": 11977,
-  "doi": "https://doi.org/10.1080/20013078.2018.1535750",
-  "scihub_ref": "https://sci-hub.se/10.1080/20013078.2018.1535750",
-  "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncos...",
-  "kolymedical_adaptation": "Estandarización de terapias biológicas libres de células y bioseguridad en consulta especializada.",
+  "editorial": "Editorial Científica KolyMedical",
   "articles": [
     {
-      "topic": "Exosomas y Regeneración Tisular",
+      "id": "km-ed-50-10-1080-20013078-2018-1535750",
+      "ref_code": "10.1080/20013078.2018.1535750",
+      "week": 50,
+      "published_label": "Semana 50 · 2026",
+      "category": "Medicina Regenerativa",
+      "topic": "Exosomas y Vesículas Extracelulares",
       "image": "img/tratamiento_celulas_madre.jpg",
       "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
-      "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa",
+      "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa, María José Alcaraz",
       "journal": "Journal of Extracellular Vesicles",
       "year": 2018,
       "cited_by_count": 11977,
-      "doi": "https://doi.org/10.1080/20013078.2018.1535750",
-      "scihub_ref": "https://sci-hub.se/10.1080/20013078.2018.1535750",
-      "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncos...",
-      "kolymedical_adaptation": "Estandarización de terapias biológicas libres de células y bioseguridad en consulta especializada."
+      "reference_citation": "Journal of Extracellular Vesicles (2018) · Ref. científica: 10.1080/20013078.2018.1535750",
+      "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations...",
+      "clinical_points": [
+        "Potencial paracrino de vesículas extracelulares y exosomas en reparación tisular libre de células.",
+        "Estándares internacionales de caracterización, pureza y bioseguridad clínica.",
+        "Documentación clínica y consentimiento informado trazable en plataforma médica."
+      ],
+      "kolymedical_adaptation": "Estandarización de terapias biológicas avanzadas y control de calidad dentro del flujo asistencial KolyMedical."
     },
     {
-      "topic": "Plaquetas, Coagulación y Médula Ósea",
+      "id": "km-ed-50-10-1182-bloodadvances-2019000966",
+      "ref_code": "10.1182/bloodadvances.2019000966",
+      "week": 50,
+      "published_label": "Semana 50 · 2026",
+      "category": "Hematología Clínica",
+      "topic": "Hematología · Plaquetas y Coagulación (PTI)",
       "image": "img/pulmonares.jpg",
-      "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update by the Infectious Diseases Society of America",
-      "authors": "Thomas F. Patterson, George R. Thompson, David W. Denning",
-      "journal": "Clinical Infectious Diseases",
-      "year": 2016,
-      "cited_by_count": 3298,
-      "doi": "https://doi.org/10.1093/cid/ciw326",
-      "scihub_ref": "https://sci-hub.se/10.1093/cid/ciw326",
-      "summary": "It is important to realize that guidelines cannot always account for individual variation among patients. They are not intended to supplant physician judgment with respect to particular patients or special clinical situations. IDSA considers adherence to these guidelines to be voluntary, with the ultimate determinat...",
-      "kolymedical_adaptation": "Evaluación integral de trombocitopenia, coagulopatías y estudios de médula ósea en Lima."
+      "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
+      "authors": "Cindy E. Neunert, Deirdra R. Terrell, Donald M. Arnold, George R. Buchanan",
+      "journal": "Blood Advances",
+      "year": 2019,
+      "cited_by_count": 1692,
+      "reference_citation": "Blood Advances (2019) · Ref. científica: 10.1182/bloodadvances.2019000966",
+      "summary": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that include...",
+      "clinical_points": [
+        "Abordaje diagnóstico de trombocitopenia inmune primaria (PTI) y descarte de causas secundarias.",
+        "Umbrales de tratamiento, manejo de sangrado y control ambulatorio de recuento plaquetario.",
+        "Alertas clínicas automatizadas para valores críticos de plaquetas y coagulación."
+      ],
+      "kolymedical_adaptation": "Protocolos hematológicos KolyMedical para evaluación de plaquetas, coagulopatías y estudios de médula ósea."
     }
   ]
 }
