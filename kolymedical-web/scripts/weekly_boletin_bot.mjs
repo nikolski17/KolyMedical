@@ -1,7 +1,8 @@
 // scripts/weekly_boletin_bot.mjs
 // Bot semanal de Editorial Científica KolyMedical
 // Extrae 2 artículos científicos revisados por pares cada semana (1 Medicina Regenerativa/Células Madre + 1 Hematología Clínica),
-// los adapta al formato editorial interno de KolyMedical (sin enlaces externos a Sci-Hub) y mantiene archivo en data/boletin-weekly.json.
+// los estructura en formato bilingüe (ES / EN) dentro de la plataforma KolyMedical (sin enlaces externos a Sci-Hub)
+// y mantiene archivo en data/boletin-weekly.json.
 
 import fs from 'fs';
 import path from 'path';
@@ -16,37 +17,61 @@ const REGENERATIVE_TOPICS = [
     category: 'Medicina Regenerativa',
     query: 'mesenchymal stem cells regenerative medicine clinical trial',
     label: 'Células Madre & Medicina Regenerativa',
-    image: 'img/tratamiento_celulas_madre.jpg',
-    points: [
+    image: 'editorial-regenerativa.jpg',
+    titleEsPrefix: 'Revisión Clínica en Terapia Celular Mesenquimal',
+    summaryEs: 'Estudio clínico de referencia sobre la seguridad biológica, capacidad inmunomoduladora y reparación tisular mediante células madre mesenquimales y sus mediadores paracrinos en medicina regenerativa moderna.',
+    pointsEs: [
       'Evaluación de seguridad biológica y respuesta tisular en protocolos con células madre mesenquimales.',
       'Importancia de la trazabilidad celular, dosis estandarizada y criterios de selección del paciente.',
       'Integración de seguimiento clínico longitudinal mediante historia clínica electrónica especializada.'
     ],
-    kolyFocus: 'Protocolos KolyMedical de terapia celular con trazabilidad digital de dosis, evolución clínica y control post-procedimiento.'
+    pointsEn: [
+      'Biological safety and tissue-repair assessment in mesenchymal stem cell clinical protocols.',
+      'Standardized dosing, cellular traceability, and patient selection criteria.',
+      'Longitudinal clinical outcome tracking inside specialized electronic health records.'
+    ],
+    kolyFocusEs: 'Protocolos KolyMedical de terapia celular con trazabilidad digital de dosis, evolución clínica y control post-procedimiento.',
+    kolyFocusEn: 'KolyMedical cellular therapy protocols featuring digital dose traceability, clinical progression, and post-procedure monitoring.'
   },
   {
     category: 'Medicina Regenerativa',
     query: 'Wharton jelly mesenchymal stromal cells knee osteoarthritis',
     label: 'Terapia Celular Osteoarticular',
-    image: 'img/artrosis.jpg',
-    points: [
+    image: 'editorial-regenerativa.jpg',
+    titleEsPrefix: 'Evidencia en Terapia Celular Osteoarticular',
+    summaryEs: 'Análisis de eficacia clínica en regeneración condral, reducción de inflamación sinovial y mejora funcional articular mediante células estromales mesenquimales en pacientes con artrosis.',
+    pointsEs: [
       'Reducción del dolor articular y modulación inflamatoria en artrosis de rodilla y lesiones condrales.',
       'Comparación clínica frente a terapias convencionales y necesidad de seguimiento funcional.',
       'Registro estructurado de escalas de dolor, movilidad e imágenes diagnósticas.'
     ],
-    kolyFocus: 'Aplicación clínica guiada en patología articular con registro automatizado de evolución en el sistema KolyMedical.'
+    pointsEn: [
+      'Joint pain reduction and inflammatory modulation in knee osteoarthritis and chondral lesions.',
+      'Clinical comparison against conventional therapies and structured functional follow-up.',
+      'Structured tracking of pain scores, mobility metrics, and diagnostic imaging.'
+    ],
+    kolyFocusEs: 'Aplicación clínica guiada en patología articular con registro automatizado de evolución en el sistema KolyMedical.',
+    kolyFocusEn: 'Guided clinical application in joint pathology with automated outcome tracking in KolyMedical EHR.'
   },
   {
     category: 'Medicina Regenerativa',
     query: 'exosomes extracellular vesicles mesenchymal stem cells regeneration',
     label: 'Exosomas y Vesículas Extracelulares',
-    image: 'img/tratamiento_celulas_madre.jpg',
-    points: [
+    image: 'editorial-regenerativa.jpg',
+    titleEsPrefix: 'Consenso Científico en Exosomas y Vesículas Extracelulares',
+    summaryEs: 'Guía internacional sobre caracterización, pureza, mecanismo paracrino y estándares de calidad para el estudio y aplicación clínica responsable de vesículas extracelulares y exosomas en regeneración tisular.',
+    pointsEs: [
       'Potencial paracrino de vesículas extracelulares y exosomas en reparación tisular libre de células.',
       'Estándares internacionales de caracterización, pureza y bioseguridad clínica.',
       'Documentación clínica y consentimiento informado trazable en plataforma médica.'
     ],
-    kolyFocus: 'Estandarización de terapias biológicas avanzadas y control de calidad dentro del flujo asistencial KolyMedical.'
+    pointsEn: [
+      'Paracrine potential of extracellular vesicles and exosomes in cell-free tissue repair.',
+      'International standards for characterization, purity, and clinical biosafety.',
+      'Traceable clinical documentation and informed consent within the medical platform.'
+    ],
+    kolyFocusEs: 'Estandarización de terapias biológicas avanzadas y control de calidad dentro del flujo asistencial KolyMedical.',
+    kolyFocusEn: 'Standardization of advanced biologic therapies and quality control inside the KolyMedical clinical workflow.'
   }
 ];
 
@@ -56,39 +81,63 @@ const HEMATOLOGY_TOPICS = [
     query: 'iron deficiency anemia ferritin hepcidin diagnosis treatment',
     label: 'Hematología · Anemias y Metabolismo del Hierro',
     mustMatch: /anemia|iron|ferritin|hemoglobin|hepcidin|hematolog/i,
-    image: 'img/fibroscan_estudio.jpg',
-    points: [
+    image: 'editorial-hematologia.jpg',
+    titleEsPrefix: 'Guía Clínica en Diagnóstico y Manejo de Anemias',
+    summaryEs: 'Actualización hematológica sobre interpretación de ferritina, saturación de transferrina y hepcidina para diferenciar anemia ferropénica absoluta de anemia inflamatoria y optimizar su reposición.',
+    pointsEs: [
       'Interpretación precisa de ferritina, saturación de transferrina y hepcidina en anemia ferropénica.',
       'Criterios clínicos para diferenciar anemia por déficit absoluto frente a anemia inflamatoria crónica.',
       'Estrategias de reposición intravenosa segura y monitoreo de respuesta hematológica.'
     ],
-    kolyFocus: 'Enfoque del Centro Hematológico del Perú (KolyMedical) para diagnóstico diferencial temprano y seguimiento de hemograma.'
+    pointsEn: [
+      'Accurate interpretation of ferritin, transferrin saturation, and hepcidin in iron deficiency anemia.',
+      'Clinical criteria to distinguish absolute iron deficiency from anemia of chronic inflammation.',
+      'Safe intravenous iron repletion strategies and hematologic response monitoring.'
+    ],
+    kolyFocusEs: 'Enfoque del Centro Hematológico del Perú (KolyMedical) para diagnóstico diferencial temprano y seguimiento de hemograma.',
+    kolyFocusEn: 'Centro Hematológico del Perú (KolyMedical) clinical approach for early differential diagnosis and CBC monitoring.'
   },
   {
     category: 'Hematología Clínica',
     query: 'chronic myeloid leukemia tyrosine kinase inhibitors hematology',
     label: 'Oncohematología · Leucemias y Terapia Dirigida',
     mustMatch: /leukemia|lymphoma|myeloma|hematolog|marrow/i,
-    image: 'img/autovacunas_oncologia.jpg',
-    points: [
+    image: 'editorial-hematologia.jpg',
+    titleEsPrefix: 'Actualización Oncohematológica en Leucemias',
+    summaryEs: 'Revisión especializada sobre monitoreo molecular, respuesta citogenética y manejo integral de pacientes con leucemias crónicas y agudas bajo protocolos hematológicos contemporáneos.',
+    pointsEs: [
       'Avances en respuesta molecular profunda y monitoreo citogenético en leucemias crónicas.',
       'Detección oportuna de alteraciones leucocitarias y criterios de derivación al hematólogo.',
       'Seguimiento estructurado de adherencia terapéutica y toxicidad hematológica.'
     ],
-    kolyFocus: 'Soporte oncohematológico especializado con control longitudinal de resultados de laboratorio en historia clínica.'
+    pointsEn: [
+      'Advances in deep molecular response and cytogenetic monitoring in chronic leukemias.',
+      'Early detection of leukocyte abnormalities and hematology referral criteria.',
+      'Structured monitoring of therapeutic adherence and hematologic toxicity.'
+    ],
+    kolyFocusEs: 'Soporte oncohematológico especializado con control longitudinal de resultados de laboratorio en historia clínica.',
+    kolyFocusEn: 'Specialized oncohematology support with longitudinal lab tracking inside the electronic clinical record.'
   },
   {
     category: 'Hematología Clínica',
     query: 'primary immune thrombocytopenia ITP platelets treatment guidelines',
     label: 'Hematología · Plaquetas y Coagulación (PTI)',
     mustMatch: /thrombocytopenia|platelet|itp|coagul|hematolog/i,
-    image: 'img/pulmonares.jpg',
-    points: [
+    image: 'editorial-hematologia.jpg',
+    titleEsPrefix: 'Guía Clínica en Trombocitopenia Inmune y Plaquetas',
+    summaryEs: 'Consenso hematológico actualizado sobre criterios diagnósticos, umbrales terapéuticos, manejo del riesgo hemorrágico y seguimiento ambulatorio de pacientes con plaquetas bajas (PTI).',
+    pointsEs: [
       'Abordaje diagnóstico de trombocitopenia inmune primaria (PTI) y descarte de causas secundarias.',
       'Umbrales de tratamiento, manejo de sangrado y control ambulatorio de recuento plaquetario.',
       'Alertas clínicas automatizadas para valores críticos de plaquetas y coagulación.'
     ],
-    kolyFocus: 'Protocolos hematológicos KolyMedical para evaluación de plaquetas, coagulopatías y estudios de médula ósea.'
+    pointsEn: [
+      'Diagnostic workup of primary immune thrombocytopenia (ITP) and exclusion of secondary causes.',
+      'Treatment thresholds, bleeding management, and outpatient platelet count monitoring.',
+      'Automated clinical alerts for critical platelet and coagulation laboratory values.'
+    ],
+    kolyFocusEs: 'Protocolos hematológicos KolyMedical para evaluación de plaquetas, coagulopatías y estudios de médula ósea.',
+    kolyFocusEn: 'KolyMedical hematology protocols for platelet evaluation, coagulopathies, and bone marrow studies.'
   }
 ];
 
@@ -128,7 +177,8 @@ async function fetchTopicArticle(topic, weekNum, excludeIds = new Set()) {
 
   const cleanDoi = String(chosen.doi || '').replace(/^https?:\/\/doi\.org\//i, '');
   const abstractFull = reconstructAbstract(chosen.abstract_inverted_index);
-  const summary = abstractFull.length > 520 ? abstractFull.slice(0, 517).trim() + '...' : abstractFull;
+  const previewEn = abstractFull.length > 260 ? abstractFull.slice(0, 257).trim() + '...' : abstractFull;
+  const fullEn = abstractFull.length > 1400 ? abstractFull.slice(0, 1397).trim() + '...' : abstractFull;
   const authors = (chosen.authorships || []).slice(0, 4).map((a) => a.author?.display_name).filter(Boolean).join(', ');
   const journal = chosen.primary_location?.source?.display_name || 'Publicación Científica Indexada';
   const year = chosen.publication_year || new Date().getFullYear();
@@ -141,15 +191,29 @@ async function fetchTopicArticle(topic, weekNum, excludeIds = new Set()) {
     category: topic.category,
     topic: topic.label,
     image: topic.image,
-    title: chosen.title,
     authors,
     journal,
     year,
     cited_by_count: chosen.cited_by_count || 0,
-    reference_citation: `${journal} (${year}) · Ref. científica: ${cleanDoi}`,
-    summary,
-    clinical_points: topic.points,
-    kolymedical_adaptation: topic.kolyFocus
+    reference_citation: `${journal} (${year}) · Ref. editorial: ${cleanDoi}`,
+    title: chosen.title,
+    summary: previewEn,
+    es: {
+      title: `${topic.titleEsPrefix}: ${chosen.title}`,
+      summary: topic.summaryEs,
+      full_body: `${topic.summaryEs}\n\nResumen del estudio indexado (${journal}, ${year}): ${fullEn}`,
+      clinical_points: topic.pointsEs,
+      kolymedical_adaptation: topic.kolyFocusEs
+    },
+    en: {
+      title: chosen.title,
+      summary: previewEn,
+      full_body: fullEn,
+      clinical_points: topic.pointsEn,
+      kolymedical_adaptation: topic.kolyFocusEn
+    },
+    clinical_points: topic.pointsEs,
+    kolymedical_adaptation: topic.kolyFocusEs
   };
 }
 

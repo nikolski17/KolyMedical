@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T20:27:14.633Z",
+  "updated_at": "2026-12-13T20:38:10.432Z",
   "week": 50,
   "editorial": "Editorial Científica KolyMedical",
   "articles": [
@@ -10,14 +10,36 @@
       "published_label": "Semana 50 · 2026",
       "category": "Medicina Regenerativa",
       "topic": "Exosomas y Vesículas Extracelulares",
-      "image": "img/tratamiento_celulas_madre.jpg",
-      "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+      "image": "editorial-regenerativa.jpg",
       "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa, María José Alcaraz",
       "journal": "Journal of Extracellular Vesicles",
       "year": 2018,
       "cited_by_count": 11977,
-      "reference_citation": "Journal of Extracellular Vesicles (2018) · Ref. científica: 10.1080/20013078.2018.1535750",
-      "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations...",
+      "reference_citation": "Journal of Extracellular Vesicles (2018) · Ref. editorial: 10.1080/20013078.2018.1535750",
+      "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+      "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, call...",
+      "es": {
+        "title": "Consenso Científico en Exosomas y Vesículas Extracelulares: Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+        "summary": "Guía internacional sobre caracterización, pureza, mecanismo paracrino y estándares de calidad para el estudio y aplicación clínica responsable de vesículas extracelulares y exosomas en regeneración tisular.",
+        "full_body": "Guía internacional sobre caracterización, pureza, mecanismo paracrino y estándares de calidad para el estudio y aplicación clínica responsable de vesículas extracelulares y exosomas en regeneración tisular.\n\nResumen del estudio indexado (Journal of Extracellular Vesicles, 2018): The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations, and to characterize properly. The International Society for Extracellular Vesicles (ISEV) proposed Minimal Information for Studies of Extracellular Vesicles (\"MISEV\") guidelines for the field in 2014. We now update these \"MISEV2014\" guidelines based on evolution of the collective knowledge in the last four years. An important point to consider is that ascribing a specific function to EVs in general, or to subtypes of EVs, requires reporting of specific information beyond mere description of function in a crude, potentially contaminated, and heterogeneous preparation. For example, claims that exosomes are endowed with exquisite and specific activities remain difficult to support experimentally, given our still limited knowledge of their specific molecular machineries of biogenesis and release, as compared with other biophysically similar EVs. The MISEV2018 guidelines...",
+        "clinical_points": [
+          "Potencial paracrino de vesículas extracelulares y exosomas en reparación tisular libre de células.",
+          "Estándares internacionales de caracterización, pureza y bioseguridad clínica.",
+          "Documentación clínica y consentimiento informado trazable en plataforma médica."
+        ],
+        "kolymedical_adaptation": "Estandarización de terapias biológicas avanzadas y control de calidad dentro del flujo asistencial KolyMedical."
+      },
+      "en": {
+        "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+        "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, call...",
+        "full_body": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations, and to characterize properly. The International Society for Extracellular Vesicles (ISEV) proposed Minimal Information for Studies of Extracellular Vesicles (\"MISEV\") guidelines for the field in 2014. We now update these \"MISEV2014\" guidelines based on evolution of the collective knowledge in the last four years. An important point to consider is that ascribing a specific function to EVs in general, or to subtypes of EVs, requires reporting of specific information beyond mere description of function in a crude, potentially contaminated, and heterogeneous preparation. For example, claims that exosomes are endowed with exquisite and specific activities remain difficult to support experimentally, given our still limited knowledge of their specific molecular machineries of biogenesis and release, as compared with other biophysically similar EVs. The MISEV2018 guidelines...",
+        "clinical_points": [
+          "Paracrine potential of extracellular vesicles and exosomes in cell-free tissue repair.",
+          "International standards for characterization, purity, and clinical biosafety.",
+          "Traceable clinical documentation and informed consent within the medical platform."
+        ],
+        "kolymedical_adaptation": "Standardization of advanced biologic therapies and quality control inside the KolyMedical clinical workflow."
+      },
       "clinical_points": [
         "Potencial paracrino de vesículas extracelulares y exosomas en reparación tisular libre de células.",
         "Estándares internacionales de caracterización, pureza y bioseguridad clínica.",
@@ -32,14 +54,36 @@
       "published_label": "Semana 50 · 2026",
       "category": "Hematología Clínica",
       "topic": "Hematología · Plaquetas y Coagulación (PTI)",
-      "image": "img/pulmonares.jpg",
-      "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
+      "image": "editorial-hematologia.jpg",
       "authors": "Cindy E. Neunert, Deirdra R. Terrell, Donald M. Arnold, George R. Buchanan",
       "journal": "Blood Advances",
       "year": 2019,
       "cited_by_count": 1692,
-      "reference_citation": "Blood Advances (2019) · Ref. científica: 10.1182/bloodadvances.2019000966",
-      "summary": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that include...",
+      "reference_citation": "Blood Advances (2019) · Ref. editorial: 10.1182/bloodadvances.2019000966",
+      "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
+      "summary": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based gu...",
+      "es": {
+        "title": "Guía Clínica en Trombocitopenia Inmune y Plaquetas: American Society of Hematology 2019 guidelines for immune thrombocytopenia",
+        "summary": "Consenso hematológico actualizado sobre criterios diagnósticos, umbrales terapéuticos, manejo del riesgo hemorrágico y seguimiento ambulatorio de pacientes con plaquetas bajas (PTI).",
+        "full_body": "Consenso hematológico actualizado sobre criterios diagnósticos, umbrales terapéuticos, manejo del riesgo hemorrágico y seguimiento ambulatorio de pacientes con plaquetas bajas (PTI).\n\nResumen del estudio indexado (Blood Advances, 2019): BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that included 8 adult clinical experts, 5 pediatric clinical experts, 2 methodologists with expertise in ITP, and 2 patient representatives. The panel was balanced to minimize potential bias from conflicts of interest. The panel reviewed the ASH 2011 guideline recommendations and prioritized questions. The panel used the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach, including evidence-to-decision frameworks, to appraise evidence (up to May 2017) and formulate recommendations. RESULTS: The panel agreed on 21 recommendations covering management of ITP in adults and children with newly diagnosed, persistent, and chronic disease refractory to first-line therapy who have non-life-threatening bleeding. Management approaches included: observation, corticosteroids, IV immunoglobulin, anti-D immunoglobulin, rituximab, splenectomy, and thrombopoietin r...",
+        "clinical_points": [
+          "Abordaje diagnóstico de trombocitopenia inmune primaria (PTI) y descarte de causas secundarias.",
+          "Umbrales de tratamiento, manejo de sangrado y control ambulatorio de recuento plaquetario.",
+          "Alertas clínicas automatizadas para valores críticos de plaquetas y coagulación."
+        ],
+        "kolymedical_adaptation": "Protocolos hematológicos KolyMedical para evaluación de plaquetas, coagulopatías y estudios de médula ósea."
+      },
+      "en": {
+        "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
+        "summary": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based gu...",
+        "full_body": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that included 8 adult clinical experts, 5 pediatric clinical experts, 2 methodologists with expertise in ITP, and 2 patient representatives. The panel was balanced to minimize potential bias from conflicts of interest. The panel reviewed the ASH 2011 guideline recommendations and prioritized questions. The panel used the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach, including evidence-to-decision frameworks, to appraise evidence (up to May 2017) and formulate recommendations. RESULTS: The panel agreed on 21 recommendations covering management of ITP in adults and children with newly diagnosed, persistent, and chronic disease refractory to first-line therapy who have non-life-threatening bleeding. Management approaches included: observation, corticosteroids, IV immunoglobulin, anti-D immunoglobulin, rituximab, splenectomy, and thrombopoietin r...",
+        "clinical_points": [
+          "Diagnostic workup of primary immune thrombocytopenia (ITP) and exclusion of secondary causes.",
+          "Treatment thresholds, bleeding management, and outpatient platelet count monitoring.",
+          "Automated clinical alerts for critical platelet and coagulation laboratory values."
+        ],
+        "kolymedical_adaptation": "KolyMedical hematology protocols for platelet evaluation, coagulopathies, and bone marrow studies."
+      },
       "clinical_points": [
         "Abordaje diagnóstico de trombocitopenia inmune primaria (PTI) y descarte de causas secundarias.",
         "Umbrales de tratamiento, manejo de sangrado y control ambulatorio de recuento plaquetario.",
