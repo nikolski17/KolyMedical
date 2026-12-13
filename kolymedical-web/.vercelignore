@@ -2,6 +2,9 @@
 # signatures, development artifacts, and source data must never be uploaded.
 /*
 !index.html
+!hematologia.html
+!hematologia.css
+!hematologia.js
 !admin.html
 !boletin.html
 !boletines/**
@@ -41,6 +44,9 @@
 !/kolymedical-web/
 /kolymedical-web/*
 !/kolymedical-web/index.html
+!/kolymedical-web/hematologia.html
+!/kolymedical-web/hematologia.css
+!/kolymedical-web/hematologia.js
 !/kolymedical-web/admin.html
 !/kolymedical-web/boletin.html
 !/kolymedical-web/boletines/

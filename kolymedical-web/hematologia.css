@@ -1,0 +1,885 @@
+/* ==========================================================================
+   CENTRO HEMATOLÓGICO DEL PERÚ — KOLYMEDICAL
+   Paleta Biomédica Carmesí (#9B1B30 / #D62839) + Blanco Clínico (#FFFFFF / #FAF7F7)
+   ========================================================================== */
+:root {
+  --hm-crimson: #9B1B30;
+  --hm-ruby: #D62839;
+  --hm-rose: #FF4D6D;
+  --hm-deep: #120408;
+  --hm-deep-alt: #1f070e;
+  --hm-ink: #1E242B;
+  --hm-muted: #5C6672;
+  --hm-white: #FFFFFF;
+  --hm-pearl: #FAF7F7;
+  --hm-border: #EADFE1;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+html {
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: clip !important;
+  scroll-behavior: smooth;
+}
+
+body#hematology-web {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: clip !important;
+  background: var(--hm-pearl);
+  color: var(--hm-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hm-container {
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. HEADER FLOTANTE TRANSLÚCIDO AL HACER SCROLL
+   ========================================================================== */
+.hm-header {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  width: min(640px, calc(100% - 24px));
+  z-index: 1000;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(1.7);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 36px rgba(18, 4, 8, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transform: translate(-50%, -140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .45s var(--ease), opacity .35s ease;
+}
+
+body.scrolled .hm-header {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hm-header-inner {
+  padding: 0.42rem 0.75rem 0.42rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hm-brand-clean {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.hm-brand-clean img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.hm-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.hm-brand-title {
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1E242B;
+  letter-spacing: -0.02em;
+}
+
+.hm-brand-title strong {
+  color: var(--hm-crimson);
+  font-weight: 800;
+}
+
+.hm-brand-sub {
+  font-size: 0.48rem;
+  letter-spacing: 0.16em;
+  color: var(--hm-muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.hm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hm-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 27, 48, 0.22);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--hm-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hm-lang-btn .lang-active { color: var(--hm-ruby); }
+
+.hm-cta-pill {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--hm-crimson) 0%, var(--hm-ruby) 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(214, 40, 57, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hm-cta-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(214, 40, 57, 0.42);
+}
+
+.hm-burger-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 27, 48, 0.22);
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hm-burger-btn span {
+  display: block;
+  width: 16px;
+  height: 1.8px;
+  background: #1E242B;
+  border-radius: 2px;
+  transition: transform 0.22s ease;
+}
+
+.hm-burger-btn[aria-expanded="true"] span:first-child { transform: translateY(3.4px) rotate(45deg); }
+.hm-burger-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.4px) rotate(-45deg); }
+
+.hm-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(280px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(155, 27, 48, 0.16);
+  box-shadow: 0 22px 50px rgba(18, 4, 8, 0.2);
+}
+
+.hm-dropdown[hidden] { display: none !important; }
+
+.hm-dropdown > a {
+  padding: 9px 13px;
+  border-radius: 10px;
+  color: var(--hm-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.hm-dropdown > a:hover {
+  background: rgba(214, 40, 57, 0.1);
+  color: var(--hm-ruby);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   2. HERO CON GLÓBULOS ROJOS 3D EN MOVIMIENTO
+   ========================================================================== */
+.hm-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 90% 80% at 72% 45%, #3d0916 0%, #1d050b 52%, #0e0205 100%);
+  color: #ffffff;
+}
+
+#rbc-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.hm-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(96deg, rgba(12, 2, 5, 0.82) 0%, rgba(18, 4, 8, 0.48) 54%, rgba(12, 2, 5, 0.28) 100%);
+  pointer-events: none;
+}
+
+.hm-hero-logo {
+  position: absolute;
+  top: clamp(20px, 3vw, 34px);
+  left: clamp(20px, 3vw, 44px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.hm-hero-logo img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(255, 77, 109, 0.35));
+}
+
+.hm-hero-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.hm-hero-logo-name {
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.hm-hero-logo-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.hm-hero-nav {
+  position: absolute;
+  top: clamp(20px, 3vw, 34px);
+  right: clamp(20px, 3vw, 44px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  height: 44px;
+  padding: 0 18px 0 22px;
+  border-radius: 999px;
+  background: rgba(22, 5, 10, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 77, 109, 0.28);
+}
+
+.hm-hero-nav a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.hm-hero-nav a:hover { color: var(--hm-rose); }
+
+.hm-hero-burger {
+  background: none;
+  border: none;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hm-hero-burger span {
+  display: block;
+  width: 18px;
+  height: 1.8px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.hm-hero-dropdown {
+  position: absolute;
+  top: clamp(72px, 9vh, 92px);
+  right: clamp(20px, 3vw, 44px);
+  z-index: 30;
+  width: min(280px, calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(20, 4, 9, 0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 77, 109, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.hm-hero-dropdown[hidden] { display: none !important; }
+
+.hm-hero-dropdown a {
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hm-hero-dropdown a:hover {
+  background: rgba(255, 77, 109, 0.16);
+  color: #FF758F;
+}
+
+.hm-hero-copy {
+  position: absolute;
+  left: clamp(22px, 5vw, 72px);
+  top: 48%;
+  transform: translateY(-50%);
+  z-index: 5;
+  max-width: min(760px, calc(100vw - 44px));
+}
+
+.hm-hero-title {
+  margin: 0;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-weight: 800;
+  font-size: clamp(38px, 5.4vw, 74px);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+}
+
+.hm-hero-title .hm-accent {
+  display: block;
+  background: linear-gradient(110deg, #FF758F 0%, #FF4D6D 45%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hm-hero-sub {
+  margin: 20px 0 0;
+  max-width: 560px;
+  font-size: clamp(15px, 1.35vw, 18.5px);
+  line-height: 1.6;
+  color: rgba(255, 244, 246, 0.86);
+}
+
+.hm-hero-scroll {
+  position: absolute;
+  left: clamp(22px, 5vw, 72px);
+  bottom: clamp(26px, 4vh, 42px);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hm-hero-scroll-line {
+  width: 34px;
+  height: 1px;
+  background: var(--hm-rose);
+}
+
+.hm-hero-cta {
+  position: absolute;
+  right: clamp(20px, 3vw, 44px);
+  bottom: clamp(22px, 3.4vh, 40px);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  height: 58px;
+  padding: 0 8px 0 24px;
+  border-radius: 999px;
+  border: none;
+  background: #ffffff;
+  color: #120408;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+
+.hm-hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(214, 40, 57, 0.35);
+}
+
+.hm-hero-cta .hm-sq {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--hm-crimson), var(--hm-ruby));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+/* ==========================================================================
+   3. SECCIONES CLÍNICAS (BLANCO CLÍNICO & CARMESÍ PROFUNDO)
+   ========================================================================== */
+.hm-sec-light {
+  background: var(--hm-white);
+  padding: 5.5rem 0;
+}
+
+.hm-sec-pearl {
+  background: var(--hm-pearl);
+  padding: 5.5rem 0;
+}
+
+.hm-sec-dark {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(170deg, #16050a 0%, #240810 55%, #120408 100%);
+  color: #ffffff;
+  padding: 5.5rem 0;
+}
+
+.hm-sec-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3.2rem;
+}
+
+.hm-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hm-ruby);
+  margin-bottom: 0.6rem;
+}
+
+.hm-sec-dark .hm-kicker { color: #FF758F; }
+
+.hm-sec-head h2 {
+  margin: 0 0 0.9rem;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--hm-ink);
+}
+
+.hm-sec-dark .hm-sec-head h2 { color: #ffffff; }
+
+.hm-sec-head p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--hm-muted);
+}
+
+.hm-sec-dark .hm-sec-head p { color: rgba(255, 244, 246, 0.78); }
+
+/* Método 4 pasos */
+.hm-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+.hm-step-card {
+  background: var(--hm-white);
+  border: 1px solid var(--hm-border);
+  border-radius: 18px;
+  padding: 1.8rem 1.5rem;
+  box-shadow: 0 12px 32px rgba(155, 27, 48, 0.05);
+  transition: transform 0.25s var(--ease), border-color 0.25s ease;
+}
+
+.hm-step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(214, 40, 57, 0.35);
+}
+
+.hm-step-num {
+  font-family: "Inter Tight", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--hm-ruby);
+  margin-bottom: 0.75rem;
+}
+
+.hm-step-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--hm-ink);
+}
+
+.hm-step-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--hm-muted);
+}
+
+/* Patologías Tabs (21st.dev Spotlight Carmesí) */
+.hm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2.2rem;
+}
+
+.hm-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 77, 109, 0.28);
+  background: rgba(36, 8, 16, 0.75);
+  color: rgba(255, 244, 246, 0.88);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
+}
+
+.hm-tab svg { width: 16px; height: 16px; color: #FF758F; }
+
+.hm-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--hm-rose);
+  background: rgba(214, 40, 57, 0.18);
+}
+
+.hm-tab.active {
+  background: linear-gradient(135deg, var(--hm-crimson), var(--hm-ruby));
+  border-color: var(--hm-rose);
+  color: #ffffff;
+  box-shadow: 0 8px 26px rgba(214, 40, 57, 0.36);
+}
+
+.hm-tab.active svg { color: #ffffff; }
+
+.hm-pane { display: none; }
+
+.hm-pane.active {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.2rem;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(155deg, rgba(44, 10, 20, 0.82) 0%, rgba(18, 4, 8, 0.94) 100%);
+  border: 1px solid rgba(255, 77, 109, 0.28);
+  border-radius: 22px;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: hmFadeUp 0.4s var(--ease) both;
+}
+
+@keyframes hmFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hm-pane h3 {
+  margin: 0 0 1rem;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hm-pane p {
+  margin: 0 0 1.2rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(255, 244, 246, 0.85);
+}
+
+.hm-pane ul {
+  margin: 0 0 1.6rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  color: rgba(255, 244, 246, 0.88);
+  font-size: 0.92rem;
+}
+
+.hm-pane-visual {
+  border-radius: 18px;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 45%, rgba(214, 40, 57, 0.22), rgba(18, 4, 8, 0.9));
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  text-align: center;
+}
+
+.hm-pane-visual i,
+.hm-pane-visual svg {
+  width: 56px;
+  height: 56px;
+  color: #FF758F;
+  margin-bottom: 1rem;
+}
+
+.hm-pane-visual h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.hm-pane-visual span {
+  font-size: 0.85rem;
+  color: rgba(255, 244, 246, 0.72);
+}
+
+/* Especialista Card */
+.hm-doctor-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: var(--hm-white);
+  border: 1px solid var(--hm-border);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px rgba(155, 27, 48, 0.08);
+}
+
+.hm-doctor-card img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.hm-doctor-badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(214, 40, 57, 0.1);
+  color: var(--hm-crimson);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.hm-doctor-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--hm-ink);
+}
+
+.hm-doctor-card p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--hm-muted);
+  margin: 0.75rem 0 1.5rem;
+}
+
+/* FAQ Accordion */
+.hm-faq-list {
+  max-width: 840px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.hm-faq-item {
+  background: var(--hm-white);
+  border: 1px solid var(--hm-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.hm-faq-q {
+  width: 100%;
+  padding: 1.15rem 1.4rem;
+  background: none;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hm-ink);
+  cursor: pointer;
+}
+
+.hm-faq-a {
+  padding: 0 1.4rem 1.2rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--hm-muted);
+  display: none;
+}
+
+.hm-faq-item.open .hm-faq-a { display: block; }
+
+/* Contacto con Glóbulos Rojos Difuminados */
+#rbc-contact-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(4px);
+  opacity: 0.72;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hm-contact-panel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: rgba(18, 4, 8, 0.76);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  border-radius: 24px;
+  padding: clamp(1.8rem, 4vw, 3.2rem);
+}
+
+.hm-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hm-contact-tile {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 77, 109, 0.2);
+  border-radius: 14px;
+  padding: 1.15rem;
+}
+
+.hm-contact-tile h4 { margin: 0 0 0.3rem; font-size: 0.8rem; color: #FF758F; text-transform: uppercase; }
+.hm-contact-tile p { margin: 0; font-size: 0.92rem; color: #ffffff; }
+
+/* Footer 4 Columnas */
+.hm-footer {
+  background: #0c0205;
+  color: rgba(255, 244, 246, 0.82);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(255, 77, 109, 0.22);
+}
+
+.hm-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.hm-footer h4 {
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FF758F;
+}
+
+.hm-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; font-size: 0.88rem; }
+.hm-footer a { color: rgba(255, 244, 246, 0.8); text-decoration: none; }
+.hm-footer a:hover { color: #FF758F; }
+
+.hm-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: rgba(255, 244, 246, 0.6);
+}
+
+/* WhatsApp FAB */
+.hm-wa-fab {
+  position: fixed;
+  bottom: 96px;
+  right: 22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  z-index: 999;
+  text-decoration: none;
+  transition: transform 0.22s ease;
+}
+
+.hm-wa-fab:hover { transform: scale(1.1); }
+
+@media (max-width: 960px) {
+  .hm-steps-grid { grid-template-columns: 1fr 1fr; }
+  .hm-pane.active, .hm-doctor-card, .hm-contact-panel { grid-template-columns: 1fr; }
+  .hm-footer-grid { grid-template-columns: 1fr 1fr; }
+  .hm-hero-nav a { display: none; }
+  .hm-hero-scroll { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hm-steps-grid, .hm-contact-grid, .hm-footer-grid { grid-template-columns: 1fr; }
+  .hm-brand-sub, .hm-brand-text { display: none; }
+  .hm-header-inner { padding: 0.36rem 0.55rem 0.36rem 0.75rem; gap: 0.45rem; }
+  .hm-brand-clean img { width: 26px; height: 26px; }
+  .hm-header-actions { gap: 0.35rem; }
+  .hm-lang-btn { padding: 0.32rem 0.45rem; font-size: 0.68rem; }
+  .hm-cta-pill { padding: 0.4rem 0.7rem; font-size: 0.74rem; }
+  .hm-burger-btn { width: 32px; height: 32px; gap: 4px; }
+  .hm-burger-btn span { width: 14px; }
+  .hm-hero-cta { height: 50px; padding: 0 6px 0 18px; font-size: 14px; gap: 12px; }
+  .hm-hero-cta .hm-sq { width: 38px; height: 38px; }
+}

@@ -1293,7 +1293,7 @@ function getDoctorAvailableSlots(doctor, dateVal) {
 // 3. Inicialización General según la Página
 document.addEventListener('DOMContentLoaded', () => {
   // Inicialización en la Página Pública (index.html)
-  if (document.getElementById('public-web')) {
+  if (document.getElementById('public-web') || document.getElementById('hematology-web')) {
     initPublicWeb();
     initGalleryCarousel();
   }
@@ -6236,7 +6236,7 @@ function handleSyncUpdate() {
     if (typeof renderDetailedTable === 'function') {
       renderDetailedTable();
     }
-  } else if (document.getElementById('public-web')) {
+  } else if (document.getElementById('public-web') || document.getElementById('hematology-web')) {
     const timeGrid = document.getElementById('time-slots-grid');
     const inputDate = document.getElementById('booking-date');
     if (timeGrid && inputDate && inputDate.value) {
@@ -6248,7 +6248,7 @@ function handleSyncUpdate() {
 // 🔄 Inicialización de Sincronización en Tiempo Real con Supabase (Citas y Personal)
 // El sitio público carga exclusivamente los campos necesarios para disponibilidad.
 // Perfiles, historias clínicas y firmas se sincronizan después de autenticar al personal.
-if (document.getElementById('public-web')) {
+if (document.getElementById('public-web') || document.getElementById('hematology-web')) {
   DB.syncWithCloud(handleSyncUpdate);
 }
 
