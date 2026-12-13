@@ -122,7 +122,8 @@ body#public-web {
   top: 14px;
   left: 50%;
   right: auto;
-  width: min(620px, calc(100% - 24px));
+  width: fit-content;
+  max-width: calc(100% - 24px);
   z-index: 1000 !important;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72) !important;

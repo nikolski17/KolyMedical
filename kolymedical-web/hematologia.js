@@ -363,19 +363,32 @@
     });
   }
 
-  // 7. Preseleccionar Hematología al abrir #booking-modal desde esta página
+  // 7. En Centro Hematológico: mostrar SOLO Hematología al reservar y preseleccionarla
+  function filterOnlyHematology() {
+    const svc = document.getElementById('booking-service');
+    if (!svc) return;
+    const opts = [...svc.options];
+    const hemaOpts = opts.filter((o) => /hematolog/i.test(o.textContent || o.value));
+    if (hemaOpts.length) {
+      svc.innerHTML = '';
+      hemaOpts.forEach((o) => svc.appendChild(o));
+      svc.value = hemaOpts[0].value;
+      svc.dispatchEvent(new Event('change'));
+    }
+  }
+
+  if (typeof window.populateBookingServices === 'function') {
+    const origPopulate = window.populateBookingServices;
+    window.populateBookingServices = function () {
+      origPopulate.apply(this, arguments);
+      filterOnlyHematology();
+    };
+  }
+  filterOnlyHematology();
+
   document.querySelectorAll('.open-booking-modal').forEach((btn) => {
     btn.addEventListener('click', () => {
-      setTimeout(() => {
-        const svc = document.getElementById('booking-service');
-        if (svc) {
-          const opt = [...svc.options].find((o) => /hematolog/i.test(o.textContent || o.value));
-          if (opt) {
-            svc.value = opt.value;
-            svc.dispatchEvent(new Event('change'));
-          }
-        }
-      }, 120);
+      setTimeout(filterOnlyHematology, 60);
     });
   });
 

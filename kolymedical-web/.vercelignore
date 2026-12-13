@@ -5,6 +5,9 @@
 !hematologia.html
 !hematologia.css
 !hematologia.js
+!ambulancias.html
+!ambulancias.css
+!ambulancias.js
 !admin.html
 !boletin.html
 !boletines/**
@@ -47,6 +50,9 @@
 !/kolymedical-web/hematologia.html
 !/kolymedical-web/hematologia.css
 !/kolymedical-web/hematologia.js
+!/kolymedical-web/ambulancias.html
+!/kolymedical-web/ambulancias.css
+!/kolymedical-web/ambulancias.js
 !/kolymedical-web/admin.html
 !/kolymedical-web/boletin.html
 !/kolymedical-web/boletines/

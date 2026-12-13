@@ -416,7 +416,12 @@ function applyServiceCatalog(rows) {
 
     const service = SERVICES.find((item) => item.specialistId === specialistId);
     if (service) {
-      service.price = price;
+      if (service.id === 'med_reg') {
+        service.name = 'Consulta — Medicina Regenerativa';
+        service.price = price >= 150 ? price : 150;
+      } else {
+        service.price = price;
+      }
       if (Number.isFinite(duration) && duration >= 10) service.duration = duration;
     } else {
       SERVICES.push({
@@ -1442,6 +1447,12 @@ function initPublicWeb() {
     if (!selectService) return;
     const currentVal = selectService.value;
     selectService.innerHTML = '<option value="">-- Selecciona Servicio --</option>';
+    SERVICES.forEach(s => {
+      if (s.id === 'med_reg') {
+        s.name = 'Consulta — Medicina Regenerativa';
+        if (!Number.isFinite(s.price) || s.price < 150) s.price = 150;
+      }
+    });
     const renderedServiceNames = new Set();
     SERVICES.forEach(s => {
       const normalizedName = s.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
