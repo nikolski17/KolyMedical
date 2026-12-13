@@ -3,27 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Editorial Científica KolyMedical — Artículos de Medicina Regenerativa y Hematología</title>
-  <meta name="description" content="Editorial médica de KolyMedical: artículos científicos semanales adaptados en medicina regenerativa, células madre y hematología clínica para médicos.">
+  <title>Editorial Científica KolyMedical — Medicina Regenerativa, Oncología, Cirrosis y Hematología</title>
+  <meta name="description" content="Editorial médica de acceso abierto de KolyMedical: artículos científicos semanales en medicina regenerativa, células madre, inmunoterapia oncológica, cirrosis hepática y hematología clínica.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kolymedical.lat/boletin.html">
   <link rel="icon" type="image/png" href="Logosinfondo.png">
-  <link rel="stylesheet" href="styles.css?v=20261213c">
+  <link rel="stylesheet" href="styles.css?v=20261213d">
   <!-- Meta Pixel: KOLY BOLETÍN WEB (1079137687941980) -->
   <script src="meta-pixel.js?v=20260830b2"></script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1079137687941980&ev=PageView&noscript=1" alt="" /></noscript>
   <style>
-    .ed-filter-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem; }
-    .ed-filter-pills { display:flex; flex-wrap:wrap; gap:0.55rem; }
-    .ed-filter-pill { padding:0.52rem 1rem; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#273A4C; font-size:0.86rem; font-weight:600; cursor:pointer; transition:all .2s ease; }
+    .ed-hero-shell {
+      background: linear-gradient(135deg, #07131e 0%, #0e2438 55%, #0c2b36 100%);
+      color: #f8fafc;
+      padding: 4.5rem 0 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ed-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .ed-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(0, 194, 168, 0.14);
+      border: 1px solid rgba(0, 194, 168, 0.35);
+      color: #5eead4;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    .ed-hero-shell h1 {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.12;
+      margin: 0 0 1rem;
+      color: #ffffff;
+    }
+    .ed-hero-shell p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      margin: 0 0 1.5rem;
+    }
+    .ed-hero-cover {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .ed-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+    .ed-stats-row strong { color: #5eead4; }
+    .ed-filter-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.75rem; }
+    .ed-filter-pills { display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .ed-filter-pill { padding:0.5rem 0.95rem; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#273A4C; font-size:0.84rem; font-weight:600; cursor:pointer; transition:all .2s ease; }
     .ed-filter-pill.active, .ed-filter-pill:hover { background:#00a896; color:#ffffff; border-color:#00a896; }
-    .ed-modal-backdrop { position:fixed; inset:0; z-index:2000; background:rgba(10,20,32,0.72); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:1rem; }
+    .ed-article-card {
+      display:flex; flex-direction:column; gap:0.85rem; background:#ffffff; border:1px solid #e2e8f0;
+      border-radius:18px; padding:1.25rem; box-shadow:0 12px 32px rgba(15,23,42,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ed-article-card:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(15,23,42,0.1); }
+    .ed-simple-form-box {
+      background: linear-gradient(135deg, #0b1a2a 0%, #122c44 100%);
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 2.25rem;
+      margin: 2.5rem auto;
+      box-shadow: 0 20px 50px rgba(7, 19, 30, 0.22);
+    }
+    .ed-simple-form-box .bulletin-interest-form {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .ed-simple-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .ed-simple-grid input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+    .ed-simple-grid input::placeholder { color: #94a3b8; }
+    .ed-modal-backdrop { position:fixed; inset:0; z-index:2000; background:rgba(10,20,32,0.74); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:1rem; }
     .ed-modal-backdrop[hidden] { display:none !important; }
-    .ed-modal-card { width:min(840px, 100%); max-height:90vh; overflow-y:auto; background:#ffffff; color:#1e293b; border-radius:20px; padding:2rem; box-shadow:0 24px 70px rgba(0,0,0,0.35); position:relative; }
+    .ed-modal-card { width:min(860px, 100%); max-height:90vh; overflow-y:auto; background:#ffffff; color:#1e293b; border-radius:20px; padding:2rem; box-shadow:0 24px 70px rgba(0,0,0,0.35); position:relative; }
     .ed-modal-close { position:sticky; top:0; float:right; width:36px; height:36px; border-radius:50%; border:1px solid #e2e8f0; background:#f8fafc; color:#0f172a; font-size:1.25rem; cursor:pointer; }
-    .ed-hero-badge { display:inline-flex; align-items:center; gap:8px; padding:0.38rem 0.85rem; border-radius:999px; background:rgba(0,168,150,0.18); border:1px solid rgba(0,168,150,0.4); color:#5eead4; font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.85rem; }
+    @media (max-width: 860px) {
+      .ed-hero-grid { grid-template-columns: 1fr; }
+      .ed-hero-cover { height: 240px; }
+    }
     @media print {
-      .bulletin-header, .bulletin-hero, #registro-medicos, .bulletin-footer, .ed-modal-close, .ed-no-print { display:none !important; }
+      .bulletin-header, .ed-hero-shell, #registro-medicos, #sistemas-medicos, .bulletin-footer, .ed-modal-close, .ed-no-print { display:none !important; }
     }
   </style>
 </head>
@@ -38,24 +137,29 @@
         <a href="index.html">Inicio</a>
         <a href="#catalogo-editorial">Artículos</a>
         <a href="#sistemas-medicos">Sistemas KolyMedical</a>
-        <a class="btn btn-accent" href="#registro-medicos">Suscribirse al Boletín</a>
+        <a class="btn btn-accent" href="#registro-medicos">Suscribirse Gratis</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="bulletin-hero">
-      <div class="container bulletin-hero-grid">
+    <section class="ed-hero-shell">
+      <div class="container ed-hero-grid">
         <div>
-          <span class="ed-hero-badge">Editorial Científica KolyMedical · 2 Estudios Semanales</span>
-          <h1>Artículos clínicos en medicina regenerativa y hematología</h1>
-          <p>Publicación semanal de evidencia científica revisada, adaptada al español clínico para que los médicos puedan consultarla, aplicarla y descargar fichas dentro de nuestra plataforma.</p>
+          <span class="ed-hero-badge">Acceso Médico Abierto · 2 Estudios Nuevos Cada Semana</span>
+          <h1>Editorial Científica en Medicina Regenerativa, Oncología y Hematología</h1>
+          <p>Lee gratis y sin restricciones artículos completos en Español o Inglés sobre células madre, autoinmunoterapia oncológica, regeneración en cirrosis hepática y hematología clínica.</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <a class="btn btn-primary" href="#catalogo-editorial">Explorar Artículos</a>
-            <a class="btn btn-accent" href="#registro-medicos">Suscribirse al Boletín</a>
+            <a class="btn btn-primary" href="#catalogo-editorial">Leer Artículos Gratis</a>
+            <a class="btn btn-accent" href="#registro-medicos">Recibir Estudios Semanales</a>
+          </div>
+          <div class="ed-stats-row">
+            <span><strong>100% Abierto</strong> sin cuenta ni pagos</span>
+            <span><strong>Bilingüe</strong> Español / English</span>
+            <span><strong>PDF Clínico</strong> listo para imprimir</span>
           </div>
         </div>
-        <img src="img/tratamiento_celulas_madre.jpg" width="620" height="420" style="border-radius:18px; object-fit:cover; width:100%; height:340px;" fetchpriority="high" alt="Editorial Científica KolyMedical — Medicina Regenerativa y Hematología">
+        <img class="ed-hero-cover" src="editorial-regenerativa.jpg" alt="Editorial Científica KolyMedical — Células Madre, Inmunoterapia y Hematología">
       </div>
     </section>
 
@@ -63,49 +167,64 @@
       <div class="ed-filter-bar">
         <div>
           <span class="bulletin-kicker">Biblioteca Editorial KolyMedical</span>
-          <h2 style="margin:0.3rem 0 0; font-size:1.75rem; color:#273A4C;">Publicaciones Recientes para Médicos</h2>
+          <h2 style="margin:0.3rem 0 0; font-size:1.75rem; color:#273A4C;">Artículos Completos de Acceso Gratuito</h2>
         </div>
         <div class="ed-filter-pills" role="tablist" aria-label="Filtrar artículos por especialidad">
           <button type="button" class="ed-filter-pill active" data-ed-filter="ALL">Todos</button>
           <button type="button" class="ed-filter-pill" data-ed-filter="Medicina Regenerativa">Medicina Regenerativa</button>
-          <button type="button" class="ed-filter-pill" data-ed-filter="Hematología Clínica">Hematología Clínica</button>
+          <button type="button" class="ed-filter-pill" data-ed-filter="Oncología e Inmunoterapia">Oncología / Autoinmunoterapia</button>
+          <button type="button" class="ed-filter-pill" data-ed-filter="Hepatología y Cirrosis">Cirrosis / Hepatología</button>
+          <button type="button" class="ed-filter-pill" data-ed-filter="Hematología Clínica">Hematología</button>
         </div>
       </div>
       <div id="weekly-science-card"></div>
     </section>
 
-    <section id="sistemas-medicos" class="container" style="margin: 2.5rem auto;">
+    <section class="container" id="registro-medicos" aria-labelledby="interest-top-title">
+      <div class="ed-simple-form-box">
+        <span class="ed-hero-badge" style="margin-bottom:0.5rem;">Suscripción rápida en 10 segundos · Sin cuenta</span>
+        <h2 id="interest-top-title" style="margin:0 0 0.45rem; font-size:1.65rem; color:#ffffff;">Recibe 2 estudios nuevos cada semana</h2>
+        <p style="margin:0; color:#cbd5e1; font-size:0.94rem; max-width:680px;">Déjanos solo 3 datos para enviarte las nuevas publicaciones de Medicina Regenerativa, Oncología, Cirrosis y Hematología, y conocer los sistemas digitales KolyMedical.</p>
+        <form class="bulletin-interest-form" novalidate>
+          <fieldset style="border:none; padding:0; margin:0;">
+            <div class="ed-simple-grid">
+              <input data-field="full-name" placeholder="Nombre completo (ej. Dr. Juan Pérez)" maxlength="140" required>
+              <input data-field="phone" type="tel" inputmode="tel" placeholder="WhatsApp / Celular (987 654 321)" maxlength="16" required>
+              <input data-field="email" type="email" placeholder="Correo electrónico" maxlength="160" required>
+              <input data-field="medical-license" placeholder="CMP / Especialidad (opcional)" maxlength="60">
+              <input class="bulletin-honeypot" data-field="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-top:1rem;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:#cbd5e1; cursor:pointer;">
+                <input data-field="consent" type="checkbox" checked required> Acepto recibir estudios semanales y novedades de sistemas KolyMedical.
+              </label>
+              <button class="btn btn-accent" type="submit">Suscribirme Gratis</button>
+            </div>
+          </fieldset>
+          <p class="bulletin-form-status" data-form-status aria-live="polite" style="color:#5eead4; margin-top:0.75rem;"></p>
+          <div class="bulletin-form-success" data-form-success hidden style="margin-top:0.75rem;">
+            <a class="btn btn-primary" data-live-advisor target="_blank" rel="noopener noreferrer">Hablar con asesor comercial KolyMedical</a>
+            <button class="btn btn-secondary" data-close-form type="button">Cerrar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="sistemas-medicos" class="container" style="margin: 2rem auto 3rem;">
       <div class="bulletin-cta">
         <div>
           <span class="bulletin-kicker">Tecnología Clínica para Colegas</span>
-          <h3>¿Deseas implementar los sistemas digitales KolyMedical en tu consultorio o clínica?</h3>
-          <p>Digitaliza historias clínicas, agenda inteligente, órdenes médicas, cotizaciones y facturación electrónica SUNAT en una sola plataforma médica.</p>
+          <h3>¿Deseas los sistemas digitales KolyMedical en tu consultorio o clínica?</h3>
+          <p>Historia clínica electrónica, agenda inteligente, órdenes médicas, cotizaciones y facturación electrónica SUNAT en una sola plataforma médica.</p>
         </div>
         <a class="btn btn-accent" href="https://wa.me/51987346934?text=Hola%20KolyMedical,%20soy%20m%C3%A9dico%20y%20deseo%20informaci%C3%B3n%20comercial%20sobre%20los%20sistemas%20m%C3%A9dicos%20KolyMedical." target="_blank" rel="noopener noreferrer">Solicitar Demo Comercial</a>
       </div>
     </section>
 
-    <section class="bulletin-interest-shell container" id="registro-medicos" aria-labelledby="interest-top-title">
-      <div class="bulletin-interest-intro">
-        <span class="bulletin-kicker">Suscripción gratuita para médicos · Envío semanal</span>
-        <h2 id="interest-top-title">Suscribirse al Boletín Científico KolyMedical</h2>
-        <p>Recibe cada semana nuestros 2 nuevos estudios adaptados (Medicina Regenerativa y Hematología) y entérate de nuestras soluciones tecnológicas y sistemas clínicos para médicos.</p>
-      </div>
-      <form class="bulletin-interest-form" novalidate>
-        <fieldset><legend>Datos del profesional</legend><div class="bulletin-form-grid">
-          <label>Nombres<input class="form-control" data-field="first-names" autocomplete="given-name" maxlength="80" required></label><label>Apellidos<input class="form-control" data-field="last-names" autocomplete="family-name" maxlength="100" required></label>
-          <label>Número de colegiatura<input class="form-control" data-field="medical-license" placeholder="Ej. CMP 12345" maxlength="30" required></label><label>Especialidad <span>(opcional)</span><input class="form-control" data-field="specialty" maxlength="100"></label>
-          <label>Celular / WhatsApp<input class="form-control" data-field="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="987 654 321" maxlength="16" required></label><label>Correo profesional<input class="form-control" data-field="email" type="email" autocomplete="email" maxlength="160" required></label>
-          <label class="bulletin-honeypot" aria-hidden="true">Sitio web<input data-field="website" tabindex="-1" autocomplete="off"></label>
-        </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a enviarme los estudios científicos semanales y contactarme comercialmente sobre los sistemas médicos KolyMedical.</label><button class="btn btn-accent" type="submit">Suscribirme y recibir estudios</button></fieldset>
-        <p class="bulletin-form-status" data-form-status aria-live="polite"></p><div class="bulletin-form-success" data-form-success hidden><a class="btn btn-primary" data-live-advisor target="_blank" rel="noopener noreferrer">Hablar con asesor comercial KolyMedical</a><button class="btn btn-secondary" data-close-form type="button">Cerrar</button></div>
-      </form>
-    </section>
-
-    <aside class="bulletin-disclaimer container"><strong>Nota editorial.</strong> Los artículos publicados en la Editorial Científica KolyMedical están dirigidos a profesionales de la salud con fines de actualización académica y clínica. Toda decisión terapéutica debe individualizarse según evaluación médica.</aside>
+    <aside class="bulletin-disclaimer container"><strong>Nota editorial.</strong> Los artículos publicados en la Editorial Científica KolyMedical son de acceso abierto para actualización profesional. Toda decisión terapéutica debe individualizarse mediante evaluación clínica.</aside>
   </main>
 
-  <!-- Modal Lector Interno de Artículos (100% dentro de KolyMedical, sin salida a terceros) -->
+  <!-- Modal Lector Interno Completo (Acceso 100% Abierto en Español o Inglés) -->
   <div id="editorial-reader-modal" class="ed-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ed-modal-title">
     <article class="ed-modal-card">
       <button type="button" class="ed-modal-close" id="ed-modal-close" aria-label="Cerrar artículo">&times;</button>
@@ -115,6 +234,6 @@
 
   <footer class="bulletin-footer"><div class="container"><span>Editorial Científica KolyMedical · Innovation · Precision · Care</span><a href="index.html">Volver al sitio principal</a></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4/dist/umd/supabase.js" integrity="sha384-ysv13JVP3fufiEXfjML9OdCa/rRbMJvUBOWyor82wfuK8INNZAvmbxHgKIHi+oqz" crossorigin="anonymous"></script>
-  <script type="module" src="bulletin.js?v=20261213c"></script>
+  <script type="module" src="bulletin.js?v=20261213d"></script>
 </body>
 </html>

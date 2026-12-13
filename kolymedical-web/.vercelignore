@@ -11,6 +11,8 @@
 !ambulancia-hero.jpg
 !editorial-regenerativa.jpg
 !editorial-hematologia.jpg
+!editorial-oncologia.jpg
+!editorial-hepatologia.jpg
 !admin.html
 !boletin.html
 !boletines/**
@@ -59,6 +61,8 @@
 !/kolymedical-web/ambulancia-hero.jpg
 !/kolymedical-web/editorial-regenerativa.jpg
 !/kolymedical-web/editorial-hematologia.jpg
+!/kolymedical-web/editorial-oncologia.jpg
+!/kolymedical-web/editorial-hepatologia.jpg
 !/kolymedical-web/admin.html
 !/kolymedical-web/boletin.html
 !/kolymedical-web/boletines/

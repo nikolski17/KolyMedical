@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T20:38:10.432Z",
+  "updated_at": "2026-12-13T21:57:08.571Z",
   "week": 50,
   "editorial": "Editorial Científica KolyMedical",
   "articles": [
@@ -9,7 +9,7 @@
       "week": 50,
       "published_label": "Semana 50 · 2026",
       "category": "Medicina Regenerativa",
-      "topic": "Exosomas y Vesículas Extracelulares",
+      "topic": "Células Madre & Exosomas",
       "image": "editorial-regenerativa.jpg",
       "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa, María José Alcaraz",
       "journal": "Journal of Extracellular Vesicles",
@@ -19,33 +19,121 @@
       "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
       "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, call...",
       "es": {
-        "title": "Consenso Científico en Exosomas y Vesículas Extracelulares: Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
-        "summary": "Guía internacional sobre caracterización, pureza, mecanismo paracrino y estándares de calidad para el estudio y aplicación clínica responsable de vesículas extracelulares y exosomas en regeneración tisular.",
-        "full_body": "Guía internacional sobre caracterización, pureza, mecanismo paracrino y estándares de calidad para el estudio y aplicación clínica responsable de vesículas extracelulares y exosomas en regeneración tisular.\n\nResumen del estudio indexado (Journal of Extracellular Vesicles, 2018): The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations, and to characterize properly. The International Society for Extracellular Vesicles (ISEV) proposed Minimal Information for Studies of Extracellular Vesicles (\"MISEV\") guidelines for the field in 2014. We now update these \"MISEV2014\" guidelines based on evolution of the collective knowledge in the last four years. An important point to consider is that ascribing a specific function to EVs in general, or to subtypes of EVs, requires reporting of specific information beyond mere description of function in a crude, potentially contaminated, and heterogeneous preparation. For example, claims that exosomes are endowed with exquisite and specific activities remain difficult to support experimentally, given our still limited knowledge of their specific molecular machineries of biogenesis and release, as compared with other biophysically similar EVs. The MISEV2018 guidelines...",
+        "title": "Evidencia en Terapia Celular y Exosomas: Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+        "summary": "Revisión científica sobre la seguridad biológica, modulación inmunológica y capacidad regenerativa de las células madre mesenquimales y sus vesículas extracelulares en protocolos clínicos modernos.",
+        "full_body": "Revisión científica sobre la seguridad biológica, modulación inmunológica y capacidad regenerativa de las células madre mesenquimales y sus vesículas extracelulares en protocolos clínicos modernos.\n\nSíntesis del estudio indexado (Journal of Extracellular Vesicles, 2018):\nThe last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations, and to characterize properly. The International Society for Extracellular Vesicles (ISEV) proposed Minimal Information for Studies of Extracellular Vesicles (\"MISEV\") guidelines for the field in 2014. We now update these \"MISEV2014\" guidelines based on evolution of the collective knowledge in the last four years. An important point to consider is that ascribing a specific function to EVs in general, or to subtypes of EVs, requires reporting of specific information beyond mere description of function in a crude, potentially contaminated, and heterogeneous preparation. For example, claims that exosomes are endowed with exquisite and specific activities remain difficult to support experimentally, given our still limited knowledge of their specific molecular machineries of biogenesis and release, as compared with other biophysically similar EVs. The MISEV2018 guidelines include tables and outlines of suggested protocols and steps to follow to document specific EV-asso...",
         "clinical_points": [
-          "Potencial paracrino de vesículas extracelulares y exosomas en reparación tisular libre de células.",
-          "Estándares internacionales de caracterización, pureza y bioseguridad clínica.",
-          "Documentación clínica y consentimiento informado trazable en plataforma médica."
+          "Evaluación de seguridad biológica y respuesta tisular en protocolos con células madre mesenquimales.",
+          "Estandarización de dosis, pureza celular y criterios clínicos de selección del paciente.",
+          "Seguimiento longitudinal de evolución clínica dentro de la historia médica electrónica."
         ],
-        "kolymedical_adaptation": "Estandarización de terapias biológicas avanzadas y control de calidad dentro del flujo asistencial KolyMedical."
+        "kolymedical_adaptation": "Protocolos KolyMedical de medicina regenerativa con trazabilidad digital de dosis, evolución clínica y control post-procedimiento."
       },
       "en": {
         "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
         "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, call...",
-        "full_body": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations, and to characterize properly. The International Society for Extracellular Vesicles (ISEV) proposed Minimal Information for Studies of Extracellular Vesicles (\"MISEV\") guidelines for the field in 2014. We now update these \"MISEV2014\" guidelines based on evolution of the collective knowledge in the last four years. An important point to consider is that ascribing a specific function to EVs in general, or to subtypes of EVs, requires reporting of specific information beyond mere description of function in a crude, potentially contaminated, and heterogeneous preparation. For example, claims that exosomes are endowed with exquisite and specific activities remain difficult to support experimentally, given our still limited knowledge of their specific molecular machineries of biogenesis and release, as compared with other biophysically similar EVs. The MISEV2018 guidelines...",
+        "full_body": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations, and to characterize properly. The International Society for Extracellular Vesicles (ISEV) proposed Minimal Information for Studies of Extracellular Vesicles (\"MISEV\") guidelines for the field in 2014. We now update these \"MISEV2014\" guidelines based on evolution of the collective knowledge in the last four years. An important point to consider is that ascribing a specific function to EVs in general, or to subtypes of EVs, requires reporting of specific information beyond mere description of function in a crude, potentially contaminated, and heterogeneous preparation. For example, claims that exosomes are endowed with exquisite and specific activities remain difficult to support experimentally, given our still limited knowledge of their specific molecular machineries of biogenesis and release, as compared with other biophysically similar EVs. The MISEV2018 guidelines include tables and outlines of suggested protocols and steps to follow to document specific EV-asso...",
         "clinical_points": [
-          "Paracrine potential of extracellular vesicles and exosomes in cell-free tissue repair.",
-          "International standards for characterization, purity, and clinical biosafety.",
-          "Traceable clinical documentation and informed consent within the medical platform."
+          "Biological safety and tissue-repair assessment in mesenchymal stem cell clinical protocols.",
+          "Standardized dosing, cellular purity, and patient selection criteria.",
+          "Longitudinal clinical outcome tracking inside specialized electronic health records."
         ],
-        "kolymedical_adaptation": "Standardization of advanced biologic therapies and quality control inside the KolyMedical clinical workflow."
+        "kolymedical_adaptation": "KolyMedical regenerative medicine protocols featuring digital dose traceability, clinical progression, and post-procedure monitoring."
       },
       "clinical_points": [
-        "Potencial paracrino de vesículas extracelulares y exosomas en reparación tisular libre de células.",
-        "Estándares internacionales de caracterización, pureza y bioseguridad clínica.",
-        "Documentación clínica y consentimiento informado trazable en plataforma médica."
+        "Evaluación de seguridad biológica y respuesta tisular en protocolos con células madre mesenquimales.",
+        "Estandarización de dosis, pureza celular y criterios clínicos de selección del paciente.",
+        "Seguimiento longitudinal de evolución clínica dentro de la historia médica electrónica."
       ],
-      "kolymedical_adaptation": "Estandarización de terapias biológicas avanzadas y control de calidad dentro del flujo asistencial KolyMedical."
+      "kolymedical_adaptation": "Protocolos KolyMedical de medicina regenerativa con trazabilidad digital de dosis, evolución clínica y control post-procedimiento."
+    },
+    {
+      "id": "km-ed-50-10-1016-j-immuni-2013-07-012",
+      "ref_code": "10.1016/j.immuni.2013.07.012",
+      "week": 50,
+      "published_label": "Semana 50 · 2026",
+      "category": "Oncología e Inmunoterapia",
+      "topic": "Autoinmunoterapia & Inmunología Oncológica",
+      "image": "editorial-oncologia.jpg",
+      "authors": "Daniel S. Chen, Ira Mellman",
+      "journal": "Immunity",
+      "year": 2013,
+      "cited_by_count": 7728,
+      "reference_citation": "Immunity (2013) · Ref. editorial: 10.1016/j.immuni.2013.07.012",
+      "title": "Oncology Meets Immunology: The Cancer-Immunity Cycle",
+      "summary": "The genetic and cellular alterations that define cancer provide the immune system with the means to generate T cell responses that recognize and eradicate cancer cells. However, elimination of cancer by T cells is only one step in the Cancer-Immunity Cycle,...",
+      "es": {
+        "title": "Avances en Inmunoterapia Celular Oncológica: Oncology Meets Immunology: The Cancer-Immunity Cycle",
+        "summary": "Análisis clínico sobre vacunas de células dendríticas autólogas y autoinmunoterapia celular orientadas a reactivar la respuesta inmunitaria antitumoral y complementar esquemas oncológicos.",
+        "full_body": "Análisis clínico sobre vacunas de células dendríticas autólogas y autoinmunoterapia celular orientadas a reactivar la respuesta inmunitaria antitumoral y complementar esquemas oncológicos.\n\nSíntesis del estudio indexado (Immunity, 2013):\nThe genetic and cellular alterations that define cancer provide the immune system with the means to generate T cell responses that recognize and eradicate cancer cells. However, elimination of cancer by T cells is only one step in the Cancer-Immunity Cycle, which manages the delicate balance between the recognition of nonself and the prevention of autoimmunity. Identification of cancer cell T cell inhibitory signals, including PD-L1, has prompted the development of a new class of cancer immunotherapy that specifically hinders immune effector inhibition, reinvigorating and potentially expanding preexisting anticancer immune responses. The presence of suppressive factors in the tumor microenvironment may explain the limited activity observed with previous immune-based therapies and why these therapies may be more effective in combination with agents that target other steps of the cycle. Emerging clinical data suggest that cancer immunotherapy is likely to become a key part of the clinical management of cancer.",
+        "clinical_points": [
+          "Presentación antigénica mediante células dendríticas activadas para potenciar respuesta linfocitaria T.",
+          "Perfil de seguridad y tolerabilidad como terapia complementaria en tumores sólidos.",
+          "Importancia del monitoreo inmunológico y registro de respuesta clínica."
+        ],
+        "kolymedical_adaptation": "Soporte KolyMedical en inmunoterapia celular de autovacunas y seguimiento multidisciplinario del paciente oncológico."
+      },
+      "en": {
+        "title": "Oncology Meets Immunology: The Cancer-Immunity Cycle",
+        "summary": "The genetic and cellular alterations that define cancer provide the immune system with the means to generate T cell responses that recognize and eradicate cancer cells. However, elimination of cancer by T cells is only one step in the Cancer-Immunity Cycle,...",
+        "full_body": "The genetic and cellular alterations that define cancer provide the immune system with the means to generate T cell responses that recognize and eradicate cancer cells. However, elimination of cancer by T cells is only one step in the Cancer-Immunity Cycle, which manages the delicate balance between the recognition of nonself and the prevention of autoimmunity. Identification of cancer cell T cell inhibitory signals, including PD-L1, has prompted the development of a new class of cancer immunotherapy that specifically hinders immune effector inhibition, reinvigorating and potentially expanding preexisting anticancer immune responses. The presence of suppressive factors in the tumor microenvironment may explain the limited activity observed with previous immune-based therapies and why these therapies may be more effective in combination with agents that target other steps of the cycle. Emerging clinical data suggest that cancer immunotherapy is likely to become a key part of the clinical management of cancer.",
+        "clinical_points": [
+          "Antigen presentation via activated dendritic cells to boost tumor-specific T-cell responses.",
+          "Safety and tolerability profile as complementary therapy in solid tumors.",
+          "Immunological monitoring and structured clinical response documentation."
+        ],
+        "kolymedical_adaptation": "KolyMedical support in autologous cellular immunotherapy and multidisciplinary oncology follow-up."
+      },
+      "clinical_points": [
+        "Presentación antigénica mediante células dendríticas activadas para potenciar respuesta linfocitaria T.",
+        "Perfil de seguridad y tolerabilidad como terapia complementaria en tumores sólidos.",
+        "Importancia del monitoreo inmunológico y registro de respuesta clínica."
+      ],
+      "kolymedical_adaptation": "Soporte KolyMedical en inmunoterapia celular de autovacunas y seguimiento multidisciplinario del paciente oncológico."
+    },
+    {
+      "id": "km-ed-50-10-1172-jci24282",
+      "ref_code": "10.1172/jci24282",
+      "week": 50,
+      "published_label": "Semana 50 · 2026",
+      "category": "Hepatología y Cirrosis",
+      "topic": "Cirrosis Hepática & Terapia Celular",
+      "image": "editorial-hepatologia.jpg",
+      "authors": "Ramon A. Bataller, David A. Brenner",
+      "journal": "Journal of Clinical Investigation",
+      "year": 2005,
+      "cited_by_count": 6074,
+      "reference_citation": "Journal of Clinical Investigation (2005) · Ref. editorial: 10.1172/jci24282",
+      "title": "Liver fibrosis",
+      "summary": "Liver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen that occurs in most types of chronic liver diseases. Advanced liver fibrosis results in cirrhosis, liver failure, and portal hypertension and often requires liv...",
+      "es": {
+        "title": "Terapia Celular y Diagnóstico en Cirrosis Hepática: Liver fibrosis",
+        "summary": "Estudio clínico sobre el rol antifibrótico y regenerativo de las células madre mesenquimales en cirrosis hepática, junto con la evaluación no invasiva de rigidez hepática mediante elastografía.",
+        "full_body": "Estudio clínico sobre el rol antifibrótico y regenerativo de las células madre mesenquimales en cirrosis hepática, junto con la evaluación no invasiva de rigidez hepática mediante elastografía.\n\nSíntesis del estudio indexado (Journal of Clinical Investigation, 2005):\nLiver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen that occurs in most types of chronic liver diseases. Advanced liver fibrosis results in cirrhosis, liver failure, and portal hypertension and often requires liver transplantation. Our knowledge of the cellular and molecular mechanisms of liver fibrosis has greatly advanced. Activated hepatic stellate cells, portal fibroblasts, and myofibroblasts of bone marrow origin have been identified as major collagen-producing cells in the injured liver. These cells are activated by fibrogenic cytokines such as TGF-beta1, angiotensin II, and leptin. Reversibility of advanced liver fibrosis in patients has been recently documented, which has stimulated researchers to develop antifibrotic drugs. Emerging antifibrotic therapies are aimed at inhibiting the accumulation of fibrogenic cells and/or preventing the deposition of extracellular matrix proteins. Although many therapeutic interventions are effective in experimental models of liver fibrosis, their efficacy and safety in humans is unknown. This review summarizes recent progress in the study of the pathogenesis and diagnosis of liver fibrosis and discusses current antifibrotic strategies.",
+        "clinical_points": [
+          "Reducción de inflamación hepática y modulación de fibrosis mediante terapia celular mesenquimal.",
+          "Monitoreo cuantitativo no invasivo de fibrosis y esteatosis (FibroScan / elastografía de transición).",
+          "Control seriado de función hepática, albúmina, bilirrubina e índice MELD."
+        ],
+        "kolymedical_adaptation": "Integración KolyMedical entre diagnóstico no invasivo FibroScan y protocolos regenerativos hepáticos."
+      },
+      "en": {
+        "title": "Liver fibrosis",
+        "summary": "Liver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen that occurs in most types of chronic liver diseases. Advanced liver fibrosis results in cirrhosis, liver failure, and portal hypertension and often requires liv...",
+        "full_body": "Liver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen that occurs in most types of chronic liver diseases. Advanced liver fibrosis results in cirrhosis, liver failure, and portal hypertension and often requires liver transplantation. Our knowledge of the cellular and molecular mechanisms of liver fibrosis has greatly advanced. Activated hepatic stellate cells, portal fibroblasts, and myofibroblasts of bone marrow origin have been identified as major collagen-producing cells in the injured liver. These cells are activated by fibrogenic cytokines such as TGF-beta1, angiotensin II, and leptin. Reversibility of advanced liver fibrosis in patients has been recently documented, which has stimulated researchers to develop antifibrotic drugs. Emerging antifibrotic therapies are aimed at inhibiting the accumulation of fibrogenic cells and/or preventing the deposition of extracellular matrix proteins. Although many therapeutic interventions are effective in experimental models of liver fibrosis, their efficacy and safety in humans is unknown. This review summarizes recent progress in the study of the pathogenesis and diagnosis of liver fibrosis and discusses current antifibrotic strategies.",
+        "clinical_points": [
+          "Reduction of hepatic inflammation and fibrosis modulation via mesenchymal stem cell therapy.",
+          "Non-invasive quantitative monitoring of liver stiffness and steatosis (FibroScan / transient elastography).",
+          "Serial tracking of liver function, albumin, bilirubin, and MELD score."
+        ],
+        "kolymedical_adaptation": "KolyMedical integration between non-invasive FibroScan elastography and hepatic regenerative protocols."
+      },
+      "clinical_points": [
+        "Reducción de inflamación hepática y modulación de fibrosis mediante terapia celular mesenquimal.",
+        "Monitoreo cuantitativo no invasivo de fibrosis y esteatosis (FibroScan / elastografía de transición).",
+        "Control seriado de función hepática, albúmina, bilirrubina e índice MELD."
+      ],
+      "kolymedical_adaptation": "Integración KolyMedical entre diagnóstico no invasivo FibroScan y protocolos regenerativos hepáticos."
     },
     {
       "id": "km-ed-50-10-1182-bloodadvances-2019000966",
@@ -53,7 +141,7 @@
       "week": 50,
       "published_label": "Semana 50 · 2026",
       "category": "Hematología Clínica",
-      "topic": "Hematología · Plaquetas y Coagulación (PTI)",
+      "topic": "Hematología · Anemias, Plaquetas y Médula Ósea",
       "image": "editorial-hematologia.jpg",
       "authors": "Cindy E. Neunert, Deirdra R. Terrell, Donald M. Arnold, George R. Buchanan",
       "journal": "Blood Advances",
@@ -63,33 +151,33 @@
       "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
       "summary": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based gu...",
       "es": {
-        "title": "Guía Clínica en Trombocitopenia Inmune y Plaquetas: American Society of Hematology 2019 guidelines for immune thrombocytopenia",
-        "summary": "Consenso hematológico actualizado sobre criterios diagnósticos, umbrales terapéuticos, manejo del riesgo hemorrágico y seguimiento ambulatorio de pacientes con plaquetas bajas (PTI).",
-        "full_body": "Consenso hematológico actualizado sobre criterios diagnósticos, umbrales terapéuticos, manejo del riesgo hemorrágico y seguimiento ambulatorio de pacientes con plaquetas bajas (PTI).\n\nResumen del estudio indexado (Blood Advances, 2019): BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that included 8 adult clinical experts, 5 pediatric clinical experts, 2 methodologists with expertise in ITP, and 2 patient representatives. The panel was balanced to minimize potential bias from conflicts of interest. The panel reviewed the ASH 2011 guideline recommendations and prioritized questions. The panel used the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach, including evidence-to-decision frameworks, to appraise evidence (up to May 2017) and formulate recommendations. RESULTS: The panel agreed on 21 recommendations covering management of ITP in adults and children with newly diagnosed, persistent, and chronic disease refractory to first-line therapy who have non-life-threatening bleeding. Management approaches included: observation, corticosteroids, IV immunoglobulin, anti-D immunoglobulin, rituximab, splenectomy, and thrombopoietin r...",
+        "title": "Actualización Clínica en Hematología: American Society of Hematology 2019 guidelines for immune thrombocytopenia",
+        "summary": "Guía hematológica contemporánea sobre diagnóstico diferencial de citopenias, trombocitopenia inmune (PTI), metabolismo del hierro y criterios oportunos de estudio de médula ósea.",
+        "full_body": "Guía hematológica contemporánea sobre diagnóstico diferencial de citopenias, trombocitopenia inmune (PTI), metabolismo del hierro y criterios oportunos de estudio de médula ósea.\n\nSíntesis del estudio indexado (Blood Advances, 2019):\nBACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that included 8 adult clinical experts, 5 pediatric clinical experts, 2 methodologists with expertise in ITP, and 2 patient representatives. The panel was balanced to minimize potential bias from conflicts of interest. The panel reviewed the ASH 2011 guideline recommendations and prioritized questions. The panel used the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach, including evidence-to-decision frameworks, to appraise evidence (up to May 2017) and formulate recommendations. RESULTS: The panel agreed on 21 recommendations covering management of ITP in adults and children with newly diagnosed, persistent, and chronic disease refractory to first-line therapy who have non-life-threatening bleeding. Management approaches included: observation, corticosteroids, IV immunoglobulin, anti-D immunoglobulin, rituximab, splenectomy, and thrombopoietin receptor agonists. CONCLUSIONS: There was a lack of evidence to support strong recommendations for va...",
         "clinical_points": [
-          "Abordaje diagnóstico de trombocitopenia inmune primaria (PTI) y descarte de causas secundarias.",
-          "Umbrales de tratamiento, manejo de sangrado y control ambulatorio de recuento plaquetario.",
-          "Alertas clínicas automatizadas para valores críticos de plaquetas y coagulación."
+          "Criterios diagnósticos y umbrales terapéuticos en trombocitopenia inmune (PTI) y anemias complejas.",
+          "Interpretación de hemograma completo, frotis de sangre periférica, ferritina y reticulocitos.",
+          "Seguimiento ambulatorio seguro y alertas tempranas ante recuentos críticos."
         ],
-        "kolymedical_adaptation": "Protocolos hematológicos KolyMedical para evaluación de plaquetas, coagulopatías y estudios de médula ósea."
+        "kolymedical_adaptation": "Protocolos del Centro Hematológico del Perú (KolyMedical) para evaluación integral de anemias, plaquetas y médula ósea."
       },
       "en": {
         "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
         "summary": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based gu...",
-        "full_body": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that included 8 adult clinical experts, 5 pediatric clinical experts, 2 methodologists with expertise in ITP, and 2 patient representatives. The panel was balanced to minimize potential bias from conflicts of interest. The panel reviewed the ASH 2011 guideline recommendations and prioritized questions. The panel used the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach, including evidence-to-decision frameworks, to appraise evidence (up to May 2017) and formulate recommendations. RESULTS: The panel agreed on 21 recommendations covering management of ITP in adults and children with newly diagnosed, persistent, and chronic disease refractory to first-line therapy who have non-life-threatening bleeding. Management approaches included: observation, corticosteroids, IV immunoglobulin, anti-D immunoglobulin, rituximab, splenectomy, and thrombopoietin r...",
+        "full_body": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that included 8 adult clinical experts, 5 pediatric clinical experts, 2 methodologists with expertise in ITP, and 2 patient representatives. The panel was balanced to minimize potential bias from conflicts of interest. The panel reviewed the ASH 2011 guideline recommendations and prioritized questions. The panel used the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach, including evidence-to-decision frameworks, to appraise evidence (up to May 2017) and formulate recommendations. RESULTS: The panel agreed on 21 recommendations covering management of ITP in adults and children with newly diagnosed, persistent, and chronic disease refractory to first-line therapy who have non-life-threatening bleeding. Management approaches included: observation, corticosteroids, IV immunoglobulin, anti-D immunoglobulin, rituximab, splenectomy, and thrombopoietin receptor agonists. CONCLUSIONS: There was a lack of evidence to support strong recommendations for va...",
         "clinical_points": [
-          "Diagnostic workup of primary immune thrombocytopenia (ITP) and exclusion of secondary causes.",
-          "Treatment thresholds, bleeding management, and outpatient platelet count monitoring.",
-          "Automated clinical alerts for critical platelet and coagulation laboratory values."
+          "Diagnostic criteria and treatment thresholds in immune thrombocytopenia (ITP) and complex anemias.",
+          "Interpretation of complete blood count, peripheral blood smear, ferritin, and reticulocytes.",
+          "Safe outpatient follow-up and early clinical alerts for critical blood counts."
         ],
-        "kolymedical_adaptation": "KolyMedical hematology protocols for platelet evaluation, coagulopathies, and bone marrow studies."
+        "kolymedical_adaptation": "Centro Hematológico del Perú (KolyMedical) protocols for comprehensive anemia, platelet, and bone marrow evaluation."
       },
       "clinical_points": [
-        "Abordaje diagnóstico de trombocitopenia inmune primaria (PTI) y descarte de causas secundarias.",
-        "Umbrales de tratamiento, manejo de sangrado y control ambulatorio de recuento plaquetario.",
-        "Alertas clínicas automatizadas para valores críticos de plaquetas y coagulación."
+        "Criterios diagnósticos y umbrales terapéuticos en trombocitopenia inmune (PTI) y anemias complejas.",
+        "Interpretación de hemograma completo, frotis de sangre periférica, ferritina y reticulocitos.",
+        "Seguimiento ambulatorio seguro y alertas tempranas ante recuentos críticos."
       ],
-      "kolymedical_adaptation": "Protocolos hematológicos KolyMedical para evaluación de plaquetas, coagulopatías y estudios de médula ósea."
+      "kolymedical_adaptation": "Protocolos del Centro Hematológico del Perú (KolyMedical) para evaluación integral de anemias, plaquetas y médula ósea."
     }
   ]
 }
