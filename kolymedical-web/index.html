@@ -376,14 +376,27 @@
     <a href="#staff">Staff Médico</a>
     <a href="#tarifario">Tarifario</a>
     <a href="#contacto">Contacto</a>
-    <button class="burger" id="hero-burger" type="button" aria-label="Explorar secciones">
+    <button class="burger" id="hero-burger" type="button" aria-label="Explorar secciones" aria-expanded="false" aria-controls="hero-nav-dropdown">
       <span></span>
       <span></span>
     </button>
   </nav>
 
+  <div class="hero-nav-dropdown" id="hero-nav-dropdown" hidden>
+    <a href="#metodo">El Método KOLY</a>
+    <a href="#staff">Staff Médico</a>
+    <a href="#servicios">Servicios y Protocolos</a>
+    <a href="#galeria">Galería 3D</a>
+    <a href="#tarifario">Tarifario</a>
+    <a href="boletin.html">Boletín Médico</a>
+    <a href="#contacto">Contacto</a>
+    <div class="hero-dropdown-actions">
+      <a href="admin.html" class="hero-drop-btn hero-drop-panel">Panel Médico</a>
+      <button type="button" class="hero-drop-btn hero-drop-cta open-booking-modal">Reservar Cita</button>
+    </div>
+  </div>
+
   <div class="hero-copy-block">
-    <span class="hero-kicker fade">Medicina Regenerativa · Lima, Perú</span>
     <h1 class="head" aria-label="Medicina Regenerativa Que Renueva Tu Salud.">
       <span class="ln ln-accent"><span class="w"><span>Medicina</span></span><span class="sp"></span><wbr><span class="w"><span>Regenerativa</span></span></span>
       <span class="ln"><span class="w"><span>Que</span></span><span class="sp"></span><wbr><span class="w"><span>Renueva</span></span><span class="sp"></span><wbr><span class="w"><span>Tu</span></span><span class="sp"></span><wbr><span class="w"><span>Salud.</span></span></span>

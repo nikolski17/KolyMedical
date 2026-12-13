@@ -115,34 +115,148 @@ body#public-web {
 @keyframes kmSpin { to { transform: rotate(360deg); } }
 
 /* ==========================================================================
-   2. HEADER STICKY (Blanco translúcido limpio al bajar del Hero)
+   2. HEADER STICKY FLOTANTE CENTRADO (Translúcido y difuminado al hacer scroll)
    ========================================================================== */
 .header {
   position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 14px;
+  left: 50%;
+  right: auto;
+  width: min(1140px, calc(100% - 28px));
   z-index: 1000 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  backdrop-filter: blur(16px) saturate(1.2) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
-  border-bottom: 1px solid rgba(61, 90, 115, 0.12) !important;
-  box-shadow: 0 8px 28px rgba(15, 28, 42, 0.08) !important;
-  transform: translateY(-110%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(22px) saturate(1.7) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 12px 36px rgba(7, 13, 21, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+  transform: translate(-50%, -140%);
   opacity: 0;
   pointer-events: none;
   transition: transform .45s var(--ease), opacity .35s ease !important;
 }
 
 body.scrolled .header {
-  transform: translateY(0);
+  transform: translate(-50%, 0);
   opacity: 1;
   pointer-events: auto;
 }
 
-.header .nav-links { gap: 0.95rem !important; flex-wrap: nowrap; }
-.header .nav-link { font-size: 0.88rem !important; white-space: nowrap !important; flex-shrink: 0; }
-.header .btn { padding: 0.52rem 1rem !important; font-size: 0.85rem !important; white-space: nowrap !important; flex-shrink: 0; }
+.header .container {
+  padding: 0.45rem 1.25rem !important;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header .nav-links { gap: 0.9rem !important; flex-wrap: nowrap; }
+.header .nav-link { font-size: 0.85rem !important; font-weight: 600 !important; white-space: nowrap !important; flex-shrink: 0; }
+.header .btn { padding: 0.48rem 0.95rem !important; font-size: 0.82rem !important; border-radius: 999px !important; white-space: nowrap !important; flex-shrink: 0; }
+
+@media (max-width: 960px) {
+  .header {
+    top: 10px;
+    width: calc(100% - 20px);
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================================================
+   2.5 MENÚ VERTICAL DESPLEGABLE DEL HERO (#hero-nav-dropdown)
+   ========================================================================== */
+.hero-nav-dropdown {
+  position: absolute;
+  top: clamp(68px, 8.5vh, 92px);
+  right: clamp(20px, 3vw, 44px);
+  z-index: 40;
+  width: min(280px, calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(7, 15, 24, 0.86);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(91, 132, 177, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: kmDropIn 0.24s var(--ease) both;
+}
+
+.hero-nav-dropdown[hidden] {
+  display: none !important;
+}
+
+@keyframes kmDropIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-nav-dropdown > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: rgba(244, 247, 246, 0.9);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.hero-nav-dropdown > a:hover {
+  background: rgba(2, 195, 154, 0.14);
+  color: #02C39A;
+  transform: translateX(3px);
+}
+
+.hero-dropdown-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.hero-drop-btn:hover {
+  transform: translateY(-1px);
+}
+
+.hero-drop-panel {
+  background: rgba(61, 90, 115, 0.55);
+  color: #ffffff;
+  border: 1px solid rgba(91, 132, 177, 0.45);
+}
+
+.hero-drop-cta {
+  background: linear-gradient(135deg, #00A896 0%, #02C39A 100%);
+  color: #04131c;
+  font-weight: 700;
+}
+
+.dna-hero .burger[aria-expanded="true"] span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+.dna-hero .burger[aria-expanded="true"] span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+.dna-hero .burger span {
+  transition: transform 0.22s ease;
+}
 
 /* ==========================================================================
    3. HERO PRINCIPAL CON VIDEO ADN (#inicio)

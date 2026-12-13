@@ -16,12 +16,31 @@
   window.addEventListener("resize", updateScroll, { passive: true });
   updateScroll();
 
-  // Botón hamburguesa del hero baja hacia El Método KOLY
+  // Menú vertical desplegable en el botón hamburguesa del Hero
   const heroBurger = document.getElementById("hero-burger");
-  if (heroBurger) {
-    heroBurger.addEventListener("click", () => {
-      const target = document.getElementById("metodo") || document.getElementById("servicios");
-      if (target) target.scrollIntoView({ behavior: "smooth" });
+  const heroDropdown = document.getElementById("hero-nav-dropdown");
+  if (heroBurger && heroDropdown) {
+    const closeMenu = () => {
+      heroDropdown.hidden = true;
+      heroBurger.setAttribute("aria-expanded", "false");
+    };
+    const toggleMenu = (e) => {
+      e.stopPropagation();
+      const willOpen = heroDropdown.hidden;
+      heroDropdown.hidden = !willOpen;
+      heroBurger.setAttribute("aria-expanded", String(willOpen));
+    };
+    heroBurger.addEventListener("click", toggleMenu);
+    heroDropdown.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("click", (e) => {
+      if (!heroDropdown.hidden && !heroDropdown.contains(e.target) && !heroBurger.contains(e.target)) {
+        closeMenu();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !heroDropdown.hidden) closeMenu();
     });
   }
 
