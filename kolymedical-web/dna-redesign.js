@@ -44,6 +44,127 @@
     });
   }
 
+  // Menú vertical desplegable del Header flotante al hacer scroll
+  const headerBurger = document.getElementById("header-burger");
+  const headerDropdown = document.getElementById("header-nav-dropdown");
+  if (headerBurger && headerDropdown) {
+    const closeHeaderMenu = () => {
+      headerDropdown.hidden = true;
+      headerBurger.setAttribute("aria-expanded", "false");
+    };
+    headerBurger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = headerDropdown.hidden;
+      headerDropdown.hidden = !willOpen;
+      headerBurger.setAttribute("aria-expanded", String(willOpen));
+    });
+    headerDropdown.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", closeHeaderMenu);
+    });
+    document.addEventListener("click", (e) => {
+      if (!headerDropdown.hidden && !headerDropdown.contains(e.target) && !headerBurger.contains(e.target)) {
+        closeHeaderMenu();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !headerDropdown.hidden) closeHeaderMenu();
+    });
+  }
+
+  // Selector de Idioma ES / EN
+  const langBtn = document.getElementById("btn-lang-toggle");
+  const DICT = {
+    es: {
+      bookBtn: "Reservar Cita",
+      navHome: "Inicio",
+      navMethod: "El Método KOLY",
+      navStaff: "Staff Médico",
+      navServices: "Servicios y Tratamientos",
+      navGallery: "Galería 3D",
+      navPricing: "Tarifario",
+      navBulletin: "Boletín Médico",
+      navContact: "Contacto",
+      navPanel: "Panel Médico",
+      heroSub: "Terapia celular con células madre y diagnóstico no invasivo FibroScan con especialistas en Lima y consultas virtuales en todo el Perú.",
+      heroExplore: "Explorar",
+      heroCta: "Agendar Cita",
+      methodTitle: "El Método KOLY",
+      staffTitle: "Nuestro Staff Médico",
+      servicesTitle: "Servicios y Tratamientos",
+      galleryTitle: "Galería de Procedimientos",
+      pricingTitle: "Consultas y Servicios",
+      contactTitle: "Inicia tu evaluación en KolyMedical"
+    },
+    en: {
+      bookBtn: "Book Appointment",
+      navHome: "Home",
+      navMethod: "The KOLY Method",
+      navStaff: "Medical Staff",
+      navServices: "Services & Treatments",
+      navGallery: "3D Gallery",
+      navPricing: "Pricing",
+      navBulletin: "Medical Bulletin",
+      navContact: "Contact",
+      navPanel: "Medical Portal",
+      heroSub: "Cellular stem cell therapy and non-invasive FibroScan diagnostics with specialists in Lima and virtual consultations nationwide.",
+      heroExplore: "Explore",
+      heroCta: "Book Now",
+      methodTitle: "The KOLY Method",
+      staffTitle: "Our Medical Staff",
+      servicesTitle: "Services & Treatments",
+      galleryTitle: "Procedures Gallery",
+      pricingTitle: "Consultations & Services",
+      contactTitle: "Start your evaluation at KolyMedical"
+    }
+  };
+
+  function applyLanguage(lang) {
+    const t = DICT[lang] || DICT.es;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (t[k]) el.textContent = t[k];
+    });
+    const heroSub = document.querySelector(".dna-hero .hero-sub");
+    if (heroSub) heroSub.textContent = t.heroSub;
+    const heroExplore = document.querySelector(".hero-scroll-cue span:last-child");
+    if (heroExplore) heroExplore.textContent = t.heroExplore;
+    const heroCta = document.querySelector(".dna-hero .cta > span:first-child");
+    if (heroCta) heroCta.textContent = t.heroCta;
+    const mapTitles = [
+      ["#metodo .section-title", t.methodTitle],
+      ["#staff .section-title", t.staffTitle],
+      ["#servicios .section-title", t.servicesTitle],
+      ["#galeria .section-title", t.galleryTitle],
+      ["#tarifario .section-title", t.pricingTitle],
+      ["#contacto h2", t.contactTitle]
+    ];
+    mapTitles.forEach(([sel, val]) => {
+      const node = document.querySelector(sel);
+      if (node) node.textContent = val;
+    });
+    if (langBtn) {
+      langBtn.querySelectorAll("[data-lang]").forEach((s) => {
+        s.classList.toggle("lang-active", s.getAttribute("data-lang") === lang);
+      });
+    }
+    try { localStorage.setItem("koly_public_lang", lang); } catch (_) {}
+  }
+
+  if (langBtn) {
+    let currentLang = "es";
+    try {
+      const saved = localStorage.getItem("koly_public_lang");
+      if (saved === "en" || saved === "es") currentLang = saved;
+    } catch (_) {}
+    if (currentLang === "en") applyLanguage("en");
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "es" ? "en" : "es";
+      applyLanguage(currentLang);
+    });
+  }
+
   // Scroll suave hacia arriba para enlaces #inicio
   document.querySelectorAll('a[href="#inicio"]').forEach((link) => {
     link.addEventListener("click", (e) => {
