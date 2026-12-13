@@ -127,9 +127,8 @@
   align-items: center;
   padding: 120px 24px 80px;
   overflow: hidden;
-  background: radial-gradient(circle at 75% 35%, rgba(0, 194, 168, 0.16), transparent 48%),
-              radial-gradient(circle at 20% 80%, rgba(239, 68, 68, 0.12), transparent 42%),
-              #07111c;
+  background: linear-gradient(90deg, rgba(7, 17, 28, 0.92) 0%, rgba(7, 17, 28, 0.68) 48%, rgba(7, 17, 28, 0.48) 100%),
+              url('ambulancia-hero.jpg') center center / cover no-repeat;
 }
 
 #amb-canvas {

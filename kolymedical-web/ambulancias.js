@@ -39,25 +39,8 @@
       t += 0.008;
       ctx.clearRect(0, 0, w, h);
 
-      // Cuadrícula clínica sutil
-      ctx.strokeStyle = 'rgba(0, 194, 168, 0.045)';
-      ctx.lineWidth = 1;
-      const step = 48;
-      for (let x = 0; x < w; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-      for (let y = 0; y < h; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-
-      // Onda ECG continua de telemetría
-      const baseY = h * 0.78;
+      // Onda ECG sutil de telemetría (sin cuadrícula)
+      const baseY = h * 0.86;
       ctx.beginPath();
       for (let x = 0; x <= w; x += 3) {
         const phase = x / 280 - t * 0.65 + 100;
@@ -65,7 +48,7 @@
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(0, 194, 168, 0.28)';
+      ctx.strokeStyle = 'rgba(0, 194, 168, 0.22)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
