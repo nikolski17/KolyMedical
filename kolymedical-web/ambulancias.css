@@ -1,0 +1,567 @@
+/* ==========================================================================
+   KOLYMEDICAL — AMBULANCIAS LIMA (Traslados Médicos & UCI Móvil 24/7)
+   ========================================================================== */
+
+:root {
+  --amb-bg: #07111c;
+  --amb-surface: #0d1d2f;
+  --amb-card: rgba(13, 29, 47, 0.84);
+  --amb-accent: #00c2a8;
+  --amb-urgent: #ef4444;
+  --amb-amber: #f59e0b;
+  --amb-text: #f8fafc;
+  --amb-muted: #94a3b8;
+  --amb-border: rgba(255, 255, 255, 0.1);
+}
+
+#ambulancias-web {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--amb-bg);
+  color: var(--amb-text);
+  overflow-x: hidden;
+}
+
+/* Header */
+.amb-header {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1220px, calc(100% - 28px));
+  z-index: 900;
+  background: rgba(7, 17, 28, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.55rem 1rem 0.55rem 1.25rem;
+}
+
+.amb-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.amb-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: #fff;
+}
+
+.amb-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.amb-brand-title {
+  display: block;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.amb-brand-sub {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amb-accent);
+  font-weight: 600;
+}
+
+.amb-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.amb-nav a {
+  color: rgba(248, 250, 252, 0.85);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.amb-nav a:hover {
+  color: var(--amb-accent);
+}
+
+.amb-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.amb-call-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+}
+
+.amb-call-pill:hover {
+  filter: brightness(1.08);
+}
+
+/* Hero */
+.amb-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 24px 80px;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 35%, rgba(0, 194, 168, 0.16), transparent 48%),
+              radial-gradient(circle at 20% 80%, rgba(239, 68, 68, 0.12), transparent 42%),
+              #07111c;
+}
+
+#amb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.amb-hero-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.amb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.amb-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: ambPulse 1.8s infinite;
+}
+
+@keyframes ambPulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.amb-hero h1 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+}
+
+.amb-hero h1 span {
+  color: var(--amb-accent);
+}
+
+.amb-hero-desc {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 580px;
+  margin: 0 0 2rem;
+}
+
+.amb-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.amb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.95rem 1.65rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--amb-accent);
+  color: #05121c;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.amb-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.amb-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Dispatch Card */
+.amb-dispatch-card {
+  background: var(--amb-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 1.85rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.amb-dispatch-card h2 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 1.35rem;
+  margin: 0 0 0.4rem;
+}
+
+.amb-dispatch-card p {
+  font-size: 0.88rem;
+  color: var(--amb-muted);
+  margin: 0 0 1.25rem;
+}
+
+.amb-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.amb-form input,
+.amb-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.82rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(7, 17, 28, 0.78);
+  color: #fff;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.amb-form input::placeholder {
+  color: #94a3b8;
+}
+
+.amb-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.amb-submit-btn {
+  padding: 0.95rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #00c2a8, #009688);
+  color: #04131c;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Light Clinical Sections */
+.amb-light {
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 88px 24px;
+}
+
+.amb-dark {
+  background: #0b1523;
+  color: #f8fafc;
+  padding: 88px 24px;
+}
+
+.amb-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.amb-sec-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.2rem;
+}
+
+.amb-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #009688;
+  margin-bottom: 0.6rem;
+}
+
+.amb-dark .amb-kicker {
+  color: var(--amb-accent);
+}
+
+.amb-sec-head h2 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  margin: 0 0 0.85rem;
+  line-height: 1.15;
+}
+
+.amb-sec-head p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+.amb-dark .amb-sec-head p {
+  color: #94a3b8;
+}
+
+/* Fleet Grid */
+.amb-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.amb-unit-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.amb-unit-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: rgba(0, 150, 136, 0.12);
+  color: #0f766e;
+}
+
+.amb-unit-card.icu .amb-unit-tag {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+.amb-unit-card h3 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.amb-unit-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #475569;
+  line-height: 1.65;
+  font-size: 0.93rem;
+}
+
+/* Coverage Pills */
+.amb-districts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.amb-district-pill {
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* Services Grid */
+.amb-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.35rem;
+}
+
+.amb-service-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.65rem;
+}
+
+.amb-service-box i {
+  color: #009688;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.8rem;
+}
+
+.amb-service-box h3 {
+  font-size: 1.12rem;
+  margin: 0 0 0.5rem;
+}
+
+.amb-service-box p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* FAQ */
+.amb-faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.amb-faq-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.amb-faq-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 1.15rem 1.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.amb-faq-ans {
+  display: none;
+  padding: 0 1.35rem 1.2rem;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.amb-faq-item.open .amb-faq-ans {
+  display: block;
+}
+
+/* Footer */
+.amb-footer {
+  background: #050b13;
+  color: #94a3b8;
+  padding: 48px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.amb-footer a {
+  color: var(--amb-accent);
+  text-decoration: none;
+  margin: 0 0.65rem;
+}
+
+/* WhatsApp FAB */
+.amb-wa-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 950;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42);
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .amb-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .amb-fleet-grid {
+    grid-template-columns: 1fr;
+  }
+  .amb-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .amb-form-row {
+    grid-template-columns: 1fr;
+  }
+  .amb-header {
+    padding: 0.5rem 0.75rem;
+  }
+  .amb-brand-sub {
+    display: none;
+  }
+}
