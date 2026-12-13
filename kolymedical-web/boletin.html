@@ -22,9 +22,9 @@
       </a>
       <nav aria-label="Navegación del boletín">
         <a href="index.html">Inicio</a>
-        <a href="#publicacion">Publicación actual</a>
-        <a href="#registro-medicos">Inscripción</a>
-        <a class="btn btn-accent" href="https://wa.me/51987346934?text=Hola%20KolyMedical,%20deseo%20información%20del%20Workshop%20Médico" target="_blank" rel="noopener noreferrer">Solicitar información</a>
+        <a href="#weekly-science-card">Estudios Semanales</a>
+        <a href="#publicacion">Workshop</a>
+        <a class="btn btn-accent" href="#registro-medicos">Suscribirse al Boletín</a>
       </nav>
     </div>
   </header>
@@ -36,21 +36,24 @@
           <span class="bulletin-kicker">Formación médica · Edición 01</span>
           <h1>Conocimiento médico que avanza con responsabilidad</h1>
           <p>Un espacio de KolyMedical para compartir formación, novedades y contenidos de medicina regenerativa con información clara y responsable.</p>
-          <a class="btn btn-primary" href="#publicacion">Leer el primer boletín</a>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <a class="btn btn-primary" href="#weekly-science-card">Ver estudios de esta semana</a>
+            <a class="btn btn-accent" href="#registro-medicos">Suscribirse al Boletín</a>
+          </div>
         </div>
         <img src="boletines/workshop-terapia-celular-2026/flyer-workshop-terapia-celular.webp" width="620" height="620" fetchpriority="high" alt="Workshop Médico Práctico de Terapia Celular en Autismo y Parálisis Cerebral Infantil">
       </div>
     </section>
 
     <section class="bulletin-interest-shell container" id="registro-medicos" aria-labelledby="interest-top-title">
-      <div class="bulletin-interest-intro"><span class="bulletin-kicker">Contacto médico directo</span><h2 id="interest-top-title">Recibe información del workshop</h2><p>Déjanos tus datos profesionales. Esta solicitud llegará como una comunicación interna, no como una cita médica.</p></div>
+      <div class="bulletin-interest-intro"><span class="bulletin-kicker">Suscripción médica semanal · Estudios &amp; Sistemas</span><h2 id="interest-top-title">Suscribirse al Boletín Científico KolyMedical</h2><p>Recibe cada semana 2 estudios científicos adaptados (Células Madre / Medicina Regenerativa y Hematología) y conoce nuestros sistemas médicos digitales para tu clínica o consultorio.</p></div>
       <form class="bulletin-interest-form" novalidate>
         <fieldset><legend>Datos del profesional</legend><div class="bulletin-form-grid">
           <label>Nombres<input class="form-control" data-field="first-names" autocomplete="given-name" maxlength="80" required></label><label>Apellidos<input class="form-control" data-field="last-names" autocomplete="family-name" maxlength="100" required></label>
           <label>Número de colegiatura<input class="form-control" data-field="medical-license" placeholder="Ej. CMP 12345" maxlength="30" required></label><label>Especialidad <span>(opcional)</span><input class="form-control" data-field="specialty" maxlength="100"></label>
           <label>Celular<input class="form-control" data-field="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="987 654 321" maxlength="16" required></label><label>Correo profesional<input class="form-control" data-field="email" type="email" autocomplete="email" maxlength="160" required></label>
           <label class="bulletin-honeypot" aria-hidden="true">Sitio web<input data-field="website" tabindex="-1" autocomplete="off"></label>
-        </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a utilizar estos datos únicamente para contactarme sobre este workshop.</label><button class="btn btn-accent" type="submit">Enviar mis datos</button></fieldset>
+        </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a enviarme los estudios científicos semanales y contactarme comercialmente sobre los sistemas médicos y capacitaciones KolyMedical.</label><button class="btn btn-accent" type="submit">Suscribirme y recibir estudios</button></fieldset>
         <p class="bulletin-form-status" data-form-status aria-live="polite"></p><div class="bulletin-form-success" data-form-success hidden><a class="btn btn-primary" data-live-advisor target="_blank" rel="noopener noreferrer">Escribir a un asesor en vivo</a><button class="btn btn-secondary" data-close-form type="button">Cerrar</button></div>
       </form>
     </section>
@@ -126,7 +129,7 @@
             <label>Número de colegiatura<input class="form-control" data-field="medical-license" placeholder="Ej. CMP 12345" maxlength="30" required></label><label>Especialidad <span>(opcional)</span><input class="form-control" data-field="specialty" maxlength="100"></label>
             <label>Celular<input class="form-control" data-field="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="987 654 321" maxlength="16" required></label><label>Correo profesional<input class="form-control" data-field="email" type="email" autocomplete="email" maxlength="160" required></label>
             <label class="bulletin-honeypot" aria-hidden="true">Sitio web<input data-field="website" tabindex="-1" autocomplete="off"></label>
-          </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a utilizar estos datos únicamente para contactarme sobre este workshop.</label><button class="btn btn-accent" type="submit">Enviar mis datos</button></fieldset>
+          </div><label class="bulletin-consent"><input data-field="consent" type="checkbox" required> Autorizo a KolyMedical a enviarme los estudios científicos semanales y contactarme comercialmente sobre los sistemas médicos y capacitaciones KolyMedical.</label><button class="btn btn-accent" type="submit">Suscribirme y recibir estudios</button></fieldset>
           <p class="bulletin-form-status" data-form-status aria-live="polite"></p><div class="bulletin-form-success" data-form-success hidden><a class="btn btn-primary" data-live-advisor target="_blank" rel="noopener noreferrer">Escribir a un asesor en vivo</a><button class="btn btn-secondary" data-close-form type="button">Cerrar</button></div>
         </form>
       </section>

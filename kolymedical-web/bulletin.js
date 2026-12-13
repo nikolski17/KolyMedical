@@ -19,7 +19,7 @@ document.querySelectorAll('.bulletin-interest-form').forEach((form) => {
       if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
       status.textContent = result.alreadyRegistered ? 'Ya tenemos una solicitud activa con este correo.' : 'Datos recibidos. Un asesor de KolyMedical podrá contactarte.';
       success.hidden = false;
-      const message = encodeURIComponent(`Hola KolyMedical, soy Dr(a). ${result.value.firstNames} ${result.value.lastNames}, colegiatura ${result.value.medicalLicense}. Dejé mis datos en el boletín y deseo información del Workshop Médico de Terapia Celular.`);
+      const message = encodeURIComponent(`Hola KolyMedical, soy Dr(a). ${result.value.firstNames} ${result.value.lastNames}, colegiatura ${result.value.medicalLicense}. Me suscribí al Boletín Médico para recibir los estudios semanales y conocer los sistemas médicos KolyMedical.`);
       success.querySelector('[data-live-advisor]').href = `https://wa.me/51987346934?text=${message}`;
       form.querySelector('fieldset').disabled = true;
     } catch (error) {
@@ -38,67 +38,92 @@ document.querySelectorAll('.bulletin-interest-form').forEach((form) => {
   });
 });
 
-// Cargar artículo científico semanal generado por scripts/weekly_boletin_bot.mjs
+// Cargar 2 artículos científicos semanales generados por scripts/weekly_boletin_bot.mjs
 (async function loadWeeklyPaper() {
   const host = document.getElementById('weekly-science-card');
   if (!host) return;
   try {
     const res = await fetch('data/boletin-weekly.json?v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
-    const item = await res.json();
-    if (!item || !item.title) return;
+    const data = await res.json();
+    const articles = Array.isArray(data?.articles) && data.articles.length ? data.articles : (data?.title ? [data] : []);
+    if (!articles.length) return;
 
-    const card = document.createElement('div');
-    card.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; align-items:center; background:#ffffff; border:1px solid #E0E8EC; border-radius:18px; padding:1.5rem; box-shadow:0 16px 40px rgba(39,58,76,0.08);';
+    const header = document.createElement('div');
+    header.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:1.25rem;';
+    header.innerHTML = `
+      <div>
+        <span class="bulletin-kicker">Actualización Científica Semanal · Semana ${data.week || ''}</span>
+        <h2 style="margin:0.35rem 0 0; font-size:1.65rem; color:#273A4C;">Estudios Adaptados para Médicos KolyMedical</h2>
+      </div>
+      <a href="#registro-medicos" class="btn btn-accent">Suscribirse al Boletín</a>
+    `;
+    host.appendChild(header);
 
-    const img = document.createElement('img');
-    img.src = item.image || 'img/tratamiento_celulas_madre.jpg';
-    img.alt = item.topic || 'Investigación KolyMedical';
-    img.style.cssText = 'width:100%; height:240px; object-fit:cover; border-radius:12px;';
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;';
 
-    const body = document.createElement('div');
-    const kicker = document.createElement('span');
-    kicker.className = 'bulletin-kicker';
-    kicker.textContent = `Artículo Científico Semanal · ${item.topic || 'Medicina Regenerativa'}`;
+    articles.forEach((item) => {
+      const card = document.createElement('article');
+      card.style.cssText = 'display:flex; flex-direction:column; gap:1rem; background:#ffffff; border:1px solid #E0E8EC; border-radius:18px; padding:1.35rem; box-shadow:0 16px 40px rgba(39,58,76,0.08);';
 
-    const h2 = document.createElement('h2');
-    h2.style.cssText = 'margin:0.5rem 0; font-size:1.35rem; color:#273A4C; line-height:1.3;';
-    h2.textContent = item.title;
+      const img = document.createElement('img');
+      img.src = item.image || 'img/tratamiento_celulas_madre.jpg';
+      img.alt = item.topic || 'Investigación KolyMedical';
+      img.style.cssText = 'width:100%; height:200px; object-fit:cover; border-radius:12px;';
 
-    const meta = document.createElement('p');
-    meta.style.cssText = 'font-size:0.82rem; color:#5A6B7C; margin:0 0 0.75rem;';
-    meta.textContent = `${item.journal || ''} (${item.year || ''}) · ${item.authors || ''}`;
+      const body = document.createElement('div');
+      body.style.cssText = 'display:flex; flex-direction:column; flex:1;';
 
-    const sum = document.createElement('p');
-    sum.style.cssText = 'font-size:0.92rem; color:#1E2E3D; line-height:1.55; margin:0 0 1rem;';
-    sum.textContent = item.summary || '';
+      const kicker = document.createElement('span');
+      kicker.className = 'bulletin-kicker';
+      kicker.textContent = item.topic || 'Medicina Regenerativa';
 
-    const actions = document.createElement('div');
-    actions.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.65rem;';
+      const h3 = document.createElement('h3');
+      h3.style.cssText = 'margin:0.45rem 0; font-size:1.18rem; color:#273A4C; line-height:1.3;';
+      h3.textContent = item.title;
 
-    if (item.doi && /^https?:\/\//i.test(item.doi)) {
-      const doiBtn = document.createElement('a');
-      doiBtn.href = item.doi;
-      doiBtn.target = '_blank';
-      doiBtn.rel = 'noopener noreferrer';
-      doiBtn.className = 'btn btn-primary';
-      doiBtn.textContent = 'Ver publicación (DOI)';
-      actions.appendChild(doiBtn);
-    }
+      const meta = document.createElement('p');
+      meta.style.cssText = 'font-size:0.8rem; color:#5A6B7C; margin:0 0 0.65rem;';
+      meta.textContent = `${item.journal || ''} (${item.year || ''}) · ${item.authors || ''}`;
 
-    if (item.scihub_ref && /^https?:\/\//i.test(item.scihub_ref)) {
-      const sciBtn = document.createElement('a');
-      sciBtn.href = item.scihub_ref;
-      sciBtn.target = '_blank';
-      sciBtn.rel = 'noopener noreferrer';
-      sciBtn.className = 'btn btn-secondary';
-      sciBtn.textContent = 'Referencia Sci-Hub (DOI)';
-      actions.appendChild(sciBtn);
-    }
+      const sum = document.createElement('p');
+      sum.style.cssText = 'font-size:0.88rem; color:#1E2E3D; line-height:1.55; margin:0 0 0.75rem;';
+      sum.textContent = item.summary || '';
 
-    body.append(kicker, h2, meta, sum, actions);
-    card.append(img, body);
-    host.appendChild(card);
+      const adapt = document.createElement('p');
+      adapt.style.cssText = 'font-size:0.84rem; color:#0f766e; background:#f0fdfa; border-left:3px solid #00a896; padding:0.55rem 0.75rem; border-radius:6px; margin:0 0 1rem;';
+      adapt.textContent = `Adaptación KolyMedical: ${item.kolymedical_adaptation || 'Aplicación clínica con seguimiento digital integrado.'}`;
+
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:auto;';
+
+      if (item.doi && /^https?:\/\//i.test(item.doi)) {
+        const doiBtn = document.createElement('a');
+        doiBtn.href = item.doi;
+        doiBtn.target = '_blank';
+        doiBtn.rel = 'noopener noreferrer';
+        doiBtn.className = 'btn btn-primary';
+        doiBtn.textContent = 'Ver estudio (DOI)';
+        actions.appendChild(doiBtn);
+      }
+
+      if (item.scihub_ref && /^https?:\/\//i.test(item.scihub_ref)) {
+        const sciBtn = document.createElement('a');
+        sciBtn.href = item.scihub_ref;
+        sciBtn.target = '_blank';
+        sciBtn.rel = 'noopener noreferrer';
+        sciBtn.className = 'btn btn-secondary';
+        sciBtn.textContent = 'Abrir en Sci-Hub';
+        actions.appendChild(sciBtn);
+      }
+
+      body.append(kicker, h3, meta, sum, adapt, actions);
+      card.append(img, body);
+      grid.appendChild(card);
+    });
+
+    host.appendChild(grid);
   } catch (err) {
     console.warn('[Boletin] No se pudo cargar el artículo semanal:', err);
   }

@@ -1,14 +1,43 @@
 {
-  "updated_at": "2026-12-12T20:52:38.195Z",
+  "updated_at": "2026-12-13T19:34:24.705Z",
   "week": 50,
-  "topic": "Diagnóstico Hepático · FibroScan",
-  "image": "img/fibroscan_estudio.jpg",
-  "title": "The diagnosis and management of nonalcoholic fatty liver disease: Practice guidance from the American Association for the Study of Liver Diseases",
-  "authors": "Naga Chalasani, Zobair M. Younossi, Joel E. Lavine",
-  "journal": "Hepatology",
-  "year": 2017,
-  "cited_by_count": 7847,
-  "doi": "https://doi.org/10.1002/hep.29367",
-  "scihub_ref": "https://sci-hub.se/10.1002/hep.29367",
-  "summary": "Potential conflict of interest: Dr. Chalasani consults for and received grants from Eli Lilly. He consults for NuSirt, AbbVie, Afimmune, Tobira, Madrigal, Shire, Cempra, Ardelyx, Axovant, and Amarin. He received grants from Intercept, Gilead, Galectin, and Cumberland. Dr. Younossi consults for Bristol‐Myers Squibb, Gilead, Intercept, A..."
+  "topic": "Exosomas y Regeneración Tisular",
+  "image": "img/tratamiento_celulas_madre.jpg",
+  "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+  "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa",
+  "journal": "Journal of Extracellular Vesicles",
+  "year": 2018,
+  "cited_by_count": 11977,
+  "doi": "https://doi.org/10.1080/20013078.2018.1535750",
+  "scihub_ref": "https://sci-hub.se/10.1080/20013078.2018.1535750",
+  "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncos...",
+  "kolymedical_adaptation": "Estandarización de terapias biológicas libres de células y bioseguridad en consulta especializada.",
+  "articles": [
+    {
+      "topic": "Exosomas y Regeneración Tisular",
+      "image": "img/tratamiento_celulas_madre.jpg",
+      "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+      "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa",
+      "journal": "Journal of Extracellular Vesicles",
+      "year": 2018,
+      "cited_by_count": 11977,
+      "doi": "https://doi.org/10.1080/20013078.2018.1535750",
+      "scihub_ref": "https://sci-hub.se/10.1080/20013078.2018.1535750",
+      "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncos...",
+      "kolymedical_adaptation": "Estandarización de terapias biológicas libres de células y bioseguridad en consulta especializada."
+    },
+    {
+      "topic": "Plaquetas, Coagulación y Médula Ósea",
+      "image": "img/pulmonares.jpg",
+      "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update by the Infectious Diseases Society of America",
+      "authors": "Thomas F. Patterson, George R. Thompson, David W. Denning",
+      "journal": "Clinical Infectious Diseases",
+      "year": 2016,
+      "cited_by_count": 3298,
+      "doi": "https://doi.org/10.1093/cid/ciw326",
+      "scihub_ref": "https://sci-hub.se/10.1093/cid/ciw326",
+      "summary": "It is important to realize that guidelines cannot always account for individual variation among patients. They are not intended to supplant physician judgment with respect to particular patients or special clinical situations. IDSA considers adherence to these guidelines to be voluntary, with the ultimate determinat...",
+      "kolymedical_adaptation": "Evaluación integral de trombocitopenia, coagulopatías y estudios de médula ósea en Lima."
+    }
+  ]
 }

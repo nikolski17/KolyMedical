@@ -3916,7 +3916,7 @@ body.dark-theme #availability-form label,
 /* ==========================================================================
    SOLUCIÓN DEFINITIVA DE DOBLE SCROLLBAR, CONGELAMIENTO Y MODO CLARO / OSCURO COHESIVO
    ========================================================================== */
-html,
+html:has(body.admin-body),
 body.admin-body {
   height: 100% !important;
   max-height: 100% !important;
