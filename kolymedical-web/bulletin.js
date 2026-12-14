@@ -152,13 +152,25 @@ document.querySelectorAll('.bulletin-interest-form').forEach((form) => {
     img.onerror = () => { img.onerror = null; img.src = 'editorial-regenerativa.jpg'; };
     img.style.cssText = 'width:100%; max-height:270px; object-fit:cover; border-radius:14px; margin-bottom:1.25rem;';
 
-    const secSummaryTitle = document.createElement('h3');
-    secSummaryTitle.style.cssText = 'font-size:1.06rem; color:#0f172a; margin:0 0 0.45rem;';
-    secSummaryTitle.textContent = readerLang === 'en' ? 'Full Scientific Article & Overview' : 'Desarrollo del Artículo Científico';
+    const sections = Array.isArray(langBlock.sections) && langBlock.sections.length
+      ? langBlock.sections
+      : [{
+          heading: readerLang === 'en' ? 'Full Scientific Article & Overview' : 'Desarrollo del Artículo Científico',
+          body: fullBody
+        }];
 
-    const secSummary = document.createElement('p');
-    secSummary.style.cssText = 'font-size:0.95rem; line-height:1.7; color:#334155; margin:0 0 1.25rem; white-space:pre-line;';
-    secSummary.textContent = fullBody;
+    const sectionsFragment = document.createDocumentFragment();
+    sections.forEach((sec) => {
+      const sh = document.createElement('h3');
+      sh.style.cssText = 'font-size:1.08rem; color:#0f172a; margin:1.15rem 0 0.45rem; border-bottom:1px solid #e2e8f0; padding-bottom:0.3rem;';
+      sh.textContent = sec.heading;
+
+      const sp = document.createElement('p');
+      sp.style.cssText = 'font-size:0.95rem; line-height:1.72; color:#334155; margin:0 0 0.9rem; white-space:pre-line;';
+      sp.textContent = sec.body;
+
+      sectionsFragment.append(sh, sp);
+    });
 
     const secPointsTitle = document.createElement('h3');
     secPointsTitle.style.cssText = 'font-size:1.06rem; color:#0f172a; margin:0 0 0.45rem;';
@@ -200,7 +212,7 @@ document.querySelectorAll('.bulletin-interest-form').forEach((form) => {
     demoBtn.textContent = readerLang === 'en' ? 'KolyMedical Systems Demo' : 'Consultar Sistemas KolyMedical';
 
     actions.append(printBtn, subBtn, demoBtn);
-    modalBody.append(topBar, h2, meta, img, secSummaryTitle, secSummary, secPointsTitle, ul, adaptBox, actions);
+    modalBody.append(topBar, h2, meta, img, sectionsFragment, secPointsTitle, ul, adaptBox, actions);
     modal.hidden = false;
   }
 

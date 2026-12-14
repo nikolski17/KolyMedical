@@ -1,27 +1,48 @@
 {
-  "updated_at": "2026-12-14T15:54:38.527Z",
+  "updated_at": "2026-12-14T16:07:12.235Z",
   "week": 51,
   "editorial": "Editorial Científica KolyMedical",
   "articles": [
     {
-      "id": "km-ed-51-10-1080-20013078-2018-1535750",
-      "ref_code": "10.1080/20013078.2018.1535750",
+      "id": "km-ed-51-pmc13686608",
+      "ref_code": "PMC13686608",
       "week": 51,
       "published_label": "Semana 51 · 2026",
       "category": "Medicina Regenerativa",
       "topic": "Células Madre & Exosomas",
       "image": "editorial-regenerativa.jpg",
-      "authors": "Clotilde Théry, Kenneth Whitaker Witwer, Elena Aïkawa, María José Alcaraz",
-      "journal": "Journal of Extracellular Vesicles",
-      "year": 2018,
-      "cited_by_count": 11981,
-      "reference_citation": "Journal of Extracellular Vesicles (2018) · Ref. editorial: 10.1080/20013078.2018.1535750",
-      "title": "Información mínima para estudios de vesículas extracelulares 2018 (MISEV2018): declaración de posición de la Sociedad Internacional de Vesículas Extracelulares y actualización de las directrices MISEV2014",
-      "summary": "Revisión científica sobre la seguridad biológica, modulación inmunológica y capacidad regenerativa de las células madre mesenquimales y sus vesículas extracelulares en protocolos clínicos modernos.",
+      "authors": "Ayar G,  Ince B,  Buyukafsar K,  Bahar L",
+      "journal": "Publicación Científica Indexada",
+      "year": "2026",
+      "cited_by_count": 0,
+      "reference_citation": "Publicación Científica Indexada (2026) · Ref. editorial: 10.1590/acb416926",
+      "title": "Respuestas inmunomoduladoras y protectoras de barrera mediadas por exosomas de células madre mesenquimales derivadas del tejido adiposo en la lesión pulmonar aguda inducida por ácido oleico.",
+      "summary": "Propósito La lesión pulmonar aguda (ALI) es un trastorno pulmonar grave con opciones de tratamiento limitadas. Las terapias basadas en células madre mesenquimales muestran potencial regenerativo e inmunomodulador, pero la eficacia comparativa de las células madre mesenquimales derivadas del tejido adiposo (ADMSC) y sus exosomas aún no está clara. Este estudio evaluó sus efectos terapéuticos en un modelo ALI experimental. Métodos Las ADMSC se aislaron de tejido adiposo de rata y se cultivaron en condiciones estándar. Los exosomas se caracterizaron mediante citometría de flujo (CD9, CD63, CD81), microscopía electrónica de barrido, dispersión dinámica de luz y análisis de potencial zeta. Se indujo ALI en ratas Wistar Albino mediante la administración intravenosa de 60 mg/kg de ácido oleico. Los tratamientos se administraron 2,5 horas después de la lesión. Los tejidos pulmonares se examinaron histopatológicamente después de 24 horas y se analizaron los niveles de expresión de ARNm de interleucina (IL) -6, IL-10 y factor de crecimiento endotelial vascular (VEGF). Resultados Tanto los tratamientos con ADMSC como con exosomas redujeron significativamente las puntuaciones de lesión pulmonar en comparación con el grupo de ácido oleico. Las ADMSC demostraron una mayor mejora histopatológica que los exosomas, aunque no se observaron diferencias significativas en la expresión de IL-6, IL-10 o VEGF. Conclusión Tanto las ADMSC como sus exosomas mostraron potencial terapéutico en ALI, y las células madre proporcionaron una recuperación histopatológica superior.",
       "es": {
-        "title": "Información mínima para estudios de vesículas extracelulares 2018 (MISEV2018): declaración de posición de la Sociedad Internacional de Vesículas Extracelulares y actualización de las directrices MISEV2014",
-        "summary": "Revisión científica sobre la seguridad biológica, modulación inmunológica y capacidad regenerativa de las células madre mesenquimales y sus vesículas extracelulares en protocolos clínicos modernos.",
-        "full_body": "Revisión científica sobre la seguridad biológica, modulación inmunológica y capacidad regenerativa de las células madre mesenquimales y sus vesículas extracelulares en protocolos clínicos modernos.\n\nDesarrollo completo del estudio (Journal of Extracellular Vesicles, 2018):\nLa última década ha visto un fuerte aumento en el número de publicaciones científicas que describen las funciones fisiológicas y patológicas de las vesículas extracelulares (VE), un término colectivo que cubre varios subtipos de estructuras membranosas liberadas por células, llamadas exosomas, microvesículas, micropartículas, ectosomas, oncosomas, cuerpos apoptóticos y muchos otros nombres. Sin embargo, surgen problemas específicos cuando se trabaja con estas entidades, cuyo tamaño y cantidad a menudo hacen difícil obtenerlas como preparaciones relativamente puras y caracterizarlas adecuadamente. La Sociedad Internacional de Vesículas Extracelulares (ISEV) propuso directrices de información mínima para estudios de vesículas extracelulares (\"MISEV\") para el campo en 2014. Ahora actualizamos estas directrices \"MISEV2014\" en función de la evolución del conocimiento colectivo en los últimos cuatro años. Un punto importante a considerar es que atribuir una función específica a los vesículas extracelulares en general, o a subtipos de vesículas extracelulares, requiere presentar información específica más allá de la mera descripción de la función en una preparación cruda, potencialmente contaminada y heterogénea. Por ejemplo, las afirmaciones de que los exosomas están dotados de actividades exquisitas y específicas siguen siendo difíciles de respaldar experimentalmente, dado nuestro conocimiento aún limitado de sus maquinarias moleculares específicas de biogénesis y liberación, en comparación con otros vesículas extracelulares biofísicamente similares. Las directrices MISEV2018 en Incluir tablas y esquemas de protocolos sugeridos y pasos a seguir para documentar actividades funcionales específicas asociadas a los vesículas extracelulares. Finalmente, se proporciona una lista de verificación con resúmenes de los puntos clave.",
+        "title": "Respuestas inmunomoduladoras y protectoras de barrera mediadas por exosomas de células madre mesenquimales derivadas del tejido adiposo en la lesión pulmonar aguda inducida por ácido oleico.",
+        "summary": "Propósito La lesión pulmonar aguda (ALI) es un trastorno pulmonar grave con opciones de tratamiento limitadas. Las terapias basadas en células madre mesenquimales muestran potencial regenerativo e inmunomodulador, pero la eficacia comparativa de las células madre mesenquimales...",
+        "sections": [
+          {
+            "heading": "Introducción",
+            "body": "La lesión pulmonar aguda (ALI) y el síndrome de dificultad respiratoria aguda (SDRA) son afecciones respiratorias críticas caracterizadas por altas tasas de mortalidad y opciones terapéuticas limitadas. Los pacientes frecuentemente requieren ventilación mecánica debido al intercambio gaseoso alveolar alterado, edema pulmonar e inflamación neutrofílica intensa. Dada la carga global y la falta de estrategias farmacológicas efectivas, descubrir nuevos enfoques terapéuticos para acelerar la recuperación pulmonar sigue siendo una necesidad urgente. Los modelos animales experimentales son esenciales para investigar la fisiopatología de la ALI y evaluar posibles intervenciones. Entre ellos, el modelo inducido por ácido oleico se utiliza ampliamente debido a su capacidad para reproducir con éxito características clínicas e histopatológicas clave de la ALI humana, particularmente mediante la replicación de alteraciones agudas de las células endoteliales y cambios asociados en la permeabilidad vascular. Recientemente, las estrategias regenerativas basadas en células y sin células han surgido como alternativas prometedoras. Las células madre mesenquimales derivadas del tejido adiposo (ADMSC) ofrecen fuertes efectos paracrinos e inmunomoduladores, mostrando resultados beneficiosos en varios modelos de lesión pulmonar. De manera similar, las vesículas extracelulares de exosomas derivadas de ADMSC que transportan moléculas bioactivas han ganado interés como agentes terapéuticos biocompatibles y libres de células capaces de modular la reparación de tejidos sin los riesgos asociados con la transcripción de células completas. plantación. Se cree que ambas intervenciones influyen en mediadores moleculares clave de la inflamación y la remodelación de tejidos, como la interleucina (IL) -6, IL-10 y el factor de crecimiento endotelial vascular (VEGF). A pesar del potencial regenerativo documentado de las ADMSC y sus exosomas, una comparación directa de su eficacia terapéutica específicamente dentro de un modelo de ALI inducida por ácido oleico sigue siendo poco explorada. Por lo tanto, el propósito de este estudio fue comparar los efectos histopatológicos y moleculares de las ADMSC y los exosomas derivados de ADMSC en un modelo de ALI inducida por ácido oleico en ratas albinas Wistar. Investigamos la regeneración del tejido pulmonar y monitoreamos las alteraciones secuenciales en los niveles de expresión del ARNm de IL-6, IL-10 y VEGF luego de una intervención terapéutica temprana."
+          },
+          {
+            "heading": "Métodos",
+            "body": "En . se presenta una descripción esquemática del flujo de trabajo experimental y la secuencia cronológica de los procedimientos del estudio. ADMSC: célula madre mesenquimatosa derivada del tejido adiposo; PBS: solución salina tamponada con fosfato; H&E: hematoxilina y eosina; qRT-PCR: reacción en cadena de la polimerasa cuantitativa en tiempo real; IL: interleucina; VEGF: factor de crecimiento endotelial vascular. Fuente: Elaborado por los autores."
+          },
+          {
+            "heading": "Aprobación ética y animales de experimentación.",
+            "body": "Este estudio se realizó de acuerdo con la Guía para el cuidado y uso de animales de laboratorio y fue aprobado por el Centro de Medicina Experimental de la Universidad de Mersin. Todos los procedimientos cumplieron con las pautas éticas de la Unidad de Investigación de Animales Experimentales de la Universidad de Mersin (número de aprobación del comité de ética: 2021/HADYEK/34). Para los procedimientos experimentales se utilizaron un total de 24 ratas Wistar Albino macho maduras que pesaban entre 220 y 250 g. Todos los animales se alojaron en condiciones ambientales idénticas, incluyendo temperatura controlada, humedad y ciclo de luz-oscuridad, y se les proporcionó la misma dieta y agua ad libitum. Para la preparación de ADMSC, se utilizaron tres ratas Wistar Albino macho maduras adicionales exclusivamente como animales donantes. Estas tres ratas donantes no se incluyeron en los cuatro grupos experimentales y se utilizaron únicamente para la recolección de tejido adiposo y el posterior aislamiento de ADMSC."
+          },
+          {
+            "heading": "Diseño experimental, aleatorización y asignación de grupos.",
+            "body": "Las 24 ratas experimentales fueron asignadas aleatoriamente a cuatro grupos experimentales (n = 6 por grupo). Para lograr distribuciones equilibradas de edad y peso corporal entre los grupos, se utilizó un procedimiento de optimización basado en el algoritmo de Nelder-Mead. Los animales de diferentes grupos experimentales se distribuyeron uniformemente entre las jaulas para minimizar los posibles efectos de confusión relacionados con las jaulas, y las posiciones de las jaulas se rotaron regularmente durante todo el experimento. Todos los tratamientos y recolecciones de muestras se realizaron dentro del mismo período diario para minimizar los posibles efectos circadianos. Además, el orden de los procedimientos, incluidas las inyecciones, la eutanasia y la recolección de tejido, se aleatorizó diariamente para reducir el sesgo sistemático relacionado con factores dependientes del tiempo. Grupo control: recibió 500 µL de solución de NaCl por vía intravenosa; Grupo de ácido oleico (OA): recibió 500 µL de una solución que contenía NaCl y 60 mg/kg de ácido oleico por vía intravenosa; Grupo de tratamiento con células madre mesenquimales derivadas del tejido adiposo (ASCT): recibió 1 × 10 6 ADMSC suspendidas en 500 µl de solución salina tamponada con fosfato (PBS) por vía intravenosa 2,5 h después de la administración de OA. Grupo de tratamiento de exosomas (EXT): recibió exosomas aislados de 1 × 10 6 ADMSC, suspendidos en 500 µl de PBS por vía intravenosa 2,5 h después de la administración de OA. Se establecieron criterios de valoración humanitarios para minimizar el sufrimiento de los animales. Los animales fueron monitoreados dos veces al día para detectar signos clínicos, incluidos trabajos de parto. respiración, letargo, decúbito persistente y negativa a comer o beber. Ningún animal cumplió con los criterios de valoración humanos predefinidos y todos los animales experimentales sobrevivieron hasta el punto de finalización planificado."
+          },
+          {
+            "heading": "Aislamiento y cultivo de células madre mesenquimales derivadas del tejido adiposo.",
+            "body": "Se recolectaron tejidos adiposos abdominales y epididimarios (10 a 20 g) de las tres ratas donantes adicionales después de la eutanasia. Los tejidos recolectados se colocaron en PBS suplementado con penicilina-estreptomicina al 5% y se incubaron durante 1 h. Posteriormente los tejidos fueron digeridos enzimáticamente con colagenasa tipo I a 37°C durante 40 min. Después de la digestión enzimática, las suspensiones celulares se lavaron con PBS y los sedimentos celulares resultantes se resuspendieron en medio de cultivo AlphaMEM que contenía suero bovino fetal al 10 %, 2 mM de L-glutamina, 100 UI/ml de penicilina y 100 µg/ml de estreptomicina. Las suspensiones celulares se sembraron en matraces de cultivo T25 cm 2 a una densidad de 1 x 10 6 células/ml. Las células se mantuvieron hasta que alcanzaron una confluencia del 85 al 90%. Después de siete días, se pasaron las células y se recogieron las células del tercer pase y se utilizaron para los procedimientos experimentales."
+          }
+        ],
         "clinical_points": [
           "Evaluación de seguridad biológica y respuesta tisular en protocolos con células madre mesenquimales.",
           "Estandarización de dosis, pureza celular y criterios clínicos de selección del paciente.",
@@ -30,9 +51,30 @@
         "kolymedical_adaptation": "Protocolos KolyMedical de medicina regenerativa con trazabilidad digital de dosis, evolución clínica y control post-procedimiento."
       },
       "en": {
-        "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
-        "summary": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, call...",
-        "full_body": "The last decade has seen a sharp increase in the number of scientific publications describing physiological and pathological functions of extracellular vesicles (EVs), a collective term covering various subtypes of cell-released, membranous structures, called exosomes, microvesicles, microparticles, ectosomes, oncosomes, apoptotic bodies, and many other names. However, specific issues arise when working with these entities, whose size and amount often make them difficult to obtain as relatively pure preparations, and to characterize properly. The International Society for Extracellular Vesicles (ISEV) proposed Minimal Information for Studies of Extracellular Vesicles (\"MISEV\") guidelines for the field in 2014. We now update these \"MISEV2014\" guidelines based on evolution of the collective knowledge in the last four years. An important point to consider is that ascribing a specific function to EVs in general, or to subtypes of EVs, requires reporting of specific information beyond mere description of function in a crude, potentially contaminated, and heterogeneous preparation. For example, claims that exosomes are endowed with exquisite and specific activities remain difficult to support experimentally, given our still limited knowledge of their specific molecular machineries of biogenesis and release, as compared with other biophysically similar EVs. The MISEV2018 guidelines include tables and outlines of suggested protocols and steps to follow to document specific EV-associated functional activities. Finally, a checklist is provided with summaries of key points.",
+        "title": "Exosome-mediated immunomodulatory and barrier-protective responses of adipose-derived mesenchymal stem cells in oleic acid-induced acute lung injury.",
+        "summary": "Purpose Acute lung injury (ALI) is a severe pulmonary disorder with limited treatment options. Mesenchymal stem cell-based therapies show regenerative and immunomodulatory potential, but the comparative efficacy of adipose-derived mesenchymal stem cells (AD...",
+        "sections": [
+          {
+            "heading": "Introduction",
+            "body": "Acute lung injury (ALI) and acute respiratory distress syndrome (ARDS) are critical respiratory conditions characterized by high mortality rates and limited therapeutic options . Patients frequently require mechanical ventilation due to impaired alveolar gas exchange, pulmonary edema, and intense neutrophilic inflammation , . Given the global burden and the lack of effective pharmacological strategies, discovering novel therapeutic approaches to accelerate pulmonary recovery remains a pressing need.\n\nExperimental animal models are essential for investigating ALI pathophysiology and evaluating potential interventions. Among them, the oleic acid-induced model is widely utilized due to its ability to successfully reproduce key clinical and histopathological features of human ALI, particularly by replicating acute endothelial cell alterations and associated vascular permeability changes .\n\nRecently, cell-based and cell-free regenerative strategies have emerged as promising alternatives. Adipose-derived mesenchymal stem cells (ADMSCs) offer strong paracrine and immunomodulatory effects, showing beneficial outcomes in various lung injury models - . Similarly, ADMSC-derived exosomes extracellular vesicles carrying bioactive molecules have gained interest as biocompatible, cell-free therapeutic agents capable of modulating tissue repair without the risks associated with whole-cell transplantation . Both interventions are thought to influence key molecular mediators of inflammation and tissue remodeling, such as interleukin (IL)-6, IL-10, and vascular endothelial growth factor (VEGF) - .\n\nDespite the documented regenerative potential of ADMSCs and their exosomes, a direct comparison of their therapeutic efficacy specifically within an oleic acid-induced ALI model remains poorly explored. Therefore, the purpose of this study was to compare the histopathological and molecular effects of ADMSCs and ADMSC-derived exosomes in a Wistar albino rat model of oleic acid-induced ALI. We investigated lung tissue regeneration and monitored the sequential alterations in mRNA expression levels of IL-6, IL-10, and VEGF following early therapeutic intervention."
+          },
+          {
+            "heading": "Methods",
+            "body": "A schematic overview of the experimental workflow and the chronological sequence of the study procedures is presented in .\n\nADMSC: adipose-derived mesenchymal stem cell; PBS: phosphate buffered saline; H&E: hematoxylin and eosin; qRT-PCR: quantitative real-time polymerase chain reaction; IL: interleukin; VEGF: vascular endothelial growth factor. Source: Elaborated by the authors."
+          },
+          {
+            "heading": "Ethical approval and experimental animals",
+            "body": "This study was conducted in accordance with the Guide for the Care and Use of Laboratory Animals and was approved by the Mersin University Center for Experimental Medicine. All procedures complied with the ethical guidelines of the Mersin University Experimental Animals Research Unit (ethics committee approval number: 2021/HADYEK/34).\n\nA total of 24 mature male Wistar Albino rats weighing 220–250 g were used for the experimental procedures. All animals were housed under identical environmental conditions, including controlled temperature, humidity, and light–dark cycle, and were provided the same diet and water ad libitum .\n\nFor the preparation of ADMSCs, three additional mature male Wistar Albino rats were used exclusively as donor animals. These three donor rats were not included in the four experimental groups and were used only for adipose tissue collection and subsequent ADMSC isolation."
+          },
+          {
+            "heading": "Experimental design, randomization, and group allocation",
+            "body": "The 24 experimental rats were randomly allocated to four experimental groups (n = 6 per group). To achieve balanced distributions of age and body weight across the groups, an optimization procedure based on the Nelder–Mead algorithm was used. Animals from different experimental groups were evenly distributed among the cages to minimize potential cage-related confounding effects, and cage positions were rotated regularly throughout the experiment.\n\nAll treatments and sample collections were performed within the same daily timeframe to minimize potential circadian effects. In addition, the order of procedures, including injections, euthanasia, and tissue collection, was randomized daily to reduce systematic bias related to time-dependent factors.\n\nControl group: received 500 µL of NaCl solution intravenously;\n\nOleic acid (OA) group: received 500 µL of a solution containing NaCl and 60 mg/kg oleic acid intravenously;\n\nAdipose-derived mesenchymal stem cell treatment (ASCT) group: received 1 × 10 6 ADMSCs suspended in 500 µL phosphate buffered saline (PBS) intravenously 2.5 h after OA administration.\n\nExosome treatment (EXT) group: received exosomes isolated from 1 × 10 6 ADMSCs, suspended in 500 µL PBS intravenously 2.5 h after OA administration.\n\nHumane endpoints were established to minimize animal suffering. Animals were monitored twice daily for clinical signs, including labored breathing, lethargy, persistent recumbency, and refusal to eat or drink. No animals met the predefined humane endpoint criteria, and all experimental animals survived until the planned termination point."
+          },
+          {
+            "heading": "Isolation and culture of adipose-derived mesenchymal stem cells",
+            "body": "Abdominal and epididymal adipose tissues (10–20 g) were harvested from the three additional donor rats following euthanasia. The collected tissues were placed in PBS supplemented with 5% penicillin–streptomycin and incubated for 1 h.\n\nThe tissues were subsequently enzymatically digested with type I collagenase at 37°C for 40 min. Following enzymatic digestion, the cell suspensions were washed with PBS, and the resulting cell pellets were resuspended in AlphaMEM culture medium containing 10% fetal bovine serum, 2 mM of L-glutamine, 100 IU/mL of penicillin, and 100 µg/mL of streptomycin.\n\nThe cell suspensions were seeded into T25 cm 2 culture flasks at a density of 1 × 10 6 cells/mL. The cells were maintained until they reached 85–90% confluency. After seven days, the cells were passaged, and cells at the third passage were collected and used for the experimental procedures."
+          }
+        ],
         "clinical_points": [
           "Biological safety and tissue-repair assessment in mesenchymal stem cell clinical protocols.",
           "Standardized dosing, cellular purity, and patient selection criteria.",
@@ -48,24 +90,29 @@
       "kolymedical_adaptation": "Protocolos KolyMedical de medicina regenerativa con trazabilidad digital de dosis, evolución clínica y control post-procedimiento."
     },
     {
-      "id": "km-ed-51-10-1056-nejmoa1001294",
-      "ref_code": "10.1056/nejmoa1001294",
+      "id": "km-ed-51-pmc13136814",
+      "ref_code": "PMC13136814",
       "week": 51,
       "published_label": "Semana 51 · 2026",
       "category": "Oncología e Inmunoterapia",
       "topic": "Autoinmunoterapia & Inmunología Oncológica",
       "image": "editorial-oncologia.jpg",
-      "authors": "Philip W. Kantoff, Celestia S. Higano, Neal D. Shore, E. Roy Berger",
-      "journal": "New England Journal of Medicine",
-      "year": 2010,
-      "cited_by_count": 6136,
-      "reference_citation": "New England Journal of Medicine (2010) · Ref. editorial: 10.1056/nejmoa1001294",
-      "title": "Inmunoterapia con Sipuleucel-T para el cáncer de próstata resistente a la castración",
-      "summary": "Análisis clínico sobre vacunas de células dendríticas autólogas y autoinmunoterapia celular orientadas a reactivar la respuesta inmunitaria antitumoral y complementar esquemas oncológicos.",
+      "authors": "Sato A,  Yusa N,  Takamori H,  Shimizu E",
+      "journal": "Publicación Científica Indexada",
+      "year": "2026",
+      "cited_by_count": 0,
+      "reference_citation": "Publicación Científica Indexada (2026) · Ref. editorial: 10.3324/haematol.2025.288974",
+      "title": "Origen ancestral común del tumor de células dendríticas indeterminado y la leucemia mielomonocítica crónica en la hematopoyesis clonal.",
+      "summary": "",
       "es": {
-        "title": "Inmunoterapia con Sipuleucel-T para el cáncer de próstata resistente a la castración",
-        "summary": "Análisis clínico sobre vacunas de células dendríticas autólogas y autoinmunoterapia celular orientadas a reactivar la respuesta inmunitaria antitumoral y complementar esquemas oncológicos.",
-        "full_body": "Análisis clínico sobre vacunas de células dendríticas autólogas y autoinmunoterapia celular orientadas a reactivar la respuesta inmunitaria antitumoral y complementar esquemas oncológicos.\n\nDesarrollo completo del estudio (New England Journal of Medicine, 2010):\nANTECEDENTES: Sipuleucel-T, una inmunoterapia celular activa autóloga, ha demostrado evidencia de eficacia para reducir el riesgo de muerte entre hombres con cáncer de próstata metastásico resistente a la castración. MÉTODOS: En este ensayo de fase 3 multicéntrico, doble ciego, controlado con placebo, asignamos aleatoriamente a 512 pacientes en una proporción de 2:1 para recibir sipuleucel-T (341 pacientes) o placebo (171 pacientes) administrado por vía intravenosa cada 2 semanas, para un total de tres infusiones. El criterio de valoración principal fue la supervivencia global, analizada mediante un modelo de regresión de Cox estratificado ajustado a los niveles basales de antígeno prostático específico (PSA) sérico y lactato deshidrogenasa. RESULTADOS: En el grupo de sipuleucel-T, hubo una reducción relativa del 22% en el riesgo de muerte en comparación con el grupo de placebo (índice de riesgo, 0,78; intervalo de confianza [IC] del 95%, 0,61 a 0,98; P = 0,03). Esta reducción representó una mejora de 4,1 meses en la mediana de supervivencia (25,8 meses en el grupo de sipuleucel-T frente a 21,7 meses en el grupo de placebo). La probabilidad de supervivencia a 36 meses fue del 31,7% en el grupo de sipuleucel-T frente al 23,0% en el grupo de placebo. El efecto del tratamiento también se observó con el uso de un modelo de Cox no ajustado y una prueba de rango logarítmico (índice de riesgo, 0,77; IC del 95 %, 0,61 a 0,97; P = 0,02) y después del ajuste para el uso de docetaxel después de la terapia del estudio (índice de riesgo, 0,78; IC del 95 %, 0,62 a 0,98; P = 0,03). el tiempo t o la progresión objetiva de la enfermedad fue similar en los dos grupos de estudio. Se observaron respuestas inmunes al antígeno inmunizante en pacientes que recibieron sipuleucel-T. Los eventos adversos que se informaron con mayor frecuencia en el grupo de sipuleucel-T que en el grupo de placebo incluyeron escalofríos, fiebre y dolor de cabeza. CONCLUSIONES: El uso de sipuleucel-T prolongó la supervivencia general entre hombres con cáncer de próstata metastásico resistente a la castración. No se observó ningún efecto sobre el tiempo transcurrido hasta la progresión de la enfermedad. (Financiado por Dendreon; número de ClinicalTrials.gov, NCT00065442).",
+        "title": "Origen ancestral común del tumor de células dendríticas indeterminado y la leucemia mielomonocítica crónica en la hematopoyesis clonal.",
+        "summary": "",
+        "sections": [
+          {
+            "heading": "Resumen clínico",
+            "body": ""
+          }
+        ],
         "clinical_points": [
           "Presentación antigénica mediante células dendríticas activadas para potenciar respuesta linfocitaria T.",
           "Perfil de seguridad y tolerabilidad como terapia complementaria en tumores sólidos.",
@@ -74,9 +121,14 @@
         "kolymedical_adaptation": "Soporte KolyMedical en inmunoterapia celular de autovacunas y seguimiento multidisciplinario del paciente oncológico."
       },
       "en": {
-        "title": "Sipuleucel-T Immunotherapy for Castration-Resistant Prostate Cancer",
-        "summary": "BACKGROUND: Sipuleucel-T, an autologous active cellular immunotherapy, has shown evidence of efficacy in reducing the risk of death among men with metastatic castration-resistant prostate cancer. METHODS: In this double-blind, placebo-controlled, multicente...",
-        "full_body": "BACKGROUND: Sipuleucel-T, an autologous active cellular immunotherapy, has shown evidence of efficacy in reducing the risk of death among men with metastatic castration-resistant prostate cancer. METHODS: In this double-blind, placebo-controlled, multicenter phase 3 trial, we randomly assigned 512 patients in a 2:1 ratio to receive either sipuleucel-T (341 patients) or placebo (171 patients) administered intravenously every 2 weeks, for a total of three infusions. The primary end point was overall survival, analyzed by means of a stratified Cox regression model adjusted for baseline levels of serum prostate-specific antigen (PSA) and lactate dehydrogenase. RESULTS: In the sipuleucel-T group, there was a relative reduction of 22% in the risk of death as compared with the placebo group (hazard ratio, 0.78; 95% confidence interval [CI], 0.61 to 0.98; P=0.03). This reduction represented a 4.1-month improvement in median survival (25.8 months in the sipuleucel-T group vs. 21.7 months in the placebo group). The 36-month survival probability was 31.7% in the sipuleucel-T group versus 23.0% in the placebo group. The treatment effect was also observed with the use of an unadjusted Cox model and a log-rank test (hazard ratio, 0.77; 95% CI, 0.61 to 0.97; P=0.02) and after adjustment for use of docetaxel after the study therapy (hazard ratio, 0.78; 95% CI, 0.62 to 0.98; P=0.03). The time to objective disease progression was similar in the two study groups. Immune responses to the immunizing antigen were observed in patients who received sipuleucel-T. Adverse events that were more frequently reported in the sipuleucel-T group than in the placebo group included chills, fever, and headache. CONCLUSIONS: The use of sipuleucel-T prolonged overall survival among men with metastatic castration-resistant prostate cancer. No effect on the time to disease progression was observed. (Funded by Dendreon; ClinicalTrials.gov number, NCT00065442.)",
+        "title": "Common ancestral origin of indeterminate dendritic cell tumor and chronic myelomonocytic leukemia in clonal hematopoiesis.",
+        "summary": "",
+        "sections": [
+          {
+            "heading": "Clinical Abstract",
+            "body": ""
+          }
+        ],
         "clinical_points": [
           "Antigen presentation via activated dendritic cells to boost tumor-specific T-cell responses.",
           "Safety and tolerability profile as complementary therapy in solid tumors.",
@@ -92,24 +144,29 @@
       "kolymedical_adaptation": "Soporte KolyMedical en inmunoterapia celular de autovacunas y seguimiento multidisciplinario del paciente oncológico."
     },
     {
-      "id": "km-ed-51-10-1172-jci24282",
-      "ref_code": "10.1172/jci24282",
+      "id": "km-ed-51-pmc13649494",
+      "ref_code": "PMC13649494",
       "week": 51,
       "published_label": "Semana 51 · 2026",
       "category": "Hepatología y Cirrosis",
       "topic": "Cirrosis Hepática & Terapia Celular",
       "image": "editorial-hepatologia.jpg",
-      "authors": "Ramon A. Bataller, David A. Brenner",
-      "journal": "Journal of Clinical Investigation",
-      "year": 2005,
-      "cited_by_count": 6077,
-      "reference_citation": "Journal of Clinical Investigation (2005) · Ref. editorial: 10.1172/jci24282",
-      "title": "Fibrosis hepática",
-      "summary": "Estudio clínico sobre el rol antifibrótico y regenerativo de las células madre mesenquimales en cirrosis hepática, junto con la evaluación no invasiva de rigidez hepática mediante elastografía.",
+      "authors": "Xiong W,  Yang Z,  Qian Z,  Peng X",
+      "journal": "Publicación Científica Indexada",
+      "year": "2026",
+      "cited_by_count": 0,
+      "reference_citation": "Publicación Científica Indexada (2026) · Ref. editorial: 10.1016/j.livres.2026.08.003",
+      "title": "Impacto de las células madre mesenquimales en el mecanismo de coagulación en pacientes con cirrosis hepática: una revisión y perspectivas.",
+      "summary": "La cirrosis, caracterizada por fibrosis hepática extensa y distorsión de la arquitectura, se asocia comúnmente con trastornos de la coagulación que aumentan el riesgo de hemorragia y trombosis. Las células madre mesenquimales (MSC) se han convertido en una estrategia terapéutica prometedora para las enfermedades hepáticas, incluida la cirrosis, debido a sus propiedades regenerativas e inmunomoduladoras. Esta revisión profundiza en la intrincada relación entre las MSC y el sistema de coagulación en pacientes cirróticos, examinando el impacto sobre la disfunción plaquetaria, la síntesis de factores de coagulación, la disfunción endotelial y la fibrinólisis. La revisión destaca el potencial de diferenciación multilinaje de las MSC y su capacidad para secretar factores tanto procoagulantes como anticoagulantes, que son cruciales en el contexto de la enfermedad hepática. Se revisan los hallazgos clínicos y preclínicos sobre los efectos de la terapia con MSC en la coagulación, junto con evaluaciones de seguridad y riesgos. Esta revisión destaca el potencial prometedor de las MSC para aliviar la coagulopatía asociada a la cirrosis, al tiempo que identifica desafíos clave que deben abordarse para avanzar en la traducción clínica. Por lo tanto, se justifica realizar más investigaciones para dilucidar los mecanismos subyacentes y optimizar las estrategias terapéuticas para la aplicación clínica.",
       "es": {
-        "title": "Fibrosis hepática",
-        "summary": "Estudio clínico sobre el rol antifibrótico y regenerativo de las células madre mesenquimales en cirrosis hepática, junto con la evaluación no invasiva de rigidez hepática mediante elastografía.",
-        "full_body": "Estudio clínico sobre el rol antifibrótico y regenerativo de las células madre mesenquimales en cirrosis hepática, junto con la evaluación no invasiva de rigidez hepática mediante elastografía.\n\nDesarrollo completo del estudio (Journal of Clinical Investigation, 2005):\nLa fibrosis hepática es la acumulación excesiva de proteínas de la matriz extracelular, incluido el colágeno, que se produce en la mayoría de los tipos de enfermedades hepáticas crónicas. La fibrosis hepática avanzada produce cirrosis, insuficiencia hepática e hipertensión portal y, a menudo, requiere un trasplante de hígado. Nuestro conocimiento de los mecanismos celulares y moleculares de la fibrosis hepática ha avanzado mucho. Se han identificado células estrelladas hepáticas activadas, fibroblastos portales y miofibroblastos de origen de la médula ósea como principales células productoras de colágeno en el hígado lesionado. Estas células son activadas por citocinas fibrogénicas como TGF-beta1, angiotensina II y leptina. Recientemente se ha documentado la reversibilidad de la fibrosis hepática avanzada en pacientes, lo que ha estimulado a los investigadores a desarrollar fármacos antifibróticos. Las terapias antifibróticas emergentes tienen como objetivo inhibir la acumulación de células fibrogénicas y/o prevenir la deposición de proteínas de la matriz extracelular. Aunque muchas intervenciones terapéuticas son efectivas en modelos experimentales de fibrosis hepática, se desconoce su eficacia y seguridad en humanos. Esta revisión resume los avances recientes en el estudio de la patogénesis y el diagnóstico de la fibrosis hepática y analiza las estrategias antifibróticas actuales.",
+        "title": "Impacto de las células madre mesenquimales en el mecanismo de coagulación en pacientes con cirrosis hepática: una revisión y perspectivas.",
+        "summary": "La cirrosis, caracterizada por fibrosis hepática extensa y distorsión de la arquitectura, se asocia comúnmente con trastornos de la coagulación que aumentan el riesgo de hemorragia y trombosis. Las células madre mesenquimales (MSC) se han convertido en una estrategia terapéuti...",
+        "sections": [
+          {
+            "heading": "declaración de IA",
+            "body": "ChatGPT (OpenAI, GPT-5.2, https://chatgpt.com) se utilizó únicamente para mejorar la gramática y la legibilidad. Todo el contenido científico, la interpretación y la aprobación final fueron realizados por los autores."
+          }
+        ],
         "clinical_points": [
           "Reducción de inflamación hepática y modulación de fibrosis mediante terapia celular mesenquimal.",
           "Monitoreo cuantitativo no invasivo de fibrosis y esteatosis (FibroScan / elastografía de transición).",
@@ -118,9 +175,14 @@
         "kolymedical_adaptation": "Integración KolyMedical entre diagnóstico no invasivo FibroScan y protocolos regenerativos hepáticos."
       },
       "en": {
-        "title": "Liver fibrosis",
-        "summary": "Liver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen that occurs in most types of chronic liver diseases. Advanced liver fibrosis results in cirrhosis, liver failure, and portal hypertension and often requires liv...",
-        "full_body": "Liver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen that occurs in most types of chronic liver diseases. Advanced liver fibrosis results in cirrhosis, liver failure, and portal hypertension and often requires liver transplantation. Our knowledge of the cellular and molecular mechanisms of liver fibrosis has greatly advanced. Activated hepatic stellate cells, portal fibroblasts, and myofibroblasts of bone marrow origin have been identified as major collagen-producing cells in the injured liver. These cells are activated by fibrogenic cytokines such as TGF-beta1, angiotensin II, and leptin. Reversibility of advanced liver fibrosis in patients has been recently documented, which has stimulated researchers to develop antifibrotic drugs. Emerging antifibrotic therapies are aimed at inhibiting the accumulation of fibrogenic cells and/or preventing the deposition of extracellular matrix proteins. Although many therapeutic interventions are effective in experimental models of liver fibrosis, their efficacy and safety in humans is unknown. This review summarizes recent progress in the study of the pathogenesis and diagnosis of liver fibrosis and discusses current antifibrotic strategies.",
+        "title": "Impact of mesenchymal stem cells on the coagulation mechanism in patients with liver cirrhosis: A review and prospects.",
+        "summary": "Cirrhosis, characterized by extensive liver fibrosis and architectural distortion, is commonly associated with coagulation disorders that increase the risk of both bleeding and thrombosis. Mesenchymal stem cells (MSCs) have emerged as a promising therapeuti...",
+        "sections": [
+          {
+            "heading": "AI declaration",
+            "body": "ChatGPT (OpenAI, GPT-5.2, https://chatgpt.com ) was used solely to improve grammar and readability. All scientific content, interpretation, and final approval were performed by the authors."
+          }
+        ],
         "clinical_points": [
           "Reduction of hepatic inflammation and fibrosis modulation via mesenchymal stem cell therapy.",
           "Non-invasive quantitative monitoring of liver stiffness and steatosis (FibroScan / transient elastography).",
@@ -136,24 +198,41 @@
       "kolymedical_adaptation": "Integración KolyMedical entre diagnóstico no invasivo FibroScan y protocolos regenerativos hepáticos."
     },
     {
-      "id": "km-ed-51-10-1182-bloodadvances-2019000966",
-      "ref_code": "10.1182/bloodadvances.2019000966",
+      "id": "km-ed-51-pmc13728608",
+      "ref_code": "PMC13728608",
       "week": 51,
       "published_label": "Semana 51 · 2026",
       "category": "Hematología Clínica",
       "topic": "Hematología · Anemias, Plaquetas y Médula Ósea",
       "image": "editorial-hematologia.jpg",
-      "authors": "Cindy E. Neunert, Deirdra R. Terrell, Donald M. Arnold, George R. Buchanan",
-      "journal": "Blood Advances",
-      "year": 2019,
-      "cited_by_count": 1693,
-      "reference_citation": "Blood Advances (2019) · Ref. editorial: 10.1182/bloodadvances.2019000966",
-      "title": "Directrices de 2019 de la Sociedad Estadounidense de Hematología para la trombocitopenia inmunitaria",
-      "summary": "Guía hematológica contemporánea sobre diagnóstico diferencial de citopenias, trombocitopenia inmune (PTI), metabolismo del hierro y criterios oportunos de estudio de médula ósea.",
+      "authors": "",
+      "journal": "Publicación Científica Indexada",
+      "year": "2026",
+      "cited_by_count": 0,
+      "reference_citation": "Publicación Científica Indexada (2026) · Ref. editorial: PMC13728608",
+      "title": "P024 Síndrome antifosfolípido de alto riesgo complicado por trombocitopenia inmune refractaria",
+      "summary": "",
       "es": {
-        "title": "Directrices de 2019 de la Sociedad Estadounidense de Hematología para la trombocitopenia inmunitaria",
-        "summary": "Guía hematológica contemporánea sobre diagnóstico diferencial de citopenias, trombocitopenia inmune (PTI), metabolismo del hierro y criterios oportunos de estudio de médula ósea.",
-        "full_body": "Guía hematológica contemporánea sobre diagnóstico diferencial de citopenias, trombocitopenia inmune (PTI), metabolismo del hierro y criterios oportunos de estudio de médula ósea.\n\nDesarrollo completo del estudio (Blood Advances, 2019):\nANTECEDENTES: A pesar de un aumento en el número de terapias disponibles para tratar a pacientes con trombocitopenia inmune (PTI), hay datos mínimos de ensayos aleatorios para ayudar a los médicos con el tratamiento de los pacientes. OBJETIVO: Estas pautas basadas en evidencia de la Sociedad Estadounidense de Hematología (ASH) tienen como objetivo apoyar a los pacientes, médicos y otros profesionales de la salud en sus decisiones sobre el manejo de la PTI. MÉTODOS: En 2015, ASH formó un panel multidisciplinario de directrices que incluyó a 8 expertos clínicos adultos, 5 expertos clínicos pediátricos, 2 metodólogos con experiencia en PTI y 2 representantes de pacientes. El panel fue equilibrado para minimizar posibles sesgos derivados de conflictos de intereses. El panel revisó las recomendaciones de la guía ASH 2011 y priorizó las preguntas. El panel utilizó el enfoque de Evaluación, Desarrollo y Evaluación de Recomendaciones (GRADE), incluidos marcos de evidencia a decisión, para evaluar la evidencia (hasta mayo de 2017) y formular recomendaciones. RESULTADOS: El panel acordó 21 recomendaciones que cubren el manejo de la PTI en adultos y niños con enfermedades recién diagnosticadas, persistentes y crónicas refractarias al tratamiento de primera línea que tienen hemorragias que no ponen en peligro la vida. Los enfoques de tratamiento incluyeron: observación, corticosteroides, inmunoglobulina intravenosa, inmunoglobulina anti-D, rituximab, esplenectomía y tratamiento con trombopoyetina. agonistas de ptor. CONCLUSIONES: Faltó evidencia que respaldara recomendaciones sólidas para diversos enfoques de gestión. En general, se favorecieron las estrategias que evitaron los efectos secundarios de los medicamentos. Se prestó gran atención a la toma de decisiones compartida, especialmente con respecto a la terapia de segunda línea. Las investigaciones futuras deben aplicar regímenes estándar de dosificación de corticosteroides, informar los resultados informados por los pacientes e incluir evaluaciones de análisis de costos.",
+        "title": "P024 Síndrome antifosfolípido de alto riesgo complicado por trombocitopenia inmune refractaria",
+        "summary": "",
+        "sections": [
+          {
+            "heading": "Introducción",
+            "body": "La trombocitopenia leve es común en el síndrome antifosfolípido (SAF) debido al consumo excesivo, mientras que puede ser grave en la trombocitopenia inmunitaria (PTI) debido a la destrucción mediada por anticuerpos. Los perfiles de anticuerpos pueden ayudar a separar las dos entidades, pero diagnosticarlas juntas sigue siendo difícil ya que la PTI puede ocultarse. Aquí presentamos el caso de una mujer de 50 años que presentó síntomas de SAF obstétrico de alto riesgo, pero más tarde se descubrió que también tenía PTI refractaria, lo que complicaba el tratamiento entre la coagulación y el riesgo de hemorragia."
+          },
+          {
+            "heading": "Descripción del caso",
+            "body": "Una paciente de 50 años con antecedentes de cinco abortos espontáneos en un período de cinco años, incluida una pérdida fetal tardía, fue diagnosticada con SAF en 2011, sin criterios para otras enfermedades del tejido conectivo. Se perdió el seguimiento especializado y se la trató de manera inconsistente con aspirina, HBPM, rivaroxaban y acenocumarol. En sus laboratorios la trombocitopenia fue consistente con valores entre 70 y 90. Se inició hidroxicloroquina pero por empeoramiento de la trombocitopenia se suspendió. En los años siguientes desarrolló TVP recurrente, una lesión cerebrovascular y episodios de pérdida visual transitoria. Volvió a presentarse en 2025 con trombocitopenia severa y hematomas extensos, con pruebas inmunológicas que confirmaron anticoagulante lúpico y anticardiolipina IgG positivos, sin evidencia de enfermedad sistémica del tejido conectivo. A pesar del tratamiento con altas dosis de corticosteroides, tres ciclos de pulsos de metilprednisolona, ​​hidroxicloroquina y micofenolato de mofetilo, demostró trombocitopenia cíclica persistente con mala respuesta terapéutica. La anticoagulación planteó un desafío importante, ya que se suspendía la HBPM cuando las plaquetas caían por debajo de 20 y la terapia con acenocumarol se complicaba por una marcada inestabilidad del INR (0,9-4,4). Se concluyó que padecía SAF primario con coexistencia de PTI refractaria a esteroides, requiriendo derivación a hematología para terapias avanzadas. La paciente continúa tratamiento con micofenolato de mofetilo, hidroxicloroquina, corticoides a dosis bajas y acenocumarol dependiendo de su INR y recuento de plaquetas. Las plaquetas siguen variando entre 30 y un máximo de 130."
+          },
+          {
+            "heading": "Discusión",
+            "body": "Este caso ilustra la dificultad de gestionar el SAF de alto riesgo cuando se complica con una verdadera PTI. La trombocitopenia se atribuyó inicialmente al SAF, pero el desarrollo posterior generó sospechas de PTI coexistente; esta distinción es clínicamente crucial porque la trombocitopenia relacionada con el SAF suele ser leve, mientras que la PTI requiere inmunosupresión dirigida. Los anticuerpos aPL pueden aparecer en la PTI sin APS verdadero. En el SAF la trombocitopenia suele ser tísica, mientras que en la PTI es destructiva y a menudo más grave; la coexistencia aumenta tanto el riesgo de hemorragia como de trombótico. El tratamiento requería un equilibrio constante entre la trombosis y el sangrado, suspendiéndose la anticoagulación cuando las plaquetas caían por debajo de 20, lo que exponía a la paciente a un riesgo trombótico significativo dado su perfil de alto riesgo de SAF. El intento de inmunosupresión no logró estabilizar los recuentos de plaquetas, lo que hizo necesario considerar terapias avanzadas como IVIG o rituximab. Este caso subraya la necesidad de un reconocimiento temprano de los trastornos hematológicos autoinmunes superpuestos, un tratamiento agresivo del SAF de alto riesgo y un cumplimiento estricto del seguimiento a largo plazo. No mantener una anticoagulación e inmunosupresión constantes, como ocurre en este paciente, puede provocar una morbilidad evitable."
+          },
+          {
+            "heading": "Puntos clave de aprendizaje",
+            "body": "• Equilibrar el tratamiento de la trombosis con el riesgo de hemorragia requiere máxima vigilancia y, a menudo, exige una toma de decisiones multidisciplinaria. La trombocitopenia grave no debe atribuirse al SAF en sí, ya que puede coexistir PTI, lo que requiere métodos de tratamiento separados. Una anticoagulación inadecuada e inconsistente como en este caso conduce a eventos trombóticos importantes como TVP y accidente cerebrovascular. Dado que las plaquetas permanecen críticamente bajas, se necesita terapia inmunosupresora como micofenolato, IVIG o rituximab, especialmente en la trombocitopenia refractaria a los esteroides. Se destaca la necesidad de un manejo estructurado a largo plazo y educación del paciente, ya que la terapia inconsistente y el seguimiento irregular pueden empeorar significativamente los resultados del APS."
+          }
+        ],
         "clinical_points": [
           "Criterios diagnósticos y umbrales terapéuticos en trombocitopenia inmune (PTI) y anemias complejas.",
           "Interpretación de hemograma completo, frotis de sangre periférica, ferritina y reticulocitos.",
@@ -162,9 +241,26 @@
         "kolymedical_adaptation": "Protocolos del Centro Hematológico del Perú (KolyMedical) para evaluación integral de anemias, plaquetas y médula ósea."
       },
       "en": {
-        "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
-        "summary": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based gu...",
-        "full_body": "BACKGROUND: Despite an increase in the number of therapies available to treat patients with immune thrombocytopenia (ITP), there are minimal data from randomized trials to assist physicians with the management of patients. OBJECTIVE: These evidence-based guidelines of the American Society of Hematology (ASH) are intended to support patients, clinicians, and other health care professionals in their decisions about the management of ITP. METHODS: In 2015, ASH formed a multidisciplinary guideline panel that included 8 adult clinical experts, 5 pediatric clinical experts, 2 methodologists with expertise in ITP, and 2 patient representatives. The panel was balanced to minimize potential bias from conflicts of interest. The panel reviewed the ASH 2011 guideline recommendations and prioritized questions. The panel used the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach, including evidence-to-decision frameworks, to appraise evidence (up to May 2017) and formulate recommendations. RESULTS: The panel agreed on 21 recommendations covering management of ITP in adults and children with newly diagnosed, persistent, and chronic disease refractory to first-line therapy who have non-life-threatening bleeding. Management approaches included: observation, corticosteroids, IV immunoglobulin, anti-D immunoglobulin, rituximab, splenectomy, and thrombopoietin receptor agonists. CONCLUSIONS: There was a lack of evidence to support strong recommendations for various management approaches. In general, strategies that avoided medication side effects were favored. A large focus was placed on shared decision-making, especially with regard to second-line therapy. Future research should apply standard corticosteroid-dosing regimens, report patient-reported outcomes, and include cost-analysis evaluations.",
+        "title": "P024 High-risk antiphospholipid syndrome complicated by refractory immune thrombocytopenia",
+        "summary": "",
+        "sections": [
+          {
+            "heading": "Introduction",
+            "body": "Mild thrombocytopenia is common in antiphospholipid syndrome (APS) due to overconsumption, while it may be severe in immune thrombocytopenia (ITP) because of antibody-mediated destruction. Antibody profiles may help in separating the two entities, but diagnosing the two together is still difficult as ITP can be hidden. Here we present the case of a 50-year-old woman presenting with symptoms of high-risk obstetric APS, only to be found out later to have refractory ITP as well, complicating treatment between coagulation and bleeding risk."
+          },
+          {
+            "heading": "Case description",
+            "body": "A 50-year-old female patient with a history of five spontaneous abortions over a 5-year period, including a late fetal loss, was diagnosed with APS in 2011, with no criteria for other connective tissue diseases. She was lost to specialist follow-up and inconsistently treated with aspirin, LMWH, rivaroxaban, and acenocoumarol. On her labs, thrombocytopenia was consistent with values between 70 and 90. Hydroxychloroquine was initiated but due to worsening of her thrombocytopenia was discontinued. Over subsequent years she developed recurrent DVT, a cerebrovascular insult, and episodes of transient visual loss. She re-presented in 2025 with severe thrombocytopenia and extensive bruising, with immunological testing confirming positive lupus anticoagulant and anticardiolipin IgG, with no evidence of systemic connective tissue disease. Despite treatment with high-dose corticosteroids, three cycles of methylprednisolone pulses, hydroxychloroquine, and mycophenolate mofetil she demonstrated persistent cyclic thrombocytopenia with poor therapeutic response. Anticoagulation posed a major challenge with LMWH being withheld when platelets fell below 20, and acenocoumarol therapy complicated by marked INR instability (0.9-4.4). It was concluded that she had primary APS with coexisting steroid-refractory ITP, requiring referral to hematology for advanced therapies. The patient continues her treatment with mofetil mycophenolate, hydroxychloroquine, low dose corticosteroids and acenocoumarol depending on her INR and platelet count. Platelets continue to vary between 30 to a maximum of 130."
+          },
+          {
+            "heading": "Discussion",
+            "body": "This case illustrates the difficulty of managing high-risk APS when complicated by true ITP. Thrombocytopenia was initially attributed to APS, but later development raised suspicion for coexisting ITP, this distinction is clinically crucial because APS-related thrombocytopenia is usually mild, whereas ITP requires targeted immunosuppression. aPL antibodies can appear in ITP without true APS. In APS thrombocytopenia is typically consumptive while in ITP it is destructive and often more severe, coexistence increases both bleeding and thrombotic risk. Management required constant balancing between thrombosis and bleeding, with anticoagulation being withheld when platelets fell below 20, exposing the patient to significant thrombotic risk given her high-risk APS profile. Attempt at immunosuppression failed to stabilise platelet counts, necessitating consideration of advanced therapies such as IVIG or rituximab. This case underscores the need for early recognition of overlapping autoimmune hematologic disorders, aggressive management of high-risk APS, and strict adherence to long-term follow-up. Failure to maintain consistent anticoagulation and immunosuppression, as with this patient, can lead to preventable morbidity."
+          },
+          {
+            "heading": "Key learning points",
+            "body": "• Balancing treatment of thrombosis versus bleeding risk requires utmost vigilance and often demanding multidisciplinary decision-making. Severe thrombocytopenia should not be attributed to APS itself, as ITP can coexist, which requires separate treatment methods. Inadequate and inconsistent anticoagulation such as in this case leads to major thrombotic events such as DVT and stroke. With platelets remaining critically low, immunosuppressive therapy is needed such as mycophenolate, IVIG or rituximab, especially in steroid-refractory thrombocytopenia. The need for structured long-term management and patient education is highlighted as inconsistent therapy and irregular follow-up can significantly worsen APS outcomes."
+          }
+        ],
         "clinical_points": [
           "Diagnostic criteria and treatment thresholds in immune thrombocytopenia (ITP) and complex anemias.",
           "Interpretation of complete blood count, peripheral blood smear, ferritin, and reticulocytes.",

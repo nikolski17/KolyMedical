@@ -1,11 +1,8 @@
 // scripts/weekly_boletin_bot.mjs
 // Bot semanal de Editorial Científica KolyMedical
-// Extrae 2 artículos científicos revisados por pares cada semana rotando entre 4 pilares clínicos:
-// 1) Medicina Regenerativa & Células Madre
-// 2) Oncología e Inmunoterapia Celular / Autoinmunoterapia
-// 3) Hepatología, Cirrosis Hepática & Células Madre
-// 4) Hematología Clínica (Anemias, Leucemias, Plaquetas)
-// Los estructura en formato bilingüe (ES / EN) dentro de la plataforma KolyMedical (sin enlaces externos).
+// Extrae 2 artículos Open Access con texto completo real (Introducción, Métodos, Resultados, Discusión)
+// desde Europe PMC Full-Text XML rotando entre los 4 pilares clínicos de KolyMedical,
+// los traduce al español manteniendo la versión en inglés y actualiza data/boletin-weekly.json.
 
 import fs from 'fs';
 import path from 'path';
@@ -18,12 +15,10 @@ const OUT_FILE = path.join(ROOT, 'data', 'boletin-weekly.json');
 const PILLAR_TOPICS = [
   {
     category: 'Medicina Regenerativa',
-    query: 'mesenchymal stem cells exosomes regenerative medicine clinical',
+    query: '("mesenchymal stem cells" OR "exosomes") AND ("regenerative medicine" OR "tissue repair")',
     label: 'Células Madre & Exosomas',
     mustMatch: /mesenchymal|stem cell|exosome|extracellular vesicle|regenerat/i,
     image: 'editorial-regenerativa.jpg',
-    titleEsPrefix: 'Evidencia en Terapia Celular y Exosomas',
-    summaryEs: 'Revisión científica sobre la seguridad biológica, modulación inmunológica y capacidad regenerativa de las células madre mesenquimales y sus vesículas extracelulares en protocolos clínicos modernos.',
     pointsEs: [
       'Evaluación de seguridad biológica y respuesta tisular en protocolos con células madre mesenquimales.',
       'Estandarización de dosis, pureza celular y criterios clínicos de selección del paciente.',
@@ -39,12 +34,10 @@ const PILLAR_TOPICS = [
   },
   {
     category: 'Oncología e Inmunoterapia',
-    query: 'dendritic cell vaccine cancer immunotherapy clinical trial',
+    query: '("dendritic cell" OR "cancer immunotherapy" OR "autologous") AND ("tumor" OR "oncology")',
     label: 'Autoinmunoterapia & Inmunología Oncológica',
     mustMatch: /dendritic|immunotherapy|vaccine|tumor|cancer|oncolog/i,
     image: 'editorial-oncologia.jpg',
-    titleEsPrefix: 'Avances en Inmunoterapia Celular Oncológica',
-    summaryEs: 'Análisis clínico sobre vacunas de células dendríticas autólogas y autoinmunoterapia celular orientadas a reactivar la respuesta inmunitaria antitumoral y complementar esquemas oncológicos.',
     pointsEs: [
       'Presentación antigénica mediante células dendríticas activadas para potenciar respuesta linfocitaria T.',
       'Perfil de seguridad y tolerabilidad como terapia complementaria en tumores sólidos.',
@@ -60,12 +53,10 @@ const PILLAR_TOPICS = [
   },
   {
     category: 'Hepatología y Cirrosis',
-    query: 'mesenchymal stem cells liver cirrhosis fibrosis therapy',
+    query: '("liver cirrhosis" OR "hepatic fibrosis") AND ("stem cells" OR "mesenchymal" OR "elastography")',
     label: 'Cirrosis Hepática & Terapia Celular',
     mustMatch: /cirrhosis|liver|hepatic|fibrosis|steatosis|hepatolog/i,
     image: 'editorial-hepatologia.jpg',
-    titleEsPrefix: 'Terapia Celular y Diagnóstico en Cirrosis Hepática',
-    summaryEs: 'Estudio clínico sobre el rol antifibrótico y regenerativo de las células madre mesenquimales en cirrosis hepática, junto con la evaluación no invasiva de rigidez hepática mediante elastografía.',
     pointsEs: [
       'Reducción de inflamación hepática y modulación de fibrosis mediante terapia celular mesenquimal.',
       'Monitoreo cuantitativo no invasivo de fibrosis y esteatosis (FibroScan / elastografía de transición).',
@@ -81,12 +72,10 @@ const PILLAR_TOPICS = [
   },
   {
     category: 'Hematología Clínica',
-    query: 'primary immune thrombocytopenia ITP iron deficiency anemia hematology',
+    query: '("immune thrombocytopenia" OR "iron deficiency anemia" OR "leukemia") AND "hematology"',
     label: 'Hematología · Anemias, Plaquetas y Médula Ósea',
     mustMatch: /thrombocytopenia|platelet|anemia|leukemia|hematolog|iron|ferritin/i,
     image: 'editorial-hematologia.jpg',
-    titleEsPrefix: 'Actualización Clínica en Hematología',
-    summaryEs: 'Guía hematológica contemporánea sobre diagnóstico diferencial de citopenias, trombocitopenia inmune (PTI), metabolismo del hierro y criterios oportunos de estudio de médula ósea.',
     pointsEs: [
       'Criterios diagnósticos y umbrales terapéuticos en trombocitopenia inmune (PTI) y anemias complejas.',
       'Interpretación de hemograma completo, frotis de sangre periférica, ferritina y reticulocitos.',
@@ -102,23 +91,58 @@ const PILLAR_TOPICS = [
   }
 ];
 
-function reconstructAbstract(invertedIndex) {
-  if (!invertedIndex || typeof invertedIndex !== 'object') return '';
-  const words = [];
-  for (const [word, positions] of Object.entries(invertedIndex)) {
-    for (const pos of positions) {
-      words[pos] = word;
-    }
-  }
-  return words.filter(Boolean).join(' ');
+function stripXml(xml) {
+  return String(xml || '')
+    .replace(/<xref[^>]*>.*?<\/xref>/gs, '')
+    .replace(/<table-wrap[\s\S]*?<\/table-wrap>/gi, '')
+    .replace(/<fig[\s\S]*?<\/fig>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function getIsoWeekNumber(date = new Date()) {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-  const dayNum = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+function extractXmlSections(xml, fallbackAbstract) {
+  const bodyMatch = /<body\b[^>]*>([\s\S]*?)<\/body>/i.exec(xml);
+  const bodyXml = bodyMatch ? bodyMatch[1] : xml;
+  const sections = [];
+
+  // Dividir por secciones de primer nivel o encabezados <title>...</title> seguidos de <p>...</p>
+  const parts = bodyXml.split(/<sec\b[^>]*>/i).slice(1);
+  for (const part of parts) {
+    const titleMatch = /^\s*<title[^>]*>([\s\S]*?)<\/title>/i.exec(part);
+    if (!titleMatch) continue;
+    const heading = stripXml(titleMatch[1]);
+    if (!heading || /acknowledg|conflict|funding|author|reference|ethics|competing|abbreviations|supplementary|data availability/i.test(heading)) continue;
+
+    // Extraer párrafos <p>...</p> de la sección
+    const paragraphs = [];
+    const pRegex = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+    let pMatch;
+    while ((pMatch = pRegex.exec(part)) !== null) {
+      const pText = stripXml(pMatch[1]);
+      if (pText.length > 40) paragraphs.push(pText);
+      if (paragraphs.join(' ').length > 1800) break;
+    }
+
+    const body = paragraphs.join('\n\n');
+    if (body.length < 120) continue;
+
+    // Evitar duplicar si un sub-sec ya fue incluido en su padre
+    const alreadyCovered = sections.some((s) => s.body.includes(body.slice(0, 80)));
+    if (!alreadyCovered) {
+      sections.push({ heading, body });
+    }
+    if (sections.length >= 5) break;
+  }
+
+  if (!sections.length && fallbackAbstract) {
+    sections.push({ heading: 'Overview', body: stripXml(fallbackAbstract) });
+  }
+  return sections;
 }
 
 async function translateToSpanish(text) {
@@ -150,36 +174,74 @@ async function translateToSpanish(text) {
   }
 }
 
-async function fetchTopicArticle(topic, weekNum, excludeIds = new Set()) {
-  const url = `https://api.openalex.org/works?search=${encodeURIComponent(topic.query)}&filter=has_doi:true,has_abstract:true&sort=cited_by_count:desc&per-page=15&mailto=kolymedical26@gmail.com`;
-  console.log(`[BoletinBot] Consultando literatura científica para: ${topic.label}...`);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`OpenAlex HTTP ${res.status}`);
-  const json = await res.json();
-  const works = Array.isArray(json.results) ? json.results : [];
-  const chosen = works.find((w) => {
-    const cleanDoi = String(w.doi || '').replace(/^https?:\/\/doi\.org\//i, '');
-    const titleStr = String(w.title || '');
-    const matchTopic = !topic.mustMatch || topic.mustMatch.test(titleStr);
-    return cleanDoi && matchTopic && !excludeIds.has(cleanDoi);
-  }) || works.find((w) => !topic.mustMatch || topic.mustMatch.test(String(w.title || ''))) || works[0];
-  if (!chosen) throw new Error(`Sin resultados para ${topic.label}`);
+function getIsoWeekNumber(date = new Date()) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+}
 
-  const cleanDoi = String(chosen.doi || '').replace(/^https?:\/\/doi\.org\//i, '');
-  const abstractFull = reconstructAbstract(chosen.abstract_inverted_index).trim();
-  const previewEn = abstractFull.length > 260 ? abstractFull.slice(0, 257).trim() + '...' : abstractFull;
-  const fullEn = abstractFull;
-  const [titleEsTranslated, fullEsTranslated] = await Promise.all([
-    translateToSpanish(chosen.title),
-    translateToSpanish(fullEn)
+async function fetchFullArticle(topic, weekNum, excludeIds = new Set()) {
+  const q = `(${topic.query}) AND OPEN_ACCESS:Y AND HAS_FT:Y`;
+  const searchUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&resultType=core&sort_cited=y&pageSize=12&format=json`;
+  console.log(`[BoletinBot] Buscando texto completo Open Access para: ${topic.label}...`);
+
+  const res = await fetch(searchUrl);
+  if (!res.ok) throw new Error(`EuropePMC HTTP ${res.status}`);
+  const json = await res.json();
+  const results = Array.isArray(json?.resultList?.result) ? json.resultList.result : [];
+
+  const chosen = results.find((r) => {
+    const id = r.pmcid || r.doi || r.id;
+    const titleStr = String(r.title || '');
+    return r.pmcid && (!topic.mustMatch || topic.mustMatch.test(titleStr)) && !excludeIds.has(id);
+  }) || results.find((r) => r.pmcid) || results[0];
+
+  if (!chosen) throw new Error(`Sin resultados Open Access para ${topic.label}`);
+
+  const refCode = chosen.pmcid || chosen.doi || chosen.id;
+  const abstractEn = stripXml(chosen.abstractText || '');
+  let sectionsEn = [];
+
+  if (chosen.pmcid) {
+    try {
+      const xmlRes = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${chosen.pmcid}/fullTextXML`);
+      if (xmlRes.ok) {
+        const xmlText = await xmlRes.text();
+        sectionsEn = extractXmlSections(xmlText, abstractEn);
+      }
+    } catch (err) {
+      console.warn(`[BoletinBot] No se pudo descargar XML de ${chosen.pmcid}:`, err.message);
+    }
+  }
+  if (!sectionsEn.length) {
+    sectionsEn = [{ heading: 'Clinical Abstract', body: abstractEn }];
+  }
+
+  const titleEn = stripXml(chosen.title || '');
+  const summaryEn = abstractEn.length > 260 ? abstractEn.slice(0, 257).trim() + '...' : abstractEn;
+  const [titleEs, summaryEs] = await Promise.all([
+    translateToSpanish(titleEn),
+    translateToSpanish(abstractEn || summaryEn)
   ]);
-  const authors = (chosen.authorships || []).slice(0, 4).map((a) => a.author?.display_name).filter(Boolean).join(', ');
-  const journal = chosen.primary_location?.source?.display_name || 'Publicación Científica Indexada';
-  const year = chosen.publication_year || new Date().getFullYear();
+
+  const sectionsEs = [];
+  for (const sec of sectionsEn) {
+    const [hEs, bEs] = await Promise.all([
+      translateToSpanish(sec.heading),
+      translateToSpanish(sec.body)
+    ]);
+    sectionsEs.push({ heading: hEs, body: bEs });
+  }
+
+  const authors = String(chosen.authorString || '').split(',').slice(0, 4).join(', ').replace(/\.$/, '');
+  const journal = chosen.journalTitle || 'Publicación Científica Indexada';
+  const year = chosen.pubYear || new Date().getFullYear();
 
   return {
-    id: `km-ed-${weekNum}-${cleanDoi.replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 32)}`,
-    ref_code: cleanDoi,
+    id: `km-ed-${weekNum}-${String(refCode).replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`,
+    ref_code: refCode,
     week: weekNum,
     published_label: `Semana ${weekNum} · ${new Date().getFullYear()}`,
     category: topic.category,
@@ -188,21 +250,21 @@ async function fetchTopicArticle(topic, weekNum, excludeIds = new Set()) {
     authors,
     journal,
     year,
-    cited_by_count: chosen.cited_by_count || 0,
-    reference_citation: `${journal} (${year}) · Ref. editorial: ${cleanDoi}`,
-    title: titleEsTranslated || chosen.title,
-    summary: topic.summaryEs,
+    cited_by_count: chosen.citedByCount || 0,
+    reference_citation: `${journal} (${year}) · Ref. editorial: ${chosen.doi || refCode}`,
+    title: titleEs || titleEn,
+    summary: summaryEs,
     es: {
-      title: titleEsTranslated || `${topic.titleEsPrefix}: ${chosen.title}`,
-      summary: topic.summaryEs,
-      full_body: `${topic.summaryEs}\n\nDesarrollo completo del estudio (${journal}, ${year}):\n${fullEsTranslated}`,
+      title: titleEs || titleEn,
+      summary: summaryEs.length > 280 ? summaryEs.slice(0, 277).trim() + '...' : summaryEs,
+      sections: sectionsEs,
       clinical_points: topic.pointsEs,
       kolymedical_adaptation: topic.kolyFocusEs
     },
     en: {
-      title: chosen.title,
-      summary: previewEn,
-      full_body: fullEn,
+      title: titleEn,
+      summary: summaryEn,
+      sections: sectionsEn,
       clinical_points: topic.pointsEn,
       kolymedical_adaptation: topic.kolyFocusEn
     },
@@ -236,9 +298,11 @@ async function run() {
     selectedTopics = [PILLAR_TOPICS[idxA], PILLAR_TOPICS[idxB]];
   }
 
-  const newArticles = await Promise.all(
-    selectedTopics.map((topic) => fetchTopicArticle(topic, weekNum, exclude))
-  );
+  const newArticles = [];
+  for (const topic of selectedTopics) {
+    const art = await fetchFullArticle(topic, weekNum, exclude);
+    newArticles.push(art);
+  }
 
   const newIds = new Set(newArticles.map((a) => a.ref_code));
   const combined = [...newArticles, ...previousArticles.filter((a) => !newIds.has(a.ref_code))].slice(0, 16);
@@ -252,8 +316,8 @@ async function run() {
 
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2), 'utf8');
-  console.log(`[BoletinBot] Semana ${weekNum} actualizada (${combined.length} artículos en archivo):`);
-  newArticles.forEach((a, i) => console.log(`  ${i + 1}) [${a.category}] ${a.title}`));
+  console.log(`[BoletinBot] Semana ${weekNum} actualizada (${combined.length} artículos completos):`);
+  newArticles.forEach((a, i) => console.log(`  ${i + 1}) [${a.category}] (${a.es.sections.length} secciones) ${a.title}`));
 }
 
 run().catch((err) => {
