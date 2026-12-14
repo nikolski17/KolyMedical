@@ -121,6 +121,35 @@ function getIsoWeekNumber(date = new Date()) {
   return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
 }
 
+async function translateToSpanish(text) {
+  const cleanText = String(text || '').trim();
+  if (!cleanText) return '';
+  try {
+    const chunks = [];
+    for (let i = 0; i < cleanText.length; i += 1400) {
+      chunks.push(cleanText.slice(i, i + 1400));
+    }
+    const translated = [];
+    for (const chunk of chunks) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=${encodeURIComponent(chunk)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Translate HTTP ${res.status}`);
+      const json = await res.json();
+      const segs = Array.isArray(json?.[0]) ? json[0].map((s) => s?.[0] || '').join('') : '';
+      translated.push(segs || chunk);
+    }
+    return translated
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .replace(/\bvehículos eléctricos\b/gi, 'vesículas extracelulares')
+      .replace(/\bvehículo eléctrico\b/gi, 'vesícula extracelular')
+      .trim();
+  } catch (err) {
+    console.warn('[BoletinBot] Fallback traducción:', err.message);
+    return cleanText;
+  }
+}
+
 async function fetchTopicArticle(topic, weekNum, excludeIds = new Set()) {
   const url = `https://api.openalex.org/works?search=${encodeURIComponent(topic.query)}&filter=has_doi:true,has_abstract:true&sort=cited_by_count:desc&per-page=15&mailto=kolymedical26@gmail.com`;
   console.log(`[BoletinBot] Consultando literatura científica para: ${topic.label}...`);
@@ -137,9 +166,13 @@ async function fetchTopicArticle(topic, weekNum, excludeIds = new Set()) {
   if (!chosen) throw new Error(`Sin resultados para ${topic.label}`);
 
   const cleanDoi = String(chosen.doi || '').replace(/^https?:\/\/doi\.org\//i, '');
-  const abstractFull = reconstructAbstract(chosen.abstract_inverted_index);
+  const abstractFull = reconstructAbstract(chosen.abstract_inverted_index).trim();
   const previewEn = abstractFull.length > 260 ? abstractFull.slice(0, 257).trim() + '...' : abstractFull;
-  const fullEn = abstractFull.length > 1500 ? abstractFull.slice(0, 1497).trim() + '...' : abstractFull;
+  const fullEn = abstractFull;
+  const [titleEsTranslated, fullEsTranslated] = await Promise.all([
+    translateToSpanish(chosen.title),
+    translateToSpanish(fullEn)
+  ]);
   const authors = (chosen.authorships || []).slice(0, 4).map((a) => a.author?.display_name).filter(Boolean).join(', ');
   const journal = chosen.primary_location?.source?.display_name || 'Publicación Científica Indexada';
   const year = chosen.publication_year || new Date().getFullYear();
@@ -157,12 +190,12 @@ async function fetchTopicArticle(topic, weekNum, excludeIds = new Set()) {
     year,
     cited_by_count: chosen.cited_by_count || 0,
     reference_citation: `${journal} (${year}) · Ref. editorial: ${cleanDoi}`,
-    title: chosen.title,
-    summary: previewEn,
+    title: titleEsTranslated || chosen.title,
+    summary: topic.summaryEs,
     es: {
-      title: `${topic.titleEsPrefix}: ${chosen.title}`,
+      title: titleEsTranslated || `${topic.titleEsPrefix}: ${chosen.title}`,
       summary: topic.summaryEs,
-      full_body: `${topic.summaryEs}\n\nSíntesis del estudio indexado (${journal}, ${year}):\n${fullEn}`,
+      full_body: `${topic.summaryEs}\n\nDesarrollo completo del estudio (${journal}, ${year}):\n${fullEsTranslated}`,
       clinical_points: topic.pointsEs,
       kolymedical_adaptation: topic.kolyFocusEs
     },

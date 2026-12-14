@@ -139,7 +139,7 @@ document.querySelectorAll('.bulletin-interest-form').forEach((form) => {
 
     const h2 = document.createElement('h2');
     h2.id = 'ed-modal-title';
-    h2.style.cssText = 'margin:0.35rem 0 0.65rem; font-size:1.42rem; color:#0f172a; line-height:1.3;';
+    h2.style.cssText = 'margin:0.35rem 0 0.65rem; padding-right:2.75rem; font-size:1.42rem; color:#0f172a; line-height:1.3;';
     h2.textContent = titleText;
 
     const meta = document.createElement('p');
