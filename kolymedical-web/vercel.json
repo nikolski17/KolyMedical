@@ -84,6 +84,15 @@
       ]
     },
     {
+      "source": "/(img/.*|Logosinfondo\\.png|Koly_MEDICAL_banner_cropped\\.png|ambulancia-hero\\.jpg|editorial-.*\\.jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/(index.html|hematologia.html|ambulancias.html|boletin.html|app.js|hematologia.js|ambulancias.js|bulletin.js|meta-pixel.js|styles.css|dna-redesign.css|hematologia.css|ambulancias.css|dna-redesign.js|circular-gallery.js|security-utils.mjs|quote-utils.mjs|quotation-module.mjs|catalog-import.mjs|catalog-imaging.mjs|imc-calculator.mjs|billing-module.mjs|booking-pushup.mjs|analytics-module.mjs|profile-module.mjs|admin-boot.mjs)",
       "headers": [
         {

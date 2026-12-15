@@ -767,8 +767,16 @@ body.scrolled .header {
 }
 
 .koly-method .method-step {
-  color: var(--km-accent) !important;
+  color: #00796B !important;
   opacity: 1 !important;
+}
+
+.contact-info-tile .contact-tile-title {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.35rem;
 }
 
 /* Secciones en NAVY PROFUNDO para Protocolos (11 tabs) y Galería */
@@ -1310,4 +1318,27 @@ body.scrolled .suggestion-fab {
 .footer-links a:hover {
   color: #02C39A !important;
   transform: translateX(3px);
+}
+
+/* ==========================================================================
+   8. PAGESPEED INSIGHTS: CONTRASTE WCAG AA, CLS = 0 Y ANIMACIONES COMPUESTAS
+   ========================================================================== */
+.btn-accent {
+  background-color: #00796B !important;
+  color: #FFFFFF !important;
+}
+.btn-accent:hover {
+  background-color: #008F7E !important;
+}
+.pricing-category-kicker,
+.support-service-type,
+.staff-card .staff-title {
+  color: #00796B !important;
+}
+.dna-hero .head {
+  min-height: 2.2em;
+}
+@keyframes fabPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
 }
